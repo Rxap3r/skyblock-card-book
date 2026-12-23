@@ -17,12 +17,12 @@ git log --oneline origin/main..origin/dev
 
 - Stages 1 to 5 are built and work in the real game with made-up messages. They still have to be
   confirmed on Hypixel
-
-- The second design is built, with a scene for every page
+- The second design is built, with a scene for every page. The owner has seen it in a video and pictures and
+  asked for no more changes
 
 ## Next
 
-- Check Stages 1 to 5 on Hypixel. That needs a test build
+- Check Stages 1 to 5 on Hypixel. That needs a test build, which was put off: make it when the owner asks
 - Fix what the check on Hypixel shows
 - Then prepare the first release. All planned stages are built
 
@@ -44,6 +44,8 @@ git log --oneline origin/main..origin/dev
 
 ## Known bugs and open questions
 
+- The rainbow on Holo cards covers their scene a little, most in the forest. Offered to make it weaker, no
+  answer yet. The length of the Holo reveal (4.4 s) and its rays can be tuned too, in `RevealMotion` and `Rays`
 - No licence chosen yet, so `fabric.mod.json` says "All-Rights-Reserved". Suggestion: MIT, before the
   first release
 - The Kuudra chances come from a wiki page marked as unconfirmed, so a tier there may be wrong. Changing a

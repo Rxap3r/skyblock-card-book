@@ -58,10 +58,19 @@ apt-get install -y xvfb libgl1-mesa-dri mesa-vulkan-drivers
 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest
 ```
 
-Screenshots land in `build/run/clientGameTest/screenshots`. Card heads show a default face in a cloud
-session, although `textures.minecraft.net` and `discovery.minecraftservices.com` are allowed: Minecraft
-only accepts a SOCKS proxy (`--args="--proxyHost 127.0.0.1 --proxyPort <port>"`), so a small bridge from
-SOCKS to the session's proxy is needed to see them.
+Screenshots land in `build/run/clientGameTest/screenshots`. Card heads load a moment
+later, so wait about 40 ticks. If they show a default face, Minecraft couldn't reach
+`textures.minecraft.net`.
+
+**Videos and other pictures** for the owner are recorded in a throwaway copy outside of the project
+(`git archive HEAD`), never committed. What works:
+
+- Replace `Util.getMillis()` in the mod's code with a clock that moves 1/30 s for each picture. Don't freeze
+  the game's own clock: the game then hangs
+- Replace the game test with a script that calls `takeScreenshot` for each picture, draw the mouse pointer
+  in afterwards, and join the pictures with `ffmpeg`
+- 1920x1080 with GUI scale 4 shows the book at its real size. One second of video takes about 15 to 30
+  seconds, so record parts in parallel copies
 
 From 26.3 on, Minecraft numbers keys and mouse buttons differently (the left button is 1, not 0). These numbers
 are fixed when the mod is built, so a file built for 26.2 has the wrong keys on 26.3 and the other way round.
