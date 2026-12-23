@@ -19,14 +19,14 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 /** Makes the item shown on a card. All pictures come from the game, its resource packs or Mojang's servers. */
-final class CardItems {
+public final class CardItems {
 	private final Map<String, ItemStack> stacks = new HashMap<>();
 
-	ItemStack of(Card card) {
+	public ItemStack of(Card card) {
 		return stacks.computeIfAbsent(card.id(), id -> create(card));
 	}
 
-	static ItemStack vanilla(String item) {
+	public static ItemStack vanilla(String item) {
 		return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(item)));
 	}
 

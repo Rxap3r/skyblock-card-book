@@ -24,6 +24,9 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | Collections are keyed by the profile id, not its name | Names can be reused after a profile is deleted |
 | 2026-12-23 | Every announced drop is saved, even without a card | Later card lists can fill in older drops |
 | 2026-12-23 | Detection and a simple book first, then the reveal, then effects and extras | Each stage is usable alone |
+| 2026-12-23 | The reveal is drawn over the game and is not a menu, also in full screen | It must never take the mouse or stop the player's movement |
+| 2026-12-23 | A summary starts at three waiting cards. By tier, Holo cards are never part of it | A Holo card should keep its moment |
+| 2026-12-23 | "Off during boss fights" is on by default and means the cards wait, not that they are lost | A full screen card in a fight could cost the player the boss |
 
 ## Stages
 
@@ -32,7 +35,7 @@ Each stage ends in a working, tested state before the next one starts.
 - [ ] Stage 1 (built, still to be confirmed on Hypixel): detect Slayer drops from chat, save them per profile, and show them in a simple book
   that opens with a key (real items, silhouettes for missing cards, hover shows the source, clicking a card shows it large with its
   details)
-- [ ] Stage 2: drop reveal, with a queue for several drops (a "3 new cards"
+- [ ] Stage 2 (built, still to be confirmed on Hypixel): drop reveal, with a queue for several drops (a "3 new cards"
   summary if many land at once or during a fight) and an "off during boss fights" switch.
   Two sizes: a side popup (a small card slides in at the screen edge, flips, slides out) and full
   screen (face down, flip, fly into the book). The popup comes first. A "Reveal size" setting offers

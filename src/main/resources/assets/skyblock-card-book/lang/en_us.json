@@ -12,5 +12,19 @@
   "skyblock-card-book.card.times_dropped": "Times dropped: %s",
   "skyblock-card-book.card.best_magic_find": "Best Magic Find: %s",
   "skyblock-card-book.card.source": "Drops from %s %s",
-  "skyblock-card-book.card.chance": "Chance: %s"
+  "skyblock-card-book.card.chance": "Chance: %s",
+  "skyblock-card-book.book.settings": "Settings",
+  "skyblock-card-book.reveal.new": "New card!",
+  "skyblock-card-book.reveal.new_cards": "%s new cards",
+  "skyblock-card-book.reveal.cards": "%s cards dropped",
+  "skyblock-card-book.reveal.more": "and %s more",
+  "skyblock-card-book.settings.title": "Card Book Settings",
+  "skyblock-card-book.settings.reveal_size": "Reveal size",
+  "skyblock-card-book.settings.reveal_size.by_tier": "By tier",
+  "skyblock-card-book.settings.reveal_size.side_popup": "Always side popup",
+  "skyblock-card-book.settings.reveal_size.full_screen": "Always full screen",
+  "skyblock-card-book.settings.reveal_size.off": "Off",
+  "skyblock-card-book.settings.reveal_size.description": "How a dropped card is shown. \"By tier\" shows Holo cards on the full screen and all others in a small popup at the side. Drops are always added to the book.",
+  "skyblock-card-book.settings.off_during_boss_fights": "Off during boss fights",
+  "skyblock-card-book.settings.off_during_boss_fights.description": "Cards that drop while you fight a Slayer boss are shown after the fight."
 }

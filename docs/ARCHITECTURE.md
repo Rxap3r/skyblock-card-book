@@ -11,9 +11,15 @@ Which file does what, for finding things quickly. Update it when files move.
 | `.../chat/ChatParser.java` | Reads drops and profiles from chat text |
 | `.../cards/` | The card list in memory. The data is in `src/main/resources/assets/skyblock-card-book/cards/slayer.json` |
 | `.../collection/DropTracker.java` | Decides which drop goes into which profile's collection |
-| `.../collection/CollectionStore.java`, `SaveFormat.java` | Saving, backups, restoring, and the numbered migrations |
+| `.../collection/CollectionStore.java`, `SaveFormat.java` | Saving, backups and restoring collections |
+| `.../storage/` | Shared by all saved files: safe writing (`SafeFile`) and the numbered migrations (`Migrations`) |
+| `.../settings/` | The settings, their file `config/skyblock-card-book/settings.json`, and the settings screen |
+| `.../reveal/RevealQueue.java`, `RevealMotion.java` | Which card is shown when, and how long each part takes. No Minecraft code, so fully unit tested |
+| `.../reveal/RevealOverlay.java`, `RevealPainter.java` | Shows the queue over the game. A picture only: it never takes the mouse or keys |
+| `.../reveal/BossFight.java` | Reads the sidebar to see whether the slayer boss is alive |
 | `.../book/BookScreen.java` | The book window |
 | `.../book/CardStyle.java`, `InGameCardStyle.java` | How a card looks, separate from everything else |
+| `.../book/CardText.java` | Card name and tier in the game's colours |
 | `.../book/CardItems.java` | The item on a card: vanilla item, Hypixel model or player head |
 | `.../book/Silhouette.java`, `.../mixin/` | Dark shapes for missing cards, by changing the tint of menu items |
 | `src/test/` | Unit tests. `stable-card-ids.txt` lists the card ids that may never change |
@@ -53,6 +59,7 @@ Always use the names in `InputConstants`.
 |---|---|---|
 | Drop message: `RARE DROP!`, `VERY RARE DROP!`, `CRAZY RARE DROP!` or `INSANE DROP!`, then `(3x Item)` or `Item`, then `(+208% ✯ Magic Find)` | `ChatParser` | Not recorded |
 | Dye message: `WOW! [RANK] Player found Matcha Dye #12!`, sent to everyone. **Written from memory, not confirmed** | `ChatParser` | Not recorded |
+| Sidebar line `Slay the boss!` while the slayer boss is alive, `Boss slain!` afterwards. SkyHanni relies on the same text | `BossFight` | Cards are shown during the fight |
 | Slayer books are sometimes announced only as `Enchanted Book` | `DropTracker` | In the history without a card |
 | `You are playing on profile: Apple (Co-op)`, `Your profile was changed to: Apple`, `Profile ID: <uuid>` | `ChatParser` | Drops go to `unassigned.json` |
 | Item looks from Hypixel's resource pack, such as `hypixel_skyblock:item/...` | `slayer.json`, `CardItems` | A vanilla item, mostly paper |

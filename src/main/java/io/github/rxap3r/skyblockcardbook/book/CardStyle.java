@@ -5,7 +5,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
 /** How a card looks. Knows nothing about drops or saved data, so another style can be added beside it. */
-interface CardStyle {
+public interface CardStyle {
 	int SMALL_WIDTH = 26;
 	int SMALL_HEIGHT = 34;
 	int LARGE_WIDTH = 72;
@@ -15,4 +15,7 @@ interface CardStyle {
 			boolean hovered, boolean selected);
 
 	void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned);
+
+	/** The side without the item, the same for every card. Works in both card sizes. */
+	void drawBack(GuiGraphicsExtractor graphics, int x, int y, int width, int height);
 }

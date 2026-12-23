@@ -5,13 +5,16 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
 /** The default look: an inventory slot in the shape of a card, with the real item and the tier's colour. */
-final class InGameCardStyle implements CardStyle {
+public final class InGameCardStyle implements CardStyle {
 	private static final int SLOT = 0xFF8B8B8B;
 	private static final int SLOT_DARK = 0xFF373737;
 	private static final int SLOT_LIGHT = 0xFFFFFFFF;
 	private static final int MISSING_BAND = 0xFF6B6B6B;
 	private static final int HIGHLIGHT = 0x80FFFFFF;
 	private static final int SELECTED = 0xFF000000;
+	private static final int BACK = 0xFF5A3A22;
+	private static final int BACK_DARK = 0xFF3B2415;
+	private static final int BACK_GOLD = 0xFFD9A441;
 	private static final int ITEM = 16;
 
 	@Override
@@ -31,6 +34,25 @@ final class InGameCardStyle implements CardStyle {
 	public void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned) {
 		drawFrame(graphics, card, x, y, LARGE_WIDTH, LARGE_HEIGHT, 10, owned);
 		drawItem(graphics, item, x + (LARGE_WIDTH - ITEM * 3) / 2, y + 13, 3, owned);
+	}
+
+	/** Like the leather cover of a book, with a golden frame and a diamond in the middle. */
+	@Override
+	public void drawBack(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
+		graphics.fill(x, y, x + width, y + height, SLOT_DARK);
+		graphics.fill(x + 1, y + 1, x + width - 1, y + height - 1, BACK);
+		int inset = width / 8;
+		graphics.outline(x + inset, y + inset, width - 2 * inset, height - 2 * inset, BACK_GOLD);
+		int size = width / 5;
+		for (int row = -size; row <= size; row++) {
+			int half = size - Math.abs(row);
+			int middleX = x + width / 2;
+			int middleY = y + height / 2;
+			graphics.fill(middleX - half - 1, middleY + row, middleX + half + 1, middleY + row + 1, BACK_GOLD);
+			if (half > 1) {
+				graphics.fill(middleX - half + 1, middleY + row, middleX + half - 1, middleY + row + 1, BACK_DARK);
+			}
+		}
 	}
 
 	private static void drawFrame(GuiGraphicsExtractor graphics, Card card, int x, int y, int width, int height,

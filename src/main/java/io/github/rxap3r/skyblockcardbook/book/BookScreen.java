@@ -6,6 +6,8 @@ import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
 import io.github.rxap3r.skyblockcardbook.cards.CardPage;
 import io.github.rxap3r.skyblockcardbook.collection.Drop;
 import io.github.rxap3r.skyblockcardbook.collection.ProfileCollection;
+import io.github.rxap3r.skyblockcardbook.settings.SettingsScreen;
+import io.github.rxap3r.skyblockcardbook.settings.SettingsStore;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -18,6 +20,7 @@ import java.util.OptionalDouble;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.screens.Screen;
@@ -26,7 +29,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextColor;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
@@ -60,17 +62,20 @@ public final class BookScreen extends Screen {
 	private final CardLibrary library;
 	private final ProfileCollection collection;
 	private final KeyMapping openKey;
+	private final SettingsStore settings;
 	private final CardItems items = new CardItems();
 	private final CardStyle style = new InGameCardStyle();
 	private Card selected;
 	private int left;
 	private int top;
 
-	public BookScreen(CardLibrary library, ProfileCollection collection, KeyMapping openKey) {
+	public BookScreen(CardLibrary library, ProfileCollection collection, KeyMapping openKey,
+			SettingsStore settings) {
 		super(Component.translatable("skyblock-card-book.book.title"));
 		this.library = library;
 		this.collection = collection;
 		this.openKey = openKey;
+		this.settings = settings;
 		selectFirst();
 	}
 
@@ -87,6 +92,9 @@ public final class BookScreen extends Screen {
 				Component.translatable("skyblock-card-book.book.previous_page")));
 		addRenderableWidget(new ImageButton(left + DETAILS_X - 24, top + 7, 12, 17, FORWARD, button -> turnPage(1),
 				Component.translatable("skyblock-card-book.book.next_page")));
+		addRenderableWidget(Button.builder(Component.translatable("skyblock-card-book.book.settings"),
+				button -> minecraft.gui.setScreen(new SettingsScreen(this, settings)))
+				.bounds(left + WIDTH - 60, top - 22, 60, 20).build());
 	}
 
 	/** The card shown large on the right. */
@@ -228,15 +236,13 @@ public final class BookScreen extends Screen {
 	}
 
 	private List<Component> tooltip(Card card) {
-		TextColor color = TextColor.parseColor(card.color()).result().orElse(TextColor.fromRgb(0xFFFFFF));
 		return List.of(
-				Component.literal(card.name()).withStyle(style -> style.withColor(color)),
+				CardText.name(card),
 				Component.translatable("skyblock-card-book.card.source", page().name(), card.bossTiers())
 						.withStyle(ChatFormatting.GRAY),
 				Component.translatable("skyblock-card-book.card.chance", card.chanceText())
 						.withStyle(ChatFormatting.GRAY),
-				Component.literal(card.tier().label())
-						.withStyle(style -> style.withColor(TextColor.fromRgb(card.tier().rgb())).withBold(true)));
+				CardText.tier(card));
 	}
 
 	@Override

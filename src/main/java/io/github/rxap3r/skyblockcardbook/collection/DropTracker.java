@@ -3,12 +3,14 @@ package io.github.rxap3r.skyblockcardbook.collection;
 import io.github.rxap3r.skyblockcardbook.SkyBlockCardBook;
 import io.github.rxap3r.skyblockcardbook.cards.Card;
 import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
+import io.github.rxap3r.skyblockcardbook.cards.FoundCard;
 import io.github.rxap3r.skyblockcardbook.chat.ChatParser;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Optional;
+import java.util.function.Consumer;
 
 /** Follows the game's messages: which profile is being played, and what drops on it. */
 public final class DropTracker {
@@ -20,14 +22,17 @@ public final class DropTracker {
 	private final CardLibrary cards;
 	private final CollectionStore store;
 	private final Clock clock;
+	private final Consumer<FoundCard> onCard;
 	private String profileId;
 	private String profileName;
 	private Instant idSeen = Instant.MIN;
 
-	public DropTracker(CardLibrary cards, CollectionStore store, Clock clock) {
+	/** @param onCard told about every drop that has a card, once it is saved */
+	public DropTracker(CardLibrary cards, CollectionStore store, Clock clock, Consumer<FoundCard> onCard) {
 		this.cards = cards;
 		this.store = store;
 		this.clock = clock;
+		this.onCard = onCard;
 	}
 
 	/** @param rawMessage a message from the server itself, never one from a player */
@@ -39,10 +44,13 @@ public final class DropTracker {
 			if (profileId == null) {
 				SkyBlockCardBook.LOGGER.warn("{} dropped before the profile was known", drop.item());
 			}
-			store.add(profileId == null ? UNKNOWN_PROFILE : profileId,
+			String profile = profileId == null ? UNKNOWN_PROFILE : profileId;
+			Optional<Card> card = cards.findByItemName(drop.item());
+			store.add(profile,
 					new Drop(clock.instant().truncatedTo(ChronoUnit.SECONDS).toString(), drop.item(), drop.amount(),
-							cards.findByItemName(drop.item()).map(Card::id).orElse(null), drop.label(),
-							drop.magicFind()));
+							card.map(Card::id).orElse(null), drop.label(), drop.magicFind()));
+			card.ifPresent(found -> onCard.accept(
+					new FoundCard(found, store.get(profile).dropsOf(found.id()).size())));
 		});
 	}
 

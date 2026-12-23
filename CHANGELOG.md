@@ -10,4 +10,10 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
   profile. Hidden drop messages count too
 - A card book that opens with K (changeable in Controls): one page per Slayer boss with 68 cards in four
   tiers. Missing cards are silhouettes, hovering shows where a card drops, and clicking shows it large
+- A dropped card is now revealed on screen: it arrives face down and flips over. Holo cards use the full
+  screen and fly into the book, all others slide in as a small popup at the left edge. You can keep
+  playing meanwhile
+- Three or more cards at once are shown together as a summary. Holo cards always get their own reveal
+- Settings, opened from the book: "Reveal size" (by tier, always side popup, always full screen, off) and
+  "Off during boss fights", which keeps cards back until your Slayer boss is dead
 - Daily backups of your collection. A damaged file is restored from the last backup

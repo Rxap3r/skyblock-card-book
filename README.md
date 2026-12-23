@@ -13,6 +13,9 @@ face-down card, flips over and flies into your collection book.
 
 - Rare Slayer drops become cards as soon as the game announces them in chat
 - A book that opens with **K** (change it under Options → Controls), with a page per Slayer boss
+- A reveal when a card drops: a small popup at the side, or the full screen for Holo cards. Several cards
+  at once become a summary, and cards wait until your Slayer boss is dead
+- Settings for the reveal, behind the **Settings** button in the book
 - Silhouettes for missing cards, and where they drop when you hover over them
 - Four card tiers based on drop chance: Rare, Very Rare, Insane and Holo
 - A separate collection for each SkyBlock profile, stored only on your computer in
@@ -20,7 +23,7 @@ face-down card, flips over and flies into your collection book.
 
 ## Planned
 
-- The card reveal when something drops
+- Effects for the reveal: rays, sound and holo foil
 - Tabs for Dungeons, Kuudra, Fishing, Mining and more
 
 The mod only shows things. It never plays for you.

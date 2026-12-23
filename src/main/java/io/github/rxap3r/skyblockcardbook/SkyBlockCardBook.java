@@ -5,13 +5,19 @@ import io.github.rxap3r.skyblockcardbook.book.BookScreen;
 import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
 import io.github.rxap3r.skyblockcardbook.collection.CollectionStore;
 import io.github.rxap3r.skyblockcardbook.collection.DropTracker;
+import io.github.rxap3r.skyblockcardbook.reveal.RevealOverlay;
+import io.github.rxap3r.skyblockcardbook.settings.SettingsStore;
+import java.nio.file.Path;
 import java.time.Clock;
+import java.util.ArrayDeque;
 import java.util.Locale;
+import java.util.Queue;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
@@ -31,26 +37,37 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
+	/** A warning can come up before there is a chat to show it in. */
+	private static final Queue<String> WARNINGS = new ArrayDeque<>();
+
 	private static DropTracker tracker;
+	private static RevealOverlay reveals;
 
 	@Override
 	public void onInitializeClient() {
 		CardLibrary library = CardLibrary.load("slayer");
-		CollectionStore store = new CollectionStore(
-				FabricLoader.getInstance().getConfigDir().resolve(MOD_ID).resolve("collections"),
-				SkyBlockCardBook::warnPlayer);
-		tracker = new DropTracker(library, store, Clock.systemUTC());
+		Path folder = FabricLoader.getInstance().getConfigDir().resolve(MOD_ID);
+		CollectionStore store = new CollectionStore(folder.resolve("collections"), WARNINGS::add);
+		SettingsStore settings = new SettingsStore(folder.resolve("settings.json"), WARNINGS::add);
+		reveals = new RevealOverlay(settings::get);
+		tracker = new DropTracker(library, store, Clock.systemUTC(), reveals::add);
+		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "reveal"), reveals);
 
 		// Another mod may hide a drop message, but the drop still counts.
 		ClientReceiveMessageEvents.GAME.register(SkyBlockCardBook::onServerMessage);
 		ClientReceiveMessageEvents.GAME_CANCELED.register(SkyBlockCardBook::onServerMessage);
-		ClientPlayConnectionEvents.DISCONNECT.register((connection, client) -> client.execute(tracker::onDisconnect));
+		ClientPlayConnectionEvents.DISCONNECT.register((connection, client) -> client.execute(() -> {
+			tracker.onDisconnect();
+			reveals.clear();
+		}));
 
 		KeyMapping openBook = KeyMappingHelper.registerKeyMapping(new KeyMapping(OPEN_BOOK_KEY, InputConstants.KEY_K,
 				KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"))));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
+			showWarnings(client);
 			while (openBook.consumeClick()) {
-				client.gui.setScreen(new BookScreen(library, tracker.currentCollection(), openBook));
+				client.gui.setScreen(new BookScreen(library, tracker.currentCollection(), openBook,
+						settings));
 			}
 		});
 		LOGGER.info("SkyBlock Card Book loaded");
@@ -59,6 +76,11 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 	/** For the test in the real game, which can't join Hypixel. */
 	static DropTracker tracker() {
 		return tracker;
+	}
+
+	/** For the test in the real game. */
+	static RevealOverlay reveals() {
+		return reveals;
 	}
 
 	private static void onServerMessage(Component message, boolean actionBar) {
@@ -72,10 +94,10 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 		return server != null && server.ip.toLowerCase(Locale.ROOT).matches("(.+\\.)?hypixel\\.net\\.?(:\\d+)?");
 	}
 
-	/** Waits for the next tick, because a warning can come up before the chat exists. */
-	private static void warnPlayer(String text) {
-		Minecraft client = Minecraft.getInstance();
-		client.execute(() -> client.gui.hud.getChat().addClientSystemMessage(
-				Component.literal("[SkyBlock Card Book] " + text).withStyle(ChatFormatting.RED)));
+	private static void showWarnings(Minecraft client) {
+		while (client.player != null && !WARNINGS.isEmpty()) {
+			client.gui.hud.getChat().addClientSystemMessage(Component
+					.literal("[SkyBlock Card Book] " + WARNINGS.remove()).withStyle(ChatFormatting.RED));
+		}
 	}
 }

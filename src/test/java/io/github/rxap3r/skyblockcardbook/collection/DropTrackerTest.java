@@ -4,11 +4,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
+import io.github.rxap3r.skyblockcardbook.cards.FoundCard;
 import java.nio.file.Path;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.InstantSource;
 import java.time.ZoneOffset;
+import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,12 +25,13 @@ class DropTrackerTest {
 	private Instant now = Instant.parse("2026-01-31T18:00:00Z");
 	private CollectionStore store;
 	private DropTracker tracker;
+	private final List<FoundCard> found = new ArrayList<>();
 
 	@BeforeEach
 	void start() {
 		store = new CollectionStore(folder, message -> { });
 		InstantSource time = () -> now;
-		tracker = new DropTracker(CardLibrary.load("slayer"), store, time.withZone(ZoneOffset.UTC));
+		tracker = new DropTracker(CardLibrary.load("slayer"), store, time.withZone(ZoneOffset.UTC), found::add);
 	}
 
 	private void messages(String... messages) {
@@ -87,5 +90,12 @@ class DropTrackerTest {
 		messages("Profile ID: " + APPLE, "RARE DROP! (Furball)");
 		tracker.onDisconnect();
 		assertEquals(APPLE, tracker.currentCollection().profileId());
+	}
+
+	@Test
+	void onlyDropsWithACardAreRevealed() {
+		messages("Profile ID: " + APPLE, "RARE DROP! (Foul Flesh)", "RARE DROP! (Furball)", "RARE DROP! (Furball)");
+		assertEquals(List.of("Furball", "Furball"), found.stream().map(card -> card.card().name()).toList());
+		assertEquals(List.of(1, 2), found.stream().map(FoundCard::timesDropped).toList());
 	}
 }

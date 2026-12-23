@@ -2,11 +2,11 @@ package io.github.rxap3r.skyblockcardbook.collection;
 
 import com.google.gson.JsonParseException;
 import io.github.rxap3r.skyblockcardbook.SkyBlockCardBook;
+import io.github.rxap3r.skyblockcardbook.storage.Migrations;
+import io.github.rxap3r.skyblockcardbook.storage.SafeFile;
 import java.io.IOException;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -19,8 +19,7 @@ import java.util.function.Consumer;
 import java.util.stream.Stream;
 
 /**
- * Loads and saves collections, one file per profile. A new version is written next to the old file
- * and then swapped in, so a crash never leaves half a file. The last few days are kept as backups.
+ * Loads and saves collections, one file per profile. The last few days are kept as backups.
  */
 public final class CollectionStore {
 	static final int BACKUPS_KEPT = 7;
@@ -76,7 +75,7 @@ public final class CollectionStore {
 			ProfileCollection collection = SaveFormat.read(Files.readString(file));
 			backUp(profileId, file);
 			return collection;
-		} catch (SaveFormat.NewerVersionException e) {
+		} catch (Migrations.NewerVersionException e) {
 			readOnly.add(profileId);
 			SkyBlockCardBook.LOGGER.error("Can't open {}", file, e);
 			warnPlayer.accept("Your collection was saved by a newer version of the mod. New drops are not saved"
@@ -96,7 +95,7 @@ public final class CollectionStore {
 	/** Puts the damaged file aside and takes the newest backup that can be read. */
 	private ProfileCollection restore(String profileId, Path damaged) {
 		try {
-			Files.move(damaged, folder.resolve(profileId + ".damaged-" + System.currentTimeMillis()));
+			SafeFile.putAside(damaged);
 		} catch (IOException e) {
 			readOnly.add(profileId);
 			SkyBlockCardBook.LOGGER.error("Can't put the damaged file {} aside", damaged, e);
@@ -123,15 +122,8 @@ public final class CollectionStore {
 			return;
 		}
 		Path file = fileOf(profileId);
-		Path temporary = folder.resolve(profileId + ".tmp");
 		try {
-			Files.createDirectories(folder);
-			Files.writeString(temporary, SaveFormat.write(collection));
-			try {
-				Files.move(temporary, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-			} catch (AtomicMoveNotSupportedException e) {
-				Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);
-			}
+			SafeFile.write(file, SaveFormat.write(collection));
 		} catch (IOException e) {
 			SkyBlockCardBook.LOGGER.error("Can't save {}", file, e);
 			warnPlayer.accept("Your collection can't be saved. Check that there is free space on your disk.");
