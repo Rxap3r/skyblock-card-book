@@ -29,6 +29,12 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | "Off during boss fights" is on by default and means the cards wait, not that they are lost | A full screen card in a fight could cost the player the boss |
 | 2026-12-23 | All sounds are Minecraft's own, with a "Reveal sounds" switch that is on by default | No sound files to license, and resource packs can change them. Sound without a switch would annoy |
 | 2026-12-23 | Rainbow foil only on Holo cards, below the item | Keeps Holo special, and the item keeps its own colours |
+| 2026-12-23 | Sacks are not read | Bought items land in sacks too and don't count. Only 9 of the 282 cards can go into a sack, and rare drops are announced in chat anyway |
+| 2026-12-23 | Chest loot is read from chat, not from the open chest | A chest also shows loot the player doesn't buy. If chat turns out to miss items, reading the opened chest is the next step |
+| 2026-12-23 | The chance on a card is the best one from any source, and one card stands for all rarities of a pet | An item has one card, whatever dropped it. The pet message names no rarity in plain text |
+| 2026-12-23 | Kuudra and Crystal Nucleus chances come from the wiki. Kuudra keeps drops up to 1.3% | The item repository has no chances for them. The wiki calls its Kuudra numbers unconfirmed |
+| 2026-12-23 | From loot lists, gifts and special catches only items with a card are saved | They also name everyday items, which would fill up the file |
+| 2026-12-23 | The same item in two different messages within 3 seconds is one drop | The game can announce a drop in two ways. The same message twice is two drops |
 
 ## Stages
 
@@ -43,7 +49,7 @@ Each stage ends in a working, tested state before the next one starts.
   screen (face down, flip, fly into the book). The popup comes first. A "Reveal size" setting offers
   "By tier" (default: full screen for Holo only), "Always side popup", "Always full screen" and "Off"
 - [ ] Stage 3 (built, still to be confirmed in play): effects: rays, sound, holo foil, card tilt
-- [ ] Stage 4: reward chests and sacks, then the other tabs: Dungeons, Kuudra, Fishing, Mining, Misc
+- [ ] Stage 4 (built, still to be confirmed on Hypixel): reward chests and sacks, then the other tabs: Dungeons, Kuudra, Fishing, Mining, Misc
 - [ ] Stage 5: extras: search, "missing only" filter, total progress, marking old drops by hand, card
   levels from duplicates (small frame upgrades), a reward for completing a page (such as a gold page
   border), settings for reveal position and sound

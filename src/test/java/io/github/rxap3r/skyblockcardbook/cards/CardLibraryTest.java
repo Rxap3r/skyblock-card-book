@@ -8,11 +8,13 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.List;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
 class CardLibraryTest {
-	private final CardLibrary library = CardLibrary.load("slayer");
-	private final List<Card> cards = library.pages().stream().flatMap(page -> page.cards().stream()).toList();
+	private final AllCards library = AllCards.load();
+	private final List<Card> cards = library.activities().stream().flatMap(activity -> activity.pages().stream())
+			.flatMap(page -> page.cards().stream()).toList();
 
 	/** New ids are added to stable-card-ids.txt. An id in there is never changed or removed. */
 	@Test
@@ -31,7 +33,7 @@ class CardLibraryTest {
 		for (Card card : cards) {
 			assertNotNull(card.tier(), card.id());
 			assertNotNull(card.color(), card.id());
-			assertNotNull(card.bossTiers(), card.id());
+			assertTrue(card.bossTiers() != null ^ card.source() != null, card.id());
 			assertTrue(card.item().startsWith("minecraft:"), card.id());
 			assertTrue(card.chance() > 0 && card.chance() < 5, card.id());
 			assertEquals(card.item().equals("minecraft:player_head"), card.skin() != null, card.id());
@@ -59,5 +61,21 @@ class CardLibraryTest {
 	void chanceIsWrittenWithoutExponent() {
 		assertEquals("0.02% (1 in 5,000)", library.findByItemName("Warden Heart").orElseThrow().chanceText());
 		assertEquals("0.0004% (1 in 250,000)", library.findByItemName("Flame Dye").orElseThrow().chanceText());
+	}
+
+	/** Otherwise a message could belong to two cards. */
+	@Test
+	void noTwoCardsShareAName() {
+		List<String> names = cards.stream()
+				.flatMap(card -> Stream.concat(Stream.of(card.name()), card.aliases().stream()))
+				.map(CardLibrary::simplify).toList();
+		assertEquals(new HashSet<>(names).size(), names.size());
+	}
+
+	/** The book has space for four rows of six cards. */
+	@Test
+	void everyPageFitsIntoTheBook() {
+		library.activities().forEach(activity -> activity.pages()
+				.forEach(page -> assertTrue(page.cards().size() <= 24, page.name())));
 	}
 }

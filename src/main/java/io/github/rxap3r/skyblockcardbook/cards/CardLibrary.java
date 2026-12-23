@@ -14,11 +14,13 @@ import java.util.Optional;
 /** All cards of one activity, read from its card list file. */
 public final class CardLibrary {
 	private final String name;
+	private final String icon;
 	private final List<CardPage> pages;
 	private final Map<String, Card> byName = new HashMap<>();
 
 	private CardLibrary(CardFile file) {
 		this.name = file.name();
+		this.icon = file.icon();
 		this.pages = List.copyOf(file.pages());
 		for (CardPage page : pages) {
 			for (Card card : page.cards()) {
@@ -28,7 +30,7 @@ public final class CardLibrary {
 		}
 	}
 
-	private record CardFile(String activity, String name, List<CardPage> pages) {
+	private record CardFile(String activity, String name, String icon, List<CardPage> pages) {
 	}
 
 	/** Reads a card list that is part of the mod, for example "slayer". */
@@ -54,7 +56,7 @@ public final class CardLibrary {
 	}
 
 	/** Only letters and digits count, so symbols and spacing around a name don't matter. */
-	private static String simplify(String itemName) {
+	static String simplify(String itemName) {
 		return itemName.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
 	}
 
@@ -64,6 +66,11 @@ public final class CardLibrary {
 
 	public String name() {
 		return name;
+	}
+
+	/** The vanilla item on the tab. */
+	public String icon() {
+		return icon;
 	}
 
 	public List<CardPage> pages() {

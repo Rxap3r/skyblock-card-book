@@ -1,6 +1,7 @@
 {
   "activity": "slayer",
   "name": "Slayer",
+  "icon": "minecraft:diamond_sword",
   "pages": [
     {
       "id": "revenant_horror",

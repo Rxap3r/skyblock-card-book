@@ -12,6 +12,7 @@
   "skyblock-card-book.card.times_dropped": "Times dropped: %s",
   "skyblock-card-book.card.best_magic_find": "Best Magic Find: %s",
   "skyblock-card-book.card.source": "Drops from %s %s",
+  "skyblock-card-book.card.other_source": "Drops from %s",
   "skyblock-card-book.card.chance": "Chance: %s",
   "skyblock-card-book.book.settings": "Settings",
   "skyblock-card-book.reveal.new": "New card!",

@@ -1,0 +1,26 @@
+{
+  "activity": "kuudra",
+  "name": "Kuudra",
+  "icon": "minecraft:magma_cream",
+  "pages": [
+    {
+      "id": "kuudra",
+      "name": "Kuudra",
+      "cards": [
+        {"id": "kuudra/molten_belt", "name": "Molten Belt", "color": "dark_purple", "tier": "rare", "chance": 1.27, "source": "Kuudra (Paid Chest)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/molten_belt"},
+        {"id": "kuudra/molten_bracelet", "name": "Molten Bracelet", "color": "dark_purple", "tier": "rare", "chance": 1.27, "source": "Kuudra (Paid Chest)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/molten_bracelet"},
+        {"id": "kuudra/molten_cloak", "name": "Molten Cloak", "color": "dark_purple", "tier": "rare", "chance": 1.27, "source": "Kuudra (Paid Chest)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/molten_cloak"},
+        {"id": "kuudra/molten_necklace", "name": "Molten Necklace", "color": "dark_purple", "tier": "rare", "chance": 1.27, "source": "Kuudra (Paid Chest)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/molten_necklace"},
+        {"id": "kuudra/mandraa", "name": "Mandraa", "color": "blue", "tier": "rare", "chance": 1.24, "source": "Kuudra (Paid Chest)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/mandraa"},
+        {"id": "kuudra/runic_staff", "name": "Aurora Staff", "color": "gold", "tier": "rare", "chance": 1.05, "source": "Kuudra (Paid Chest)", "item": "minecraft:blaze_rod", "model": "hypixel_skyblock:item/uncategorized/aurora_staff"},
+        {"id": "kuudra/hollow_wand", "name": "Hollow Wand", "color": "gold", "tier": "rare", "chance": 1.05, "source": "Kuudra (Paid Chest)", "item": "minecraft:feather", "model": "hypixel_skyblock:item/island_relevant/crimson_isle/armors/hollow/hollow_wand"},
+        {"id": "kuudra/nether_fortress_boss_travel_scroll", "name": "Dusty Travel Scroll to the Kuudra Skull", "color": "dark_purple", "tier": "rare", "chance": 0.8, "source": "Kuudra (Paid Chest)", "item": "minecraft:map"},
+        {"id": "kuudra/burning_kuudra_core", "name": "Burning Kuudra Core", "color": "blue", "tier": "rare", "chance": 0.51, "source": "Kuudra (Paid Chest)", "item": "minecraft:player_head", "skin": "368743497820c08627d2cc5e891c0f9fc3793f75b6e41e140ac9b007d3b505a5"},
+        {"id": "kuudra/ananke_feather", "name": "Ananke Feather", "color": "blue", "tier": "rare", "chance": 0.27, "source": "Kuudra (Paid Chest)", "item": "minecraft:feather"},
+        {"id": "kuudra/hellstorm_staff", "name": "Hellstorm Wand", "color": "dark_purple", "tier": "insane", "chance": 0.1, "source": "Kuudra (Paid Chest)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/hellstorm_wand"},
+        {"id": "kuudra/tormentor", "name": "Tormentor", "color": "gold", "tier": "insane", "chance": 0.1, "source": "Kuudra (Paid Chest)", "item": "minecraft:iron_sword", "model": "hypixel_skyblock:item/island_relevant/crimson_isle/tormentor"},
+        {"id": "kuudra/tentacle_dye", "name": "Tentacle Dye", "color": "dark_purple", "tier": "holo", "chance": 0.005, "source": "Kuudra (Paid Chest)", "item": "minecraft:player_head", "skin": "298bba8068091bfb70d7f97983934b0dea6cf91cc99ea9d14af7e811815c4bf7"}
+      ]
+    }
+  ]
+}

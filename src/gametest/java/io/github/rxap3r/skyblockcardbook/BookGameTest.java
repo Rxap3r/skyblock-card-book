@@ -2,6 +2,10 @@ package io.github.rxap3r.skyblockcardbook;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.rxap3r.skyblockcardbook.book.BookScreen;
+import io.github.rxap3r.skyblockcardbook.cards.AllCards;
+import io.github.rxap3r.skyblockcardbook.cards.Card;
+import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
+import io.github.rxap3r.skyblockcardbook.cards.CardPage;
 import io.github.rxap3r.skyblockcardbook.settings.SettingsScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
@@ -29,6 +33,16 @@ public final class BookGameTest implements FabricClientGameTest {
 			"§d§lCRAZY RARE DROP!  §r§7(§r§f§r§5Beheaded Horror§r§7) §r§b(+190% ✯ Magic Find)",
 			"§c§lINSANE DROP!  §r§7(§r§f§r§6Warden Heart§r§7) §r§b(+305% ✯ Magic Find)",
 			"§5§lVERY RARE DROP!  §r§7(§r§f§r§6Hazmat Enderman§r§7) §r§b(+190% ✯ Magic Find)"
+	};
+
+	private static final String[] OTHER_MESSAGES = {
+			"RARE REWARD! %s found a Necron's Handle in their Bedrock Chest!",
+			"RARE REWARD! %s found a Hellstorm Wand in their Paid Chest!",
+			"§6§lPET DROP! §r§5Squid §r§b(+§r§b168%% §r§b✯ Magic Find§r§b)",
+			"  §r§b§l§r§f§lVANGUARD §r§b§lCORPSE LOOT!",
+			"    §r§9☠ Fine Onyx Gemstone §r§8x2",
+			"    §r§6Shattered Locket",
+			"RARE DROP! You dug out a Minos Relic!"
 	};
 
 	@Override
@@ -75,6 +89,7 @@ public final class BookGameTest implements FabricClientGameTest {
 			context.waitFor(client -> client.gui.screen() == null);
 			testReveals(context);
 			testSettings(context);
+			testTabs(context);
 		}
 	}
 
@@ -133,5 +148,37 @@ public final class BookGameTest implements FabricClientGameTest {
 		context.takeScreenshot("settings");
 		context.runOnClient(client -> client.gui.screen().onClose());
 		context.waitForScreen(BookScreen.class);
+	}
+
+	/** Opens every page of every tab. The book is still open. */
+	private static void testTabs(ClientGameTestContext context) {
+		context.runOnClient(client -> {
+			for (String message : OTHER_MESSAGES) {
+				SkyBlockCardBook.tracker().onServerMessage(message.formatted(client.getUser().getName()), client.getUser().getName());
+			}
+		});
+		AllCards cards = AllCards.load();
+		for (int tab = 0; tab < cards.activities().size(); tab++) {
+			CardLibrary activity = cards.activities().get(tab);
+			int x = context.computeOnClient(client -> (client.gui.screen().width - BookScreen.WIDTH) / 2) + tab * 30 + 14;
+			int y = context.computeOnClient(client -> ((BookScreen) client.gui.screen()).top()) - 14;
+			context.getInput().setCursorPos(x * 3, y * 3);
+			context.waitTicks(2);
+			if (tab == 1) {
+				context.takeScreenshot("tab-tooltip");
+			}
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+			for (CardPage page : activity.pages()) {
+				context.waitTicks(6);
+				context.takeScreenshot("tab-" + activity.name() + "-" + page.id());
+				context.runOnClient(client -> {
+					Card selected = ((BookScreen) client.gui.screen()).selected();
+					if (!page.cards().contains(selected)) {
+						throw new AssertionError(page.name() + " should be open, but the book shows " + selected.id());
+					}
+				});
+				context.getInput().scroll(-1);
+			}
+		}
 	}
 }

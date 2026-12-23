@@ -15,19 +15,22 @@ git log --oneline origin/main..origin/dev
 
 ## In progress
 
-- Stages 1 to 3 are built and work in the real game with made-up messages. They still have to be
+- Stages 1 to 4 are built and work in the real game with made-up messages. They still have to be
   confirmed on Hypixel
 
 ## Next
 
-- Check Stages 1 to 3 on Hypixel. That needs a test build
+- Check Stages 1 to 4 on Hypixel. That needs a test build
 - Fix what the check on Hypixel shows
-- Then Stage 4: reward chests and sacks, and the other tabs
+- Then Stage 5: search, "missing only" filter, total progress and the other extras
 
 ## Not tested on a real device or service
 
 - Everything that comes from Hypixel: the drop messages, profile detection, dye messages (their format
   is unconfirmed) and the item looks from Hypixel's resource pack
+- Which items from dungeon and Kuudra chests are announced in chat at all. If too few are, read the opened
+  chest instead (see the decision in the plan)
+- The formats of the loot lists, gifts and pet messages, which come from SkyHanni's test texts
 - "Off during boss fights": the sidebar text `Slay the boss!` comes from SkyHanni's source and was only
   tried with a made-up sidebar
 - The sounds: a cloud session has no sound output, so choice and volume (`RevealSounds`) were never heard
@@ -39,5 +42,7 @@ git log --oneline origin/main..origin/dev
 
 - No licence chosen yet, so `fabric.mod.json` says "All-Rights-Reserved". Suggestion: MIT, before the
   first release
+- The Kuudra chances come from a wiki page marked as unconfirmed, so a tier there may be wrong. Changing a
+  chance or tier is safe, changing a card id is not
 - Slayer books announced only as "Enchanted Book" can't be matched to a card yet. Idea: compare with
   the item that arrives in the inventory

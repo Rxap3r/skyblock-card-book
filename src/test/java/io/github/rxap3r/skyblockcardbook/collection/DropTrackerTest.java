@@ -3,7 +3,7 @@ package io.github.rxap3r.skyblockcardbook.collection;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
+import io.github.rxap3r.skyblockcardbook.cards.AllCards;
 import io.github.rxap3r.skyblockcardbook.cards.FoundCard;
 import java.nio.file.Path;
 import java.time.Duration;
@@ -31,7 +31,7 @@ class DropTrackerTest {
 	void start() {
 		store = new CollectionStore(folder, message -> { });
 		InstantSource time = () -> now;
-		tracker = new DropTracker(CardLibrary.load("slayer"), store, time.withZone(ZoneOffset.UTC), found::add);
+		tracker = new DropTracker(AllCards.load(), store, time.withZone(ZoneOffset.UTC), found::add);
 	}
 
 	private void messages(String... messages) {
@@ -97,5 +97,36 @@ class DropTrackerTest {
 		messages("Profile ID: " + APPLE, "RARE DROP! (Foul Flesh)", "RARE DROP! (Furball)", "RARE DROP! (Furball)");
 		assertEquals(List.of("Furball", "Furball"), found.stream().map(card -> card.card().name()).toList());
 		assertEquals(List.of(1, 2), found.stream().map(FoundCard::timesDropped).toList());
+	}
+
+	/** The loot list names the item, and the game also sends a message for the rare find. */
+	@Test
+	void oneDropInTwoMessagesCountsOnce() {
+		messages("Profile ID: " + APPLE, "  VANGUARD CORPSE LOOT!", "    Glacite Powder x500",
+				"    Skeleton Key", "    Shattered Locket", "▬".repeat(64), "RARE DROP! Skeleton Key");
+		assertEquals(List.of("Skeleton Key", "Shattered Locket"), itemsOf(APPLE));
+		assertEquals(2, found.size());
+	}
+
+	@Test
+	void theSameMessageTwiceIsTwoDrops() {
+		messages("Profile ID: " + APPLE, "RARE DROP! Sorrow", "RARE DROP! Sorrow");
+		assertEquals(List.of("Sorrow", "Sorrow"), itemsOf(APPLE));
+	}
+
+	@Test
+	void theSameItemLaterIsAnotherDrop() {
+		messages("Profile ID: " + APPLE, "RARE DROP! Skeleton Key");
+		now = now.plus(Duration.ofSeconds(10));
+		messages("  VANGUARD CORPSE LOOT!", "    Skeleton Key");
+		assertEquals(List.of("Skeleton Key", "Skeleton Key"), itemsOf(APPLE));
+	}
+
+	@Test
+	void leavingTheServerEndsALootList() {
+		messages("Profile ID: " + APPLE, "  VANGUARD CORPSE LOOT!");
+		tracker.onDisconnect();
+		messages("Profile ID: " + APPLE, "    Skeleton Key");
+		assertTrue(itemsOf(APPLE).isEmpty());
 	}
 }

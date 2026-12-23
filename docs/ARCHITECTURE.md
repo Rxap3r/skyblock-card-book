@@ -8,8 +8,9 @@ Which file does what, for finding things quickly. Update it when files move.
 | `build.gradle` | Build steps. A compiler warning in our own code fails the build (this is the lint) |
 | `src/main/resources/fabric.mod.json` | What Fabric needs to know about the mod. Versions are filled in from `gradle.properties` |
 | `src/main/java/.../SkyBlockCardBook.java` | Starting point of the mod, and the mod id |
-| `.../chat/ChatParser.java` | Reads drops and profiles from chat text |
-| `.../cards/` | The card list in memory. The data is in `src/main/resources/assets/skyblock-card-book/cards/slayer.json` |
+| `.../chat/ChatParser.java` | Reads drops and profiles from single chat messages |
+| `.../chat/LootList.java` | Reads loot that comes as a list of several messages |
+| `.../cards/` | The card list in memory: `CardLibrary` is one activity, `AllCards` all of them. The data is in `src/main/resources/assets/skyblock-card-book/cards/`, one file per activity |
 | `.../collection/DropTracker.java` | Decides which drop goes into which profile's collection |
 | `.../collection/CollectionStore.java`, `SaveFormat.java` | Saving, backups and restoring collections |
 | `.../storage/` | Shared by all saved files: safe writing (`SafeFile`) and the numbered migrations (`Migrations`) |
@@ -20,6 +21,7 @@ Which file does what, for finding things quickly. Update it when files move.
 | `.../effect/` | Rays, foil, shine and tilt. `Mesh` draws shapes that Minecraft has no function for |
 | `.../reveal/BossFight.java` | Reads the sidebar to see whether the slayer boss is alive |
 | `.../book/BookScreen.java` | The book window |
+| `.../book/BookTabs.java` | The tabs above the book, one per activity |
 | `.../book/CardStyle.java`, `InGameCardStyle.java` | How a card looks, separate from everything else |
 | `.../book/CardText.java` | Card name and tier in the game's colours |
 | `.../book/CardItems.java` | The item on a card: vanilla item, Hypixel model or player head |
@@ -33,7 +35,8 @@ Which file does what, for finding things quickly. Update it when files move.
 
 The environment is called `skyblock-card-book`. It allows package registries, `meta.fabricmc.net`,
 `maven.fabricmc.net`, `piston-meta.mojang.com`, `piston-data.mojang.com`, `libraries.minecraft.net`,
-`resources.download.minecraft.net` and `api.modrinth.com` (version lookups). It has no keys.
+`resources.download.minecraft.net` `api.modrinth.com` (version lookups),
+`discovery.minecraftservices.com`, `textures.minecraft.net` and `hypixelskyblock.minecraft.wiki` (drop chances). It has no keys.
 Its setup script installs Java 25 and downloads the libraries once `gradlew` is on the checked-out branch. Maven Central sometimes
 answers "not found" for files that exist: run the build again, it keeps what it already has.
 
@@ -62,9 +65,13 @@ Always use the names in `InputConstants`.
 |---|---|---|
 | Drop message: `RARE DROP!`, `VERY RARE DROP!`, `CRAZY RARE DROP!` or `INSANE DROP!`, then `(3x Item)` or `Item`, then `(+208% ✯ Magic Find)` | `ChatParser` | Not recorded |
 | Dye message: `WOW! [RANK] Player found Matcha Dye #12!`, sent to everyone. **Written from memory, not confirmed** | `ChatParser` | Not recorded |
+| Pets: `PET DROP! Slug (+168% ✯ Magic Find)`, also `(+1300☘)` or nothing behind the name; `Player has obtained [Lvl 1] Bal!`, sent to others too; `GREAT CATCH! You caught a [Lvl 1] Squid!` | `ChatParser` | Not recorded |
+| Chests: `RARE REWARD! Player found a Item in their Obsidian Chest!`, sent to the whole party. **Not confirmed which items are announced, and whether Kuudra chests are** | `ChatParser` | Not recorded |
+| Loot lists: a heading (`CRYSTAL NUCLEUS LOOT BUNDLE`, `LAPIS CORPSE LOOT!`, `TREE GIFT`, `BONUS GIFT`), items indented by 4 or more spaces, then a line of `▬`. `CHEST REWARDS` as a heading is **a guess** | `LootList` | Not recorded |
+| Gifts: `SWEET! Item gift with Player!`. Diana: `RARE DROP! You dug out a Item!` | `ChatParser` | Not recorded |
 | Sidebar line `Slay the boss!` while the slayer boss is alive, `Boss slain!` afterwards. SkyHanni relies on the same text | `BossFight` | Cards are shown during the fight |
 | Slayer books are sometimes announced only as `Enchanted Book` | `DropTracker` | In the history without a card |
 | `You are playing on profile: Apple (Co-op)`, `Your profile was changed to: Apple`, `Profile ID: <uuid>` | `ChatParser` | Drops go to `unassigned.json` |
-| Item looks from Hypixel's resource pack, such as `hypixel_skyblock:item/...` | `slayer.json`, `CardItems` | A vanilla item, mostly paper |
+| Item looks from Hypixel's resource pack, such as `hypixel_skyblock:item/...` | `cards/*.json`, `CardItems` | A vanilla item, mostly paper |
 | The list of drawn things, `guiRenderState` in `GuiGraphicsExtractor` | `mixin/`, `Mesh` | No rays, foil or shine |
 | Minecraft draws menu items with the tint -1 in `GuiRenderer.submitBlitFromItemAtlas` | `mixin/` | Missing cards show the normal item |

@@ -12,14 +12,15 @@ import java.util.Locale;
  * @param name      item name as the game writes it in chat
  * @param color     Minecraft colour name of the item's rarity
  * @param chance    drop chance in percent at the best boss tier, without Magic Find
- * @param bossTiers boss tiers that drop it, such as "IV-V"
+ * @param bossTiers boss tiers that drop it, such as "IV-V", or null if the source says it all
+ * @param source    what drops it, such as "Sadan (Floor VI)", or null if it is the boss of the page
  * @param item      vanilla item that is shown when nothing better is available
  * @param model     item model from Hypixel's own resource pack, or null
  * @param skin      id of the player head texture on Mojang's servers, or null
  * @param aliases   other names the game has used for the item, or null
  */
 public record Card(String id, String name, String color, CardTier tier, double chance,
-		@SerializedName("boss_tiers") String bossTiers, String item, String model, String skin, List<String> aliases) {
+		@SerializedName("boss_tiers") String bossTiers, String source, String item, String model, String skin, List<String> aliases) {
 	public Card {
 		aliases = aliases == null ? List.of() : List.copyOf(aliases);
 	}

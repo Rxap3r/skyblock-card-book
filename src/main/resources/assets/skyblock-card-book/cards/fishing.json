@@ -1,0 +1,64 @@
+{
+  "activity": "fishing",
+  "name": "Fishing",
+  "icon": "minecraft:fishing_rod",
+  "pages": [
+    {
+      "id": "water",
+      "name": "Water",
+      "cards": [
+        {"id": "water/blessing_6", "name": "Blessing VI", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Bayou Sludgling", "item": "minecraft:enchanted_book"},
+        {"id": "water/edible_seaweed", "name": "Edible Seaweed", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Snapping Turtle", "item": "minecraft:player_head", "skin": "ef77346f5894cf0f5eff2a4c06cb9b6eab0bf39d789191b70cf7c08d36fda248"},
+        {"id": "water/fairy_helmet", "name": "Fairy's Fedora", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Sea Witch", "item": "minecraft:leather_helmet"},
+        {"id": "water/fairy_boots", "name": "Fairy's Galoshes", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Sea Witch", "item": "minecraft:leather_boots"},
+        {"id": "water/fairy_chestplate", "name": "Fairy's Polo", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Sea Witch", "item": "minecraft:leather_chestplate"},
+        {"id": "water/fairy_leggings", "name": "Fairy's Trousers", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Sea Witch", "item": "minecraft:leather_leggings"},
+        {"id": "water/pet_item_lucky_clover_drop", "name": "Lucky Clover Core", "color": "dark_purple", "tier": "rare", "chance": 1.0, "source": "Carrot King", "item": "minecraft:lime_dye"},
+        {"id": "water/octopus_tendril", "name": "Octopus Tendril", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Blue Ringed Octopus", "item": "minecraft:player_head", "skin": "4bf58283ffca8bdc59436e83d94e9f134426316b99bab5b9af90dffdb082a056"},
+        {"id": "water/overflowing_trash_can", "name": "Overflowing Trash Can", "color": "green", "tier": "rare", "chance": 1.0, "source": "Dumpster Diver", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/overflowing_trash_can"},
+        {"id": "water/tiki_mask", "name": "Tiki Mask", "color": "gold", "tier": "rare", "chance": 0.66, "source": "Wiki Tiki", "item": "minecraft:player_head", "skin": "f3c802e580bfefc18c4af94cceb82968b5b4aeab0d832346a633a7473a41dfac"},
+        {"id": "water/frail_6", "name": "Frail VI", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Catfish", "item": "minecraft:enchanted_book"},
+        {"id": "water/magnet_6", "name": "Magnet VI", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Rider of the Deep", "item": "minecraft:enchanted_book"},
+        {"id": "water/squid_boots", "name": "Squid Boots", "color": "green", "tier": "rare", "chance": 0.5, "source": "Inkling", "item": "minecraft:leather_boots"},
+        {"id": "water/squid_pet", "name": "Squid Pet", "color": "gold", "tier": "rare", "chance": 0.5, "source": "Inkling", "item": "minecraft:player_head", "skin": "01433be242366af126da434b8735df1eb5b3cb2cede39145974e9c483607bac"},
+        {"id": "water/titanoboa_shed", "name": "Titanoboa Shed", "color": "gold", "tier": "rare", "chance": 0.5, "source": "Titanoboa", "item": "minecraft:paper", "model": "hypixel_skyblock:item/fishing/misc/titanboa_shed"},
+        {"id": "water/pet_item_fishing_skill_boost_epic", "name": "Epic Fishing Growth Boost", "color": "dark_purple", "tier": "insane", "chance": 0.1, "source": "Manta Ray", "item": "minecraft:fishing_rod"},
+        {"id": "water/pet_item_fishing_skill_boost_rare", "name": "Rare Fishing Growth Boost", "color": "blue", "tier": "insane", "chance": 0.1, "source": "Snapping Turtle", "item": "minecraft:fishing_rod"},
+        {"id": "water/pet_item_fishing_skill_boost_uncommon", "name": "Uncommon Fishing Growth Boost", "color": "green", "tier": "insane", "chance": 0.1, "source": "Inkling", "item": "minecraft:fishing_rod"}
+      ]
+    },
+    {
+      "id": "lava",
+      "name": "Lava",
+      "cards": [
+        {"id": "lava/blazen_sphere", "name": "Blazen Sphere", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Lava Blaze", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/blazen_sphere"},
+        {"id": "lava/burnt_texts", "name": "Burnt Texts", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Ragnarok", "item": "minecraft:player_head", "skin": "78bd1889bf8a635ec71fc05b1ed548763778e3d371926d39a62c29d350c48b49"},
+        {"id": "lava/eternal_flame_ring", "name": "Eternal Flame Ring", "color": "green", "tier": "rare", "chance": 1.0, "source": "Lava Pigman", "item": "minecraft:player_head", "skin": "c9385651845f8bfe186c30da81bacd6971aa51be3b5001fc4ea5cf1af8f23c33"},
+        {"id": "lava/magma_core", "name": "Magma Core", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Lava Pigman", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/magma_core"},
+        {"id": "lava/pitchin_koi", "name": "Pitchin' Koi", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Lava Leech", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/pitchin_koi"},
+        {"id": "lava/magmarizer_6", "name": "Pyroclasm VI", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Magma Pillar", "item": "minecraft:enchanted_book"},
+        {"id": "lava/severed_pincer", "name": "Severed Pincer", "color": "gold", "tier": "rare", "chance": 0.5, "source": "Fiery Scuttler", "item": "minecraft:player_head", "skin": "7e1e0701f1f9e974765e4f2a7c33a9458c598334401538dc9f21f5ed7e35f79a"},
+        {"id": "lava/scuttler_shell", "name": "Scuttler Shell", "color": "light_purple", "tier": "rare", "chance": 0.33, "source": "Fiery Scuttler", "item": "minecraft:player_head", "skin": "74c4857e7a1996825ce8ad3658b7188800d1bbc212fa2257c75530759dc687eb"},
+        {"id": "lava/pet_item_combat_skill_boost_epic", "name": "Epic Combat Growth Boost", "color": "dark_purple", "tier": "insane", "chance": 0.1, "source": "Pyroclastic Worm", "item": "minecraft:iron_sword"},
+        {"id": "lava/fire_protection_6", "name": "Fire Protection VI", "color": "blue", "tier": "holo", "chance": 0.05, "source": "Fireproof Witch", "item": "minecraft:enchanted_book"}
+      ]
+    },
+    {
+      "id": "special_waters",
+      "name": "Special Waters",
+      "cards": [
+        {"id": "special_waters/distant_echo", "name": "Distant Echo", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Silkbreeze", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/distant_echo"},
+        {"id": "special_waters/lucky_hoof", "name": "Lucky Hoof", "color": "green", "tier": "rare", "chance": 1.0, "source": "Nightmare", "item": "minecraft:iron_horse_armor"},
+        {"id": "special_waters/megalodon_pet", "name": "Megalodon Pet", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Great White Shark", "item": "minecraft:player_head", "skin": "a94ae433b301c7fb7c68cba625b0bd36b0b14190f20e34a7c8ee0d9de06d53b9"},
+        {"id": "special_waters/prince_crown_jewel", "name": "Prince's Crown Jewel", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Frog Prince", "item": "minecraft:gold_nugget"},
+        {"id": "special_waters/reinforced_netting", "name": "Reinforced Netting", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Giant Isopod", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/foraging_3/reinforced_netting"},
+        {"id": "special_waters/vibrant_coral", "name": "Vibrant Coral", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Nessie", "item": "minecraft:tube_coral"},
+        {"id": "special_waters/water_hyacinth", "name": "Water Hyacinth", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Torrid", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/water_hyacinth"},
+        {"id": "special_waters/reverse_reforge_stone_core", "name": "eroC enotS egrofeR", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Gorf", "item": "minecraft:paper", "model": "hypixel_skyblock:item/fishing/lotus_atoll/eroc_enots_egrofer"},
+        {"id": "special_waters/icy_sinker", "name": "Icy Sinker", "color": "white", "tier": "rare", "chance": 0.5, "source": "Frozen Steve", "item": "minecraft:paper", "model": "hypixel_skyblock:item/fishing/rod_part/sinker/icy_sinker"},
+        {"id": "special_waters/sea_brine", "name": "Sea Brine", "color": "green", "tier": "rare", "chance": 0.5, "source": "Brineling", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/foraging_3/sea_brine"},
+        {"id": "special_waters/pet_item_foraging_skill_boost_uncommon", "name": "Uncommon Foraging Growth Boost", "color": "green", "tier": "insane", "chance": 0.1, "source": "Ent", "item": "minecraft:iron_axe"}
+      ]
+    }
+  ]
+}

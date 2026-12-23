@@ -10,6 +10,10 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
   profile. Hidden drop messages count too
 - A card book that opens with K (changeable in Controls): one page per Slayer boss with 68 cards in four
   tiers. Missing cards are silhouettes, hovering shows where a card drops, and clicking shows it large
+- Five more tabs in the book: Dungeons, Kuudra, Fishing, Mining and Misc, with 214 new cards. Hover over a
+  tab to see how many of its cards you have
+- More drops are recognised: pets, rare finds in your dungeon chests, Crystal Nucleus bundles, mineshaft
+  corpses, tree gifts, Jerry gifts and Diana's burrows. A drop that the game announces twice counts once
 - A dropped card is now revealed on screen: it arrives face down and flips over. Holo cards use the full
   screen and fly into the book, all others slide in as a small popup at the left edge. You can keep
   playing meanwhile

@@ -11,8 +11,9 @@ face-down card, flips over and flies into your collection book.
 
 ## Working so far
 
-- Rare Slayer drops become cards as soon as the game announces them in chat
-- A book that opens with **K** (change it under Options → Controls), with a page per Slayer boss
+- Rare drops become cards as soon as the game announces them in chat: 282 cards from Slayers, Dungeons,
+  Kuudra, Fishing, Mining and more
+- A book that opens with **K** (change it under Options → Controls), with a tab per activity and a page per boss or area
 - A reveal when a card drops: a small popup at the side, or the full screen for Holo cards. Several cards
   at once become a summary, and cards wait until your Slayer boss is dead
 - Effects: holo foil, rays of light, sounds, and a card that leans towards your mouse
@@ -24,10 +25,11 @@ face-down card, flips over and flies into your collection book.
 
 ## Planned
 
-- Tabs for Dungeons, Kuudra, Fishing, Mining and more
+- Search, a filter for missing cards, total progress, and marking old drops by hand
 
 The mod only shows things. It never plays for you.
 
-The card list is based on data from the NotEnoughUpdates project, see [THIRD_PARTY.md](THIRD_PARTY.md).
+The card list is based on data from the NotEnoughUpdates project and the
+Hypixel SkyBlock Wiki, see [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Not affiliated with or endorsed by Hypixel, Mojang or Microsoft.

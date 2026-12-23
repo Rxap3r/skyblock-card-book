@@ -1,5 +1,9 @@
 # Third-party data
 
+The drop chances of the Kuudra chest and the Crystal Nucleus are facts taken from the Hypixel SkyBlock Wiki:
+[Kuudra/Loot](https://hypixelskyblock.minecraft.wiki/w/Kuudra/Loot) and
+[Crystal Nucleus](https://hypixelskyblock.minecraft.wiki/w/Crystal_Nucleus). No text or pictures were copied.
+
 The card list (item names, drop chances and references to item looks) is based on the
 [NotEnoughUpdates item repository](https://github.com/NotEnoughUpdates/NotEnoughUpdates-REPO):
 

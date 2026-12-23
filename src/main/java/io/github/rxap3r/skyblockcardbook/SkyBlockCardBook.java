@@ -2,7 +2,7 @@ package io.github.rxap3r.skyblockcardbook;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.rxap3r.skyblockcardbook.book.BookScreen;
-import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
+import io.github.rxap3r.skyblockcardbook.cards.AllCards;
 import io.github.rxap3r.skyblockcardbook.collection.CollectionStore;
 import io.github.rxap3r.skyblockcardbook.collection.DropTracker;
 import io.github.rxap3r.skyblockcardbook.reveal.RevealOverlay;
@@ -45,12 +45,12 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
-		CardLibrary library = CardLibrary.load("slayer");
+		AllCards cards = AllCards.load();
 		Path folder = FabricLoader.getInstance().getConfigDir().resolve(MOD_ID);
 		CollectionStore store = new CollectionStore(folder.resolve("collections"), WARNINGS::add);
 		SettingsStore settings = new SettingsStore(folder.resolve("settings.json"), WARNINGS::add);
 		reveals = new RevealOverlay(settings::get);
-		tracker = new DropTracker(library, store, Clock.systemUTC(), reveals::add);
+		tracker = new DropTracker(cards, store, Clock.systemUTC(), reveals::add);
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "reveal"), reveals);
 
 		// Another mod may hide a drop message, but the drop still counts.
@@ -66,7 +66,7 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			showWarnings(client);
 			while (openBook.consumeClick()) {
-				client.gui.setScreen(new BookScreen(library, tracker.currentCollection(), openBook,
+				client.gui.setScreen(new BookScreen(cards, tracker.currentCollection(), openBook,
 						settings));
 			}
 		});

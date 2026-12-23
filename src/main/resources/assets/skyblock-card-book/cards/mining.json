@@ -1,0 +1,56 @@
+{
+  "activity": "mining",
+  "name": "Mining",
+  "icon": "minecraft:diamond_pickaxe",
+  "pages": [
+    {
+      "id": "crystal_nucleus",
+      "name": "Crystal Nucleus",
+      "cards": [
+        {"id": "crystal_nucleus/pet_item_quick_claw", "name": "Quick Claw", "color": "gold", "tier": "rare", "chance": 0.2767, "source": "the Crystal Nucleus", "item": "minecraft:player_head", "skin": "6312a5a12ecb24d6852db388e6a34721cc67f522ccde7e824b9f75e95036ac93"},
+        {"id": "crystal_nucleus/divan_alloy", "name": "Divan's Alloy", "color": "gold", "tier": "insane", "chance": 0.094, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/divans_alloy"},
+        {"id": "crystal_nucleus/flawless_amber_gem", "name": "Flawless Amber Gemstone", "color": "dark_purple", "tier": "insane", "chance": 0.083, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/collections/gemstone/amber/flawless_amber_gem"},
+        {"id": "crystal_nucleus/flawless_amethyst_gem", "name": "Flawless Amethyst Gemstone", "color": "dark_purple", "tier": "insane", "chance": 0.083, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/collections/gemstone/amethyst/flawless_amethyst_gem"},
+        {"id": "crystal_nucleus/flawless_jade_gem", "name": "Flawless Jade Gemstone", "color": "dark_purple", "tier": "insane", "chance": 0.083, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/collections/gemstone/jade/flawless_jade_gem"},
+        {"id": "crystal_nucleus/flawless_ruby_gem", "name": "Flawless Ruby Gemstone", "color": "dark_purple", "tier": "insane", "chance": 0.083, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/collections/gemstone/ruby/flawless_ruby_gem"},
+        {"id": "crystal_nucleus/flawless_sapphire_gem", "name": "Flawless Sapphire Gemstone", "color": "dark_purple", "tier": "insane", "chance": 0.083, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/collections/gemstone/sapphire/flawless_sapphire_gem"},
+        {"id": "crystal_nucleus/flawless_topaz_gem", "name": "Flawless Topaz Gemstone", "color": "dark_purple", "tier": "insane", "chance": 0.083, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/collections/gemstone/topaz/flawless_topaz_gem"},
+        {"id": "crystal_nucleus/flawless_jasper_gem", "name": "Flawless Jasper Gemstone", "color": "dark_purple", "tier": "holo", "chance": 0.0277, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/collections/gemstone/jasper/flawless_jasper_gem"}
+      ]
+    },
+    {
+      "id": "mines",
+      "name": "Mines",
+      "cards": [
+        {"id": "mines/glacite_boots", "name": "Glacite Boots", "color": "dark_purple", "tier": "rare", "chance": 1.0, "source": "Glacite Walker", "item": "minecraft:leather_boots"},
+        {"id": "mines/glacite_chestplate", "name": "Glacite Chestplate", "color": "dark_purple", "tier": "rare", "chance": 1.0, "source": "Glacite Walker", "item": "minecraft:leather_chestplate"},
+        {"id": "mines/glacite_helmet", "name": "Glacite Helmet", "color": "dark_purple", "tier": "rare", "chance": 1.0, "source": "Glacite Walker", "item": "minecraft:packed_ice"},
+        {"id": "mines/glacite_leggings", "name": "Glacite Leggings", "color": "dark_purple", "tier": "rare", "chance": 1.0, "source": "Glacite Walker", "item": "minecraft:leather_leggings"},
+        {"id": "mines/volta", "name": "Volta", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Ghost", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/volta"},
+        {"id": "mines/scatha_pet", "name": "Scatha Pet", "color": "gold", "tier": "rare", "chance": 0.75, "source": "Scatha", "item": "minecraft:player_head", "skin": "df03ad96092f3f789902436709cdf69de6b727c121b3c2daef9ffa1ccaed186c"},
+        {"id": "mines/salmon_opal", "name": "Kaleidoscopic Mineral", "color": "green", "tier": "rare", "chance": 0.5, "source": "Treasure Hoarder", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/salmon_opal"},
+        {"id": "mines/plasma", "name": "Plasma", "color": "blue", "tier": "rare", "chance": 0.4, "source": "Ghost", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/plasma"},
+        {"id": "mines/sorrow", "name": "Sorrow", "color": "blue", "tier": "rare", "chance": 0.4, "source": "Ghost", "item": "minecraft:ghast_tear", "model": "hypixel_skyblock:item/uncategorized/sorrow"},
+        {"id": "mines/lapis_legacy_disc", "name": "Gunpowder Mines Legacy Disc", "color": "blue", "tier": "insane", "chance": 0.1, "source": "Sneaky Creeper", "item": "minecraft:music_disc_wait"},
+        {"id": "mines/pet_item_exp_share_drop", "name": "Exp Share Core", "color": "dark_purple", "tier": "holo", "chance": 0.02, "source": "Sneaky Creeper", "item": "minecraft:yellow_dye"},
+        {"id": "mines/ghost_boots", "name": "Ghostly Boots", "color": "dark_purple", "tier": "holo", "chance": 0.02, "source": "Ghost", "item": "minecraft:leather_boots"},
+        {"id": "mines/bal_pet", "name": "Bal Pet", "color": "gold", "tier": "holo", "chance": 0.015, "source": "Bal", "item": "minecraft:player_head", "skin": "c469ba2047122e0a2de3c7437ad3dd5d31f1ac2d27abde9f8841e1d92a8c5b75"}
+      ]
+    },
+    {
+      "id": "glacite_mineshafts",
+      "name": "Glacite Mineshafts",
+      "cards": [
+        {"id": "glacite_mineshafts/tungsten_plate", "name": "Tungsten Plate", "color": "blue", "tier": "rare", "chance": 0.91, "source": "Vanguard Corpse", "item": "minecraft:paper", "model": "hypixel_skyblock:item/glacite/tungsten/tungsten_plate"},
+        {"id": "glacite_mineshafts/umber_plate", "name": "Umber Plate", "color": "blue", "tier": "rare", "chance": 0.91, "source": "Vanguard Corpse", "item": "minecraft:paper", "model": "hypixel_skyblock:item/glacite/umber/umber_plate"},
+        {"id": "glacite_mineshafts/littlefoot_fluff", "name": "Littlefoot Fluff", "color": "gold", "tier": "rare", "chance": 0.75, "source": "Littlefoot", "item": "minecraft:light_gray_dye"},
+        {"id": "glacite_mineshafts/bejeweled_handle", "name": "Bejeweled Handle", "color": "blue", "tier": "rare", "chance": 0.59, "source": "Lapis Corpse", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/bejeweled_handle"},
+        {"id": "glacite_mineshafts/caged_wisp", "name": "Caged Wisp", "color": "gold", "tier": "rare", "chance": 0.3, "source": "Vanguard Corpse", "item": "minecraft:player_head", "skin": "eaf9810a74e7a82c0c2c44566d13e050519ac3520f0da58c074ae07f0385b479"},
+        {"id": "glacite_mineshafts/frozen_scute", "name": "Frozen Scute", "color": "light_purple", "tier": "rare", "chance": 0.3, "source": "Vanguard Corpse", "item": "minecraft:player_head", "skin": "3fd163fb127bc2fd02cb6f60c2ba03a5dc5ac8c7655f9166afbff10a53217064"},
+        {"id": "glacite_mineshafts/skeleton_key", "name": "Skeleton Key", "color": "gold", "tier": "rare", "chance": 0.3, "source": "Vanguard Corpse", "item": "minecraft:paper", "model": "hypixel_skyblock:item/glacite/uncategorized/skeleton_key"},
+        {"id": "glacite_mineshafts/shattered_pendant", "name": "Shattered Locket", "color": "gold", "tier": "very_rare", "chance": 0.15, "source": "Vanguard Corpse", "item": "minecraft:player_head", "skin": "d185a3ddade2cdadf404c91457331764fadc920a2142197f995910686e8bd688"},
+        {"id": "glacite_mineshafts/glacite_shard", "name": "Glacite Chunk", "color": "gold", "tier": "insane", "chance": 0.1, "source": "Glacite Mutt", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/glacite_shard"}
+      ]
+    }
+  ]
+}

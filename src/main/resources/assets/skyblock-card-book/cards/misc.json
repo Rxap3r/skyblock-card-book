@@ -1,0 +1,153 @@
+{
+  "activity": "misc",
+  "name": "Misc",
+  "icon": "minecraft:ender_chest",
+  "pages": [
+    {
+      "id": "the_end",
+      "name": "The End",
+      "cards": [
+        {"id": "the_end/ender_monocle", "name": "Ender Monocle", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Seer", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/ender_monocle"},
+        {"id": "the_end/power_7", "name": "Power VII", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Superior Ender Dragon", "item": "minecraft:enchanted_book"},
+        {"id": "the_end/end_stone_bow", "name": "End Stone Bow", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Seer", "item": "minecraft:bow", "model": "hypixel_skyblock:item/island_relevant/combat_3/weapons/end_stone_bow"},
+        {"id": "the_end/obsidian_chestplate", "name": "Obsidian Chestplate", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Obsidian Defender", "item": "minecraft:leather_chestplate"},
+        {"id": "the_end/protection_7", "name": "Protection VII", "color": "blue", "tier": "very_rare", "chance": 0.2, "source": "End Stone Protector", "item": "minecraft:enchanted_book"},
+        {"id": "the_end/pet_item_tier_boost_drop", "name": "Tier Boost Core", "color": "gold", "tier": "very_rare", "chance": 0.2, "source": "End Stone Protector", "item": "minecraft:red_dye"},
+        {"id": "the_end/ender_dragon_pet", "name": "Ender Dragon Pet", "color": "gold", "tier": "very_rare", "chance": 0.125, "source": "Young Ender Dragon", "item": "minecraft:player_head", "skin": "aec3ff563290b13ff3bcc36898af7eaa988b6cc18dc254147f58374afe9b21b9"},
+        {"id": "the_end/enderman_cortex_rewriter", "name": "Enderman Cortex Rewriter", "color": "light_purple", "tier": "insane", "chance": 0.1, "source": "Voidling Extremist", "item": "minecraft:player_head", "skin": "eb07594e2df273921a77c101d0bfdfa1115abed5b9b2029eb496ceba9bdbb4b3"},
+        {"id": "the_end/enderman_pet", "name": "Enderman Pet", "color": "gold", "tier": "insane", "chance": 0.1, "source": "Enderman", "item": "minecraft:player_head", "skin": "9f31c9b5a2bfe7443645b4e7e8ea408b04d554a9200b00afd574ce924b555ecb"},
+        {"id": "the_end/pet_item_combat_skill_boost_rare", "name": "Rare Combat Growth Boost", "color": "blue", "tier": "insane", "chance": 0.1, "source": "Seer", "item": "minecraft:iron_sword"}
+      ]
+    },
+    {
+      "id": "crimson_isle",
+      "name": "Crimson Isle",
+      "cards": [
+        {"id": "crimson_isle/flames", "name": "Flames", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Cinderbat", "item": "minecraft:blaze_powder", "model": "hypixel_skyblock:item/uncategorized/flames"},
+        {"id": "crimson_isle/netherrack_looking_sunshade", "name": "Netherrack-Looking Sunshade", "color": "white", "tier": "rare", "chance": 1.0, "source": "Millennia-Aged Blaze", "item": "minecraft:player_head", "skin": "6c930b0a2d87f2dddb409a302f9591897184f29ecc97b5ca5cdec1cd69839597"},
+        {"id": "crimson_isle/rampart_chestplate", "name": "Rampart Chestplate", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Wither Skeleton", "item": "minecraft:leather_chestplate"},
+        {"id": "crimson_isle/counter_strike_5", "name": "Counter-Strike V", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Mage Outlaw", "item": "minecraft:enchanted_book"},
+        {"id": "crimson_isle/fire_freeze_staff", "name": "Fire Freeze Staff", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Mage Outlaw", "item": "minecraft:dandelion", "model": "hypixel_skyblock:item/uncategorized/fire_freeze_staff"},
+        {"id": "crimson_isle/fire_fury_staff", "name": "Fire Fury Staff", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Magma Boss", "item": "minecraft:blaze_rod", "model": "hypixel_skyblock:item/uncategorized/fire_fury_staff"},
+        {"id": "crimson_isle/fire_veil_wand", "name": "Fire Veil Wand", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Ashfang", "item": "minecraft:blaze_rod", "model": "hypixel_skyblock:item/uncategorized/fire_veil_wand"},
+        {"id": "crimson_isle/flaming_fist", "name": "Flaming Fist", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Barbarian Duke X", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/flaming_fist"},
+        {"id": "crimson_isle/molten_cube", "name": "Molten Cube", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Magma Boss", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/molten_cube"},
+        {"id": "crimson_isle/ragnarock_axe", "name": "Ragnarock", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Bladesoul", "item": "minecraft:golden_sword", "model": "hypixel_skyblock:item/events/april_fools/ragnarock"},
+        {"id": "crimson_isle/vicious_3", "name": "Vicious III", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Barbarian Duke X", "item": "minecraft:enchanted_book"},
+        {"id": "crimson_isle/wand_of_strength", "name": "Wand of Strength", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Mage Outlaw", "item": "minecraft:stick", "model": "hypixel_skyblock:item/uncategorized/wand_of_strength"},
+        {"id": "crimson_isle/fire_aspect_3", "name": "Fire Aspect III", "color": "blue", "tier": "insane", "chance": 0.1, "source": "Millennia-Aged Blaze", "item": "minecraft:enchanted_book"}
+      ]
+    },
+    {
+      "id": "mythological",
+      "name": "Mythological Ritual",
+      "cards": [
+        {"id": "mythological/brain_food", "name": "Brain Food", "color": "dark_purple", "tier": "rare", "chance": 1.0, "source": "Empyrean Sphinx", "item": "minecraft:player_head", "skin": "867e27a256cdb7b741dbfe8419f5f3d89bdfbd52a1b3f0fdb9c95edeeafc1f3f"},
+        {"id": "mythological/manti_core", "name": "Manti-core", "color": "gold", "tier": "rare", "chance": 0.75, "source": "Manticore", "item": "minecraft:player_head", "skin": "d4f1eb29bf8314703394c624c5832e0dfbce8fa6c25870205d67d96ed743bf90"},
+        {"id": "mythological/shimmering_wool", "name": "Shimmering Wool", "color": "gold", "tier": "rare", "chance": 0.75, "source": "Empyrean King Minos", "item": "minecraft:yellow_wool"},
+        {"id": "mythological/looting_new_7", "name": "Looting VII", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Exalted Sphinx", "item": "minecraft:enchanted_book"},
+        {"id": "mythological/daedalus_stick", "name": "Daedalus Stick", "color": "gold", "tier": "rare", "chance": 0.4, "source": "Empyrean Minotaur", "item": "minecraft:stick"},
+        {"id": "mythological/minos_relic", "name": "Minos Relic", "color": "dark_purple", "tier": "very_rare", "chance": 0.15, "source": "Empyrean Minos Champion", "item": "minecraft:player_head", "skin": "40b4648cbd817c7b5fc654c9c054e360d81bbfe1a00f214657a174e3e0d07d21"}
+      ]
+    },
+    {
+      "id": "hub_and_park",
+      "name": "Hub and Park",
+      "cards": [
+        {"id": "hub_and_park/harvesting_6", "name": "Harvesting VI", "color": "blue", "tier": "rare", "chance": 0.9611, "source": "Shiny Pig", "item": "minecraft:enchanted_book"},
+        {"id": "hub_and_park/golden_powder", "name": "Golden Powder", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Golden Ghoul", "item": "minecraft:glowstone_dust", "model": "hypixel_skyblock:item/uncategorized/golden_powder"},
+        {"id": "hub_and_park/strong_wolf_catalyst", "name": "Strong Wolf Catalyst", "color": "dark_purple", "tier": "rare", "chance": 0.5, "source": "Poochtergeist", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/strong_wolf_catalyst"},
+        {"id": "hub_and_park/weak_wolf_catalyst", "name": "Weak Wolf Catalyst", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Soul of the Alpha", "item": "minecraft:bone", "model": "hypixel_skyblock:item/uncategorized/weak_wolf_catalyst"},
+        {"id": "hub_and_park/wolf_talisman", "name": "Wolf Talisman", "color": "green", "tier": "rare", "chance": 0.5, "source": "Old Wolf", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/wolf/wolf_talisman"},
+        {"id": "hub_and_park/pet_item_flying_pig", "name": "Flying Pig", "color": "blue", "tier": "very_rare", "chance": 0.1442, "source": "Shiny Pig", "item": "minecraft:feather"},
+        {"id": "hub_and_park/ghoul_pet", "name": "Ghoul Pet", "color": "gold", "tier": "insane", "chance": 0.1, "source": "Golden Ghoul", "item": "minecraft:player_head", "skin": "1e1109bbd1f82c182363ed53b624b688924447f9f68b929674ad37f3cef762a8"},
+        {"id": "hub_and_park/hound_pet", "name": "Hound Pet", "color": "gold", "tier": "insane", "chance": 0.1, "source": "Poochtergeist", "item": "minecraft:player_head", "skin": "1290ad550c376d0108b5be22dd5a4082a8621cf9d40b2807156ca1950d246207"},
+        {"id": "hub_and_park/blood_god_crest", "name": "Blood God Crest", "color": "white", "tier": "insane", "chance": 0.0961, "source": "Shiny Pig", "item": "minecraft:player_head", "skin": "5b8b51eaefe0e3a10ad7fa1627801d2ce4412b4e432685906192f83283708233"},
+        {"id": "hub_and_park/restless_cave_travel_scroll", "name": "Travel Scroll to Restless Cave", "color": "blue", "tier": "holo", "chance": 0.05, "source": "Poochtergeist", "item": "minecraft:map"},
+        {"id": "hub_and_park/potato_talisman", "name": "Potato Talisman", "color": "white", "tier": "holo", "chance": 0.0481, "source": "Shiny Pig", "item": "minecraft:player_head", "skin": "318476e3cf0d5fc8ab1761065cf0e372b11004ed4c97156396e17c869b4aa389"},
+        {"id": "hub_and_park/park_cave_travel_scroll", "name": "Travel Scroll to Howling Cave", "color": "blue", "tier": "holo", "chance": 0.025, "source": "Pack Spirit", "item": "minecraft:map"},
+        {"id": "hub_and_park/park_soul_cave_travel_scroll", "name": "Travel Scroll to Soul Cave", "color": "blue", "tier": "holo", "chance": 0.025, "source": "Howling Spirit", "item": "minecraft:map"},
+        {"id": "hub_and_park/park_spirit_cave_travel_scroll", "name": "Travel Scroll to Spirit Cave", "color": "blue", "tier": "holo", "chance": 0.025, "source": "Wild Spirit", "item": "minecraft:map"}
+      ]
+    },
+    {
+      "id": "galatea",
+      "name": "Foraging",
+      "cards": [
+        {"id": "galatea/behemoth_pot_of_honeycomb", "name": "Behemoth Pot of Honeycomb", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Beeheemoth", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/foraging_3/honey/pots/honey_pot_behemoth"},
+        {"id": "galatea/sweep_booster", "name": "Common Sweep Booster", "color": "white", "tier": "rare", "chance": 1.0, "source": "Mangrove Tree Gift", "aliases": ["Sweep Booster"], "item": "minecraft:paper", "model": "hypixel_skyblock:item/boosters/common/booster_sweep"},
+        {"id": "galatea/signal_enhancer", "name": "Signal Enhancer", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Mangrove Tree Gift", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/foraging_2/signal_enhancer"},
+        {"id": "galatea/arcane_6", "name": "Woodsplitter VI", "color": "blue", "tier": "rare", "chance": 1.0, "source": "Mochibear", "item": "minecraft:enchanted_book"},
+        {"id": "galatea/foraging_wisdom_booster", "name": "Common Foraging Wisdom Booster", "color": "white", "tier": "rare", "chance": 0.5, "source": "Mangrove Tree Gift", "aliases": ["Foraging Wisdom Booster"], "item": "minecraft:paper", "model": "hypixel_skyblock:item/boosters/common/booster_foraging_wisdom"},
+        {"id": "galatea/ultimate_first_impression_1", "name": "First Impression I", "color": "light_purple", "tier": "rare", "chance": 0.4, "source": "Mangrove Tree Gift", "item": "minecraft:enchanted_book"},
+        {"id": "galatea/pet_item_foraging_skill_boost_rare", "name": "Rare Foraging Growth Boost", "color": "blue", "tier": "rare", "chance": 0.3, "source": "Poochtergeist", "item": "minecraft:iron_axe"},
+        {"id": "galatea/karma_1", "name": "Karma I", "color": "blue", "tier": "very_rare", "chance": 0.2, "source": "Helix Tree Gift", "item": "minecraft:enchanted_book"},
+        {"id": "galatea/ultimate_missile_1", "name": "Missile I", "color": "light_purple", "tier": "very_rare", "chance": 0.2, "source": "Mangrove Tree Gift", "item": "minecraft:enchanted_book"},
+        {"id": "galatea/stealth_1", "name": "Stealth I", "color": "blue", "tier": "insane", "chance": 0.1, "source": "Chillshot", "item": "minecraft:enchanted_book"},
+        {"id": "galatea/tree_the_fish", "name": "Tree the Fish", "color": "red", "tier": "holo", "chance": 0.05, "source": "Mangrove Tree Gift", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/foraging_2/fish_family/tree_the_fish"},
+        {"id": "galatea/axe_fading_white_rune_1", "name": "◆ Fading White Rune I", "color": "white", "tier": "holo", "chance": 0.05, "source": "Fig Tree Gift", "item": "minecraft:player_head", "skin": "771cadef7545fcb881a4eebaaec93ef2fa5f1e0e99b60d26805cf9c60113f49"},
+        {"id": "galatea/pet_item_foraging_skill_boost_epic", "name": "Epic Foraging Growth Boost", "color": "dark_purple", "tier": "holo", "chance": 0.025, "source": "Helix Tree Gift", "item": "minecraft:iron_axe"},
+        {"id": "galatea/forests_favor", "name": "Forest's Favor", "color": "gold", "tier": "holo", "chance": 0.02, "source": "Helix Tree Gift", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/foraging_3/enchantmentupgrades/forests_favor"},
+        {"id": "galatea/axe_fading_blue_rune_1", "name": "◆ Fading Blue Rune I", "color": "blue", "tier": "holo", "chance": 0.02, "source": "Helix Tree Gift", "item": "minecraft:player_head", "skin": "25111795c18e2d910240dabfcbbab655c00e5bc1c710c30b6f2d2f95e7f75f77"},
+        {"id": "galatea/axe_fading_green_rune_1", "name": "◆ Fading Green Rune I", "color": "green", "tier": "holo", "chance": 0.02, "source": "Mangrove Tree Gift", "item": "minecraft:player_head", "skin": "d56d420b2b904debd7be3a157d330e17264f1cf302a2d2022b9e46538653b8b0"}
+      ]
+    },
+    {
+      "id": "garden",
+      "name": "Garden Pests",
+      "cards": [
+        {"id": "garden/chirping_stereo", "name": "Chirping Stereo", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Cricket", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/garden/pests/chirping_stereo"},
+        {"id": "garden/squeaky_mousemat", "name": "Squeaky Mousemat", "color": "gold", "tier": "rare", "chance": 1.0, "source": "Field Mouse", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/squeaky_mousemat"},
+        {"id": "garden/wriggling_larva", "name": "Wriggling Larva", "color": "dark_purple", "tier": "rare", "chance": 1.0, "source": "Moth", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/garden/pests/wriggling_larva"},
+        {"id": "garden/atmospheric_filter", "name": "Atmospheric Filter", "color": "blue", "tier": "rare", "chance": 0.5, "source": "Mite", "item": "minecraft:player_head", "skin": "d3cf5cd92c1ba0a7d7bb1f872ccdb951ca897d340040457a324271606c5bbc56"},
+        {"id": "garden/rat_pet", "name": "Rat Pet", "color": "gold", "tier": "rare", "chance": 0.4, "source": "Rat", "item": "minecraft:player_head", "skin": "a8abb471db0ab78703011979dc8b40798a941f3a4dec3ec61cbeec2af8cffe8"}
+      ]
+    },
+    {
+      "id": "gifts",
+      "name": "Gifts",
+      "cards": [
+        {"id": "gifts/party_cloak", "name": "Party Cloak", "color": "green", "tier": "rare", "chance": 0.896, "source": "Party Gift", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/party_cloak"},
+        {"id": "gifts/party_gloves", "name": "Party Gloves", "color": "green", "tier": "rare", "chance": 0.896, "source": "Party Gift", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/party_gloves"},
+        {"id": "gifts/snowman_mask", "name": "Snowman Mask", "color": "blue", "tier": "rare", "chance": 0.896, "source": "Party Gift", "item": "minecraft:player_head", "skin": "c321c12d4d88273abba4fa2f5f9a90f3d1445229dc7ccaa5711975c8b0a833b7"},
+        {"id": "gifts/gingerbread_personality", "name": "Gingerbread Man Minion Skin", "color": "white", "tier": "rare", "chance": 0.627, "source": "Red Gift", "item": "minecraft:player_head", "skin": "552f4c85e3e8d937ec59886c9d122e4fa0459b346e04301ccf12d3f2f4279543"},
+        {"id": "gifts/grinch_personality", "name": "Grinch Minion Skin", "color": "white", "tier": "rare", "chance": 0.627, "source": "Red Gift", "item": "minecraft:player_head", "skin": "9a1d45f0102d1410a061f74bef329ce3cfaa16d0762e5c9581fa5eb0032eaf60"},
+        {"id": "gifts/santa_personality", "name": "Santa Minion Skin", "color": "white", "tier": "rare", "chance": 0.627, "source": "Red Gift", "item": "minecraft:player_head", "skin": "d178ae03d84227f21fa23682d9c620131000ffb7673395533b2740fa83ab1037"},
+        {"id": "gifts/snow_suit_boots", "name": "Snow Suit Boots", "color": "dark_purple", "tier": "rare", "chance": 0.627, "source": "Red Gift", "item": "minecraft:leather_boots"},
+        {"id": "gifts/snow_suit_chestplate", "name": "Snow Suit Chestplate", "color": "dark_purple", "tier": "rare", "chance": 0.627, "source": "Red Gift", "item": "minecraft:leather_chestplate"},
+        {"id": "gifts/snow_suit_helmet", "name": "Snow Suit Helmet", "color": "dark_purple", "tier": "rare", "chance": 0.627, "source": "Red Gift", "item": "minecraft:player_head", "skin": "3d1119643cecfbe004141a1ea4062f8315ca78e503958ac50505e8592c44a601"},
+        {"id": "gifts/snow_suit_leggings", "name": "Snow Suit Leggings", "color": "dark_purple", "tier": "rare", "chance": 0.627, "source": "Red Gift", "item": "minecraft:leather_leggings"},
+        {"id": "gifts/nutcracker", "name": "Nutcracker", "color": "white", "tier": "rare", "chance": 0.501, "source": "Red Gift", "item": "minecraft:player_head", "skin": "b032e910637300069682116003608e07833313c37bb42f08638609f0be751ef6"},
+        {"id": "gifts/presents", "name": "Present Stack", "color": "white", "tier": "rare", "chance": 0.501, "source": "Red Gift", "item": "minecraft:player_head", "skin": "6f5c433908732b512f68461c14ef020bb2f55d96a61cd1d45ea1e7ea899f1a6b"},
+        {"id": "gifts/big_xtree", "name": "Tall Holiday Tree", "color": "white", "tier": "rare", "chance": 0.501, "source": "Red Gift", "item": "minecraft:player_head", "skin": "4fca9f0e6c889e7e1eb13aaedc1ec6474d90a1c465876380c34035e84f35b698"},
+        {"id": "gifts/party_hat", "name": "Party Top Hat", "color": "green", "tier": "rare", "chance": 0.298, "source": "Party Gift", "item": "minecraft:leather_helmet"},
+        {"id": "gifts/party_the_fish", "name": "Party the Fish", "color": "red", "tier": "very_rare", "chance": 0.179, "source": "Party Gift", "item": "minecraft:tropical_fish"},
+        {"id": "gifts/gold_gift", "name": "Golden Gift", "color": "red", "tier": "very_rare", "chance": 0.125, "source": "Red Gift", "item": "minecraft:player_head", "skin": "f4b13734591f5f05dd1337831d553772bccaffe42f841c3ef39ed252614b1e9e"},
+        {"id": "gifts/gift_the_fish", "name": "Gift the Fish", "color": "red", "tier": "insane", "chance": 0.1, "source": "Red Gift", "item": "minecraft:pufferfish"},
+        {"id": "gifts/krampus_helmet", "name": "Krampus Helmet", "color": "dark_purple", "tier": "insane", "chance": 0.1, "source": "Red Gift", "item": "minecraft:player_head", "skin": "80ed61109371e866b7d0025d26f9d48fffdbdfda5c8731b0d3c93c51e16e3344"},
+        {"id": "gifts/cryopowder_shard", "name": "Fragmented Cryopowder", "color": "gold", "tier": "holo", "chance": 0.025, "source": "Red Gift", "aliases": ["Cryopowder Shard"], "item": "minecraft:player_head", "skin": "3464874df452c1d717eddd0fb3b848202ad15571245af6fade2ecf514f3c80bb"},
+        {"id": "gifts/snowman_pet", "name": "Snowman Pet", "color": "gold", "tier": "holo", "chance": 0.025, "source": "Red Gift", "item": "minecraft:player_head", "skin": "609e161bdc325c71572a548a79bb15481c924d63e4fb821379d5dd6c8929f39f"},
+        {"id": "gifts/winter_island", "name": "Winter Island", "color": "white", "tier": "holo", "chance": 0.025, "source": "Red Gift", "item": "minecraft:player_head", "skin": "e19510d7dd09ecd679cb709ead894d49a08be6bea4f91fa05fb6b19eca2a5574"}
+      ]
+    },
+    {
+      "id": "dyes",
+      "name": "Dyes",
+      "cards": [
+        {"id": "dyes/dye_jade", "name": "Jade Dye", "color": "dark_green", "tier": "holo", "chance": 0.017, "source": "the Crystal Nucleus", "item": "minecraft:player_head", "skin": "8b215ff671f111e98d17a473fda8e5e9d0425ccd6e79426654ccb55f3f0cc652"},
+        {"id": "dyes/dye_holly", "name": "Holly Dye", "color": "dark_green", "tier": "holo", "chance": 0.0125, "source": "Red Gift", "item": "minecraft:player_head", "skin": "5cf0590b3eddeaacb542636ffbe4d51c7563d9f1d9e225807ab57239d3b59ee7"},
+        {"id": "dyes/dye_celadon", "name": "Celadon Dye", "color": "green", "tier": "holo", "chance": 0.01, "source": "Bacte", "item": "minecraft:player_head", "skin": "db490f36fbbe4063f46126b7e4f3ac9eb793facb8f693031f5302a84bfd15811"},
+        {"id": "dyes/dye_iceberg", "name": "Iceberg Dye", "color": "dark_aqua", "tier": "holo", "chance": 0.01, "source": "Reindrake", "item": "minecraft:player_head", "skin": "f731caff2335970cc5c7d345900b21fc57fe79a18a7a6134a32bdf37222d32a9"},
+        {"id": "dyes/dye_midnight", "name": "Midnight Dye", "color": "dark_purple", "tier": "holo", "chance": 0.01, "source": "Headless Horseman", "item": "minecraft:player_head", "skin": "1bfc85960f4fdb57bbfa00c5ba76c21bab1b9f4fb744673e5b5e38b4f3a1a8a8"},
+        {"id": "dyes/dye_mythological", "name": "Mythological Dye", "color": "dark_green", "tier": "holo", "chance": 0.01, "source": "Manticore", "item": "minecraft:player_head", "skin": "4c542472eee1cdee78a7a17fd6ee806a146959c97177587b6e2005e874a9f71e"},
+        {"id": "dyes/dye_pearlescent", "name": "Pearlescent Dye", "color": "dark_green", "tier": "holo", "chance": 0.006, "source": "Special Zealot", "item": "minecraft:player_head", "skin": "5396ecd3b0f9f2d64397f9c0cea4e30e278aea77bd887236302843879aa4645d"},
+        {"id": "dyes/dye_aquamarine", "name": "Aquamarine Dye", "color": "aqua", "tier": "holo", "chance": 0.004, "source": "Wiki Tiki", "item": "minecraft:player_head", "skin": "471915663c27fcc4eb50b334aa03fff175ed0363f4ef3e028b9cc771c81f545f"},
+        {"id": "dyes/dye_carmine", "name": "Carmine Dye", "color": "dark_red", "tier": "holo", "chance": 0.004, "source": "Ragnarok", "item": "minecraft:player_head", "skin": "8150b42e6497137217d5d8f56503f98d8f549cb034fbeae6fdd5431570518e38"},
+        {"id": "dyes/dye_dung", "name": "Dung Dye", "color": "dark_gray", "tier": "holo", "chance": 0.002, "source": "Lunar Moth", "item": "minecraft:player_head", "skin": "b361e864864936e683b4fe0a4d4131e3f7ae22fe90084747173e3071ef0ddc82"},
+        {"id": "dyes/dye_mango", "name": "Mango Dye", "color": "gold", "tier": "holo", "chance": 0.001, "source": "Helix Tree Gift", "item": "minecraft:player_head", "skin": "857ae6f197aa2007f2d68142d5678ca9abeee252f48343d1502bf89a189e93a5"},
+        {"id": "dyes/dye_cyclamen", "name": "Cyclamen Dye", "color": "red", "tier": "holo", "chance": 0.0008, "source": "Vanquisher", "item": "minecraft:player_head", "skin": "e679f93531ffb3d6023207763f2d7389d10de3d1c21dd76b0c12b4fec656e255"},
+        {"id": "dyes/dye_bone", "name": "Bone Dye", "color": "white", "tier": "holo", "chance": 3.3e-05, "source": "Withermancer", "item": "minecraft:player_head", "skin": "c71e9683e80383541ef9feff39c8f814a42684149502424c0a9341d726f40d8a"}
+      ]
+    }
+  ]
+}

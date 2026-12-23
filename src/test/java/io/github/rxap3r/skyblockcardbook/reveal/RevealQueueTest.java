@@ -3,7 +3,7 @@ package io.github.rxap3r.skyblockcardbook.reveal;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
+import io.github.rxap3r.skyblockcardbook.cards.AllCards;
 import io.github.rxap3r.skyblockcardbook.cards.FoundCard;
 import io.github.rxap3r.skyblockcardbook.settings.RevealSize;
 import java.util.List;
@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 class RevealQueueTest {
 	private static final int FRAME = 50;
 
-	private final CardLibrary cards = CardLibrary.load("slayer");
+	private final AllCards cards = AllCards.load();
 	private final RevealQueue queue = new RevealQueue();
 	private RevealSize size = RevealSize.BY_TIER;
 	private boolean allowed = true;
