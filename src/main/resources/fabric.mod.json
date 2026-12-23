@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "skyblock-card-book",
+  "version": "${version}",
+  "name": "SkyBlock Card Book",
+  "description": "Turns your rare Hypixel SkyBlock drops into collectible cards in a book. Display only.",
+  "authors": ["Rxap3r"],
+  "contact": {
+    "sources": "https://github.com/Rxap3r/skyblock-card-book",
+    "issues": "https://github.com/Rxap3r/skyblock-card-book/issues"
+  },
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["io.github.rxap3r.skyblockcardbook.SkyBlockCardBook"]
+  },
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~${minecraft_version}",
+    "java": ">=${java_version}",
+    "fabric-api": "*"
+  }
+}

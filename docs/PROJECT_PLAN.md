@@ -24,15 +24,18 @@ macro, and it gives no advantage in play.
 Each stage ends in a working, tested state before the next one starts.
 
 - [ ] Stage 1: detect Slayer drops from chat, save them per profile, and show them in a simple book
-  that opens with a key (real items, silhouettes for missing cards, hover shows the source)
-- [ ] Stage 2: drop reveal, with a queue for several drops and an "off during boss fights" switch.
+  that opens with a key (real items, silhouettes for missing cards, hover shows the source, clicking a card shows it large with its
+  details)
+- [ ] Stage 2: drop reveal, with a queue for several drops (a "3 new cards"
+  summary if many land at once or during a fight) and an "off during boss fights" switch.
   Two sizes: a side popup (a small card slides in at the screen edge, flips, slides out) and full
   screen (face down, flip, fly into the book). The popup comes first. A "Reveal size" setting offers
   "By tier" (default: full screen for Holo only), "Always side popup", "Always full screen" and "Off"
 - [ ] Stage 3: effects: rays, sound, holo foil, card tilt
-- [ ] Stage 4: reward chests, then the other tabs: Dungeons, Kuudra, Fishing, Mining, Misc
+- [ ] Stage 4: reward chests and sacks, then the other tabs: Dungeons, Kuudra, Fishing, Mining, Misc
 - [ ] Stage 5: extras: search, "missing only" filter, total progress, marking old drops by hand, card
-  levels from duplicates, page rewards, settings for reveal position and sound
+  levels from duplicates (small frame upgrades), a reward for completing a page (such as a gold page
+  border), settings for reveal position and sound
 
 ## How it should work
 
@@ -43,6 +46,10 @@ Each stage ends in a working, tested state before the next one starts.
 - The card list (source, base chance, tier, page) is a data file, separate from the code.
 - Drawing a card is separate from detection and saved data, behind one card style interface, so a
   second style can be added without touching anything else.
+- Card details: first found, times dropped, best Magic Find, drop chance and source, value when it
+  dropped, and later the full drop history.
+- Book layout: a tab per activity, a page per boss or area, card grid on the left, large card and
+  details on the right.
 - The side popup never blocks the view, the mouse or movement.
 - New cards glow until the player has looked at them. Hand-marked cards look slightly different.
 
@@ -53,3 +60,5 @@ Unsorted wishes from the owner. Don't build these without asking.
 - A "Card style" setting: "In-game" (default) or "Card book", the pixel-art frames and backgrounds
   from `reference/early-alpha/`. Both show the real item, so no art per item is needed. Fits Stage 3
 - Custom art for Holo cards only
+- Filling in drops from before the mod was installed. The Hypixel API may cover part of it, but not a
+  full drop history

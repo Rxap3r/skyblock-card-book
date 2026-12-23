@@ -1,0 +1,47 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = "${rootProject.name}-mc${minecraft_version}"
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+
+	testImplementation platform("org.junit:junit-bom:${junit_version}")
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+	sourceCompatibility = JavaVersion.toVersion(java_version)
+	targetCompatibility = JavaVersion.toVersion(java_version)
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = java_version as int
+	// The project's lint: any compiler warning in our own code fails the build.
+	options.compilerArgs += ['-Xlint:all,-classfile,-processing', '-Werror']
+}
+
+// Fills the versions from gradle.properties into fabric.mod.json.
+processResources {
+	def values = [
+		version          : project.version.toString(),
+		minecraft_version: minecraft_version,
+		java_version     : java_version,
+		loader_version   : loader_version
+	]
+	inputs.properties values
+	filesMatching('fabric.mod.json') {
+		expand values
+	}
+}
+
+test {
+	useJUnitPlatform()
+}

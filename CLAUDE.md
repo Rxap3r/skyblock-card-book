@@ -139,5 +139,9 @@ included. Deleting something later doesn't remove it from the history.
 
 ## End of a session
 
+**Before suggesting to archive a session, note down everything important.** Go through the whole
+conversation and compare it with the docs: decisions, ideas, open questions and agreed details that
+were only said in chat. Add what is missing, push it, and only then say the session can be archived.
+
 Update `docs/STATUS.md`: what is in progress, what is untested, what comes next. Replace old
 text instead of adding to it.
