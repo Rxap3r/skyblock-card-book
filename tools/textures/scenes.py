@@ -1,137 +1,13 @@
 """The pictures behind the items: one landscape for each kind of page, in the colours of each tier.
 
-A new scene is one function here and an entry in SCENES. Which page uses it is chosen in CardScenes.java.
+This file has the Slayer bosses, places.py all others. A new scene is one function and an entry in SCENES.
+Which page uses it is chosen in CardScenes.java.
 """
 import math
 
-import numpy as np
-
-from .canvas import Canvas, dither, mix, ramp, rgb
-
-SKY = {
-    "rare": dict(sky=["0a1226", "12244a", "234a7e", "4b86b5", "a8d3dc"], moon=["c4d8e8", "f2fbff"],
-                 far="1c3a62", mid="11264a", near="081430", mist="8fc4dd"),
-    "very_rare": dict(sky=["12082a", "2a1252", "572388", "9a48bd", "e9a0dc"], moon=["e0bdf2", "fff0ff"],
-                      far="41206e", mid="27114c", near="130728", mist="d59af0"),
-    "insane": dict(sky=["1c0414", "4c0a24", "96182c", "e0502f", "ffb95c"], moon=["ffc27a", "fff2c4"],
-                   far="70142c", mid="420a20", near="1e0412", mist="ff9a6a"),
-    "holo": dict(sky=["071630", "0d3a5c", "14788a", "46c2a6", "d6f7c0"], moon=["d8fff0", "ffffff"],
-                 far="145a70", mid="0c3850", near="061a30", mist="b8fff0"),
-}
-CRATERS = ((-.45, -.35, .17), (.35, -.5, .11), (.5, .2, .2), (-.2, .5, .13), (-.6, .2, .08))
-
-
-class Scene(Canvas):
-    def __init__(self, width, height, tier):
-        super().__init__(width, height)
-        self.tier = tier
-        self.c = SKY[tier]
-        self.random = np.random.default_rng(1)
-        # Size of details: 1 on the large card.
-        self.k = width / 90
-        self.moon = width * .5, height * .40, width * .36
-
-    def x(self, part):
-        return self.w * part
-
-    def y(self, part):
-        return self.h * part
-
-    def sky(self):
-        mx, my, _ = self.moon
-        for y in range(self.h):
-            for x in range(self.w):
-                self.dot(x, y, ramp(self.c["sky"], y / self.h * 1.02 + dither(x, y) * .16))
-        for _ in range(int(self.w * self.h / 110)):
-            x, y = self.random.integers(0, self.w), self.random.integers(0, int(self.h * .55))
-            self.dot(x, y, "ffffff", self.random.choice([.35, .6, .95]))
-        if self.tier in ("insane", "holo"):
-            for y in range(self.h):
-                for x in range(self.w):
-                    if math.sin(math.atan2(y - my, x - mx) * 9 + .5) > .35:
-                        fade = max(0, 1 - math.hypot(x - mx, y - my) / (self.w * .95))
-                        self.dot(x, y, self.c["moon"][0], .13 * fade)
-        if self.tier == "holo":
-            self.northern_lights()
-        self.draw_moon()
-
-    def northern_lights(self):
-        depth = int(self.h * .16)
-        for x in range(self.w):
-            for band, color in enumerate(("5cffc8", "7ab8ff", "d48cff")):
-                top = self.h * (.13 + .09 * band) + math.sin(x / self.w * 7 + band * 1.7) * self.h * .045
-                for d in range(depth):
-                    self.dot(x, top + d, color, .34 * (1 - d / depth) * (1 if (x + band) % 3 else .5))
-
-    def draw_moon(self):
-        mx, my, r = self.moon
-        pale, bright = self.c["moon"]
-        for y in range(self.h):
-            for x in range(self.w):
-                d = math.hypot(x - mx, y - my)
-                if d < r:
-                    shade = .5 + (x - mx + y - my) / r / 2.6 + dither(x, y) * .25
-                    self.dot(x, y, mix([bright, pale], shade), .8)
-                    if any(math.hypot(x - mx - cx * r, y - my - cy * r) < size * r for cx, cy, size in CRATERS):
-                        self.dot(x, y, pale, .55)
-                elif d < r * 1.45:
-                    fade = 1 - (d - r) / (r * .45)
-                    self.dot(x, y, pale, (.34 if dither(x, y) < .2 else .16) * fade)
-
-    def clouds(self):
-        for y, start, end in ((.30, .02, .42), (.33, .1, .5), (.52, .55, 1), (.55, .48, .93), (.17, .6, .9)):
-            for x in range(int(self.w * start), int(self.w * end)):
-                self.dot(x, self.h * y + (math.sin(x * .5) > .6), self.c["mist"], .5)
-
-    def hills(self, color, height, *waves, tufts=False):
-        """Each wave is (height, length, start)."""
-        for x in range(self.w):
-            top = self.h * (height + sum(a * math.sin(x / self.w * b + s) for a, b, s in waves))
-            if tufts:
-                top += (2 if x % 5 == 0 else 0) + (1 if x % 7 == 2 else 0)
-            for y in range(int(top)):
-                self.dot(x, self.h - 1 - y, self.c[color])
-
-    def peaks(self, color, points, capped=None):
-        """Mountains or rocks: a line through points of (x, height), jagged a little."""
-        for x in range(self.w):
-            at = x / self.w
-            for (x0, h0), (x1, h1) in zip(points, points[1:]):
-                if x0 <= at <= x1:
-                    top = self.h * (h0 + (h1 - h0) * (at - x0) / (x1 - x0)) + (x * 7 % 3 - 1) * self.k
-                    for y in range(int(top)):
-                        cap = capped and top - y < self.h * .035 + (x * 5 % 3) * self.k and top > self.h * .27
-                        self.dot(x, self.h - 1 - y, capped if cap else self.c[color])
-
-    def mist(self, rows=(.76, .82, .89)):
-        for band, row in enumerate(rows):
-            for x in range(self.w):
-                if math.sin(x / self.w * 9 + band * 2.2) > -.25:
-                    y = self.h * row + math.sin(x * .21 + band) * 1.3
-                    self.dot(x, y, self.c["mist"], .3)
-                    self.dot(x, y + 1, self.c["mist"], .16)
-
-    def sparks(self, color=None, amount=260, top=.3):
-        for _ in range(int(self.w * self.h / amount)):
-            x, y = self.random.integers(0, self.w), self.random.integers(int(self.h * top), self.h)
-            self.dot(x, y, color or self.c["moon"][0], self.random.choice([.5, .8]))
-
-    def branch(self, x, y, angle, length, thick):
-        for i in range(int(length)):
-            x += math.cos(angle)
-            y += math.sin(angle)
-            angle += math.sin(i * .6 + length) * .09
-            self.rect(x - thick / 2, y, max(1, thick), 1.2, self.c["near"])
-            if i and i % max(3, int(length * .38)) == 0 and length > 4:
-                self.branch(x, y, angle + (.8 if i // 3 % 2 else -.8), length * .55, thick * .55)
-
-    def pine(self, x, foot, height, color, snow=None):
-        self.rect(x - self.k / 2, foot - height * .2, max(1, 2 * self.k), height * .2, color)
-        for step in range(3):
-            top, width = foot - height + step * height * .24, height * (.26 + .13 * step)
-            self.triangle(x, top, width, height * .34, color)
-            if snow:
-                self.triangle(x, top, width * .4, height * .11, snow, .75)
+from . import places
+from .canvas import Canvas, dither, mix, ramp
+from .scene import Scene
 
 
 def graveyard(s):
@@ -323,7 +199,7 @@ def rift_castle(s):
 
 
 def hills(s):
-    """For pages without a scene of their own."""
+    """For new pages, until they have a scene of their own."""
     s.clouds()
     s.peaks("far", ((0, .30), (.2, .44), (.38, .25), (.6, .22), (.82, .46), (1, .30)))
     s.hills("mid", .22, (.04, 6, .5))
@@ -345,12 +221,13 @@ def paper(width, height):
     return s
 
 
-SCENES = {scene.__name__: scene for scene in (graveyard, spider_den, wolf_forest, the_end, nether, rift_castle, hills)}
+SCENES = {scene.__name__: scene for scene in (
+    graveyard, spider_den, wolf_forest, the_end, nether, rift_castle, hills, *places.OUTDOORS, *places.INDOORS)}
 
 
 def draw(name, width, height, tier):
     s = Scene(width, height, tier)
-    s.sky()
+    s.sky(SCENES[name] in places.INDOORS)
     SCENES[name](s)
     # The frame throws a shadow on the picture.
     for x in range(width):

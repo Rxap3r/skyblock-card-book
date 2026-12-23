@@ -29,7 +29,7 @@ Which file does what, for finding things quickly. Update it when files move.
 | `.../book/BookTabs.java` | The tabs above the book, one per activity |
 | `.../book/Sprites.java`, `BookButton.java` | The mod's own pictures, and buttons in the look of the book |
 | `tools/make_textures.py`, `tools/textures/` | Draws all pictures in `textures/gui/sprites`: scenes, cards, book. Change it there, not in the pictures |
-| `.../book/CardScenes.java` | Which scene is behind the cards of a page. A new scene also needs a function in `tools/textures/scenes.py` |
+| `.../book/CardScenes.java` | Which scene is behind the cards of a page. A new scene also needs a function in `scenes.py` or `places.py` in `tools/textures/` |
 | `.../book/CardStyle.java`, `InGameCardStyle.java` | How a card looks, separate from everything else |
 | `.../book/CardText.java` | Card name and tier in the game's colours |
 | `.../book/CardItems.java` | The item on a card: vanilla item, Hypixel model or player head |

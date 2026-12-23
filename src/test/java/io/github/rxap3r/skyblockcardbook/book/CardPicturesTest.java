@@ -2,6 +2,7 @@ package io.github.rxap3r.skyblockcardbook.book;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import io.github.rxap3r.skyblockcardbook.cards.AllCards;
 import io.github.rxap3r.skyblockcardbook.cards.Card;
@@ -33,6 +34,12 @@ class CardPicturesTest {
 				picture("scene/" + size + "_" + CardScenes.of(card) + "_" + card.tier().name().toLowerCase(Locale.ROOT));
 			}
 		}
+	}
+
+	@Test
+	void everyPageHasItsOwnScene() {
+		AllCards.load().activities().stream().flatMap(activity -> activity.pages().stream())
+				.forEach(page -> assertTrue(CardScenes.isKnown(page.id()), page.id()));
 	}
 
 	@Test

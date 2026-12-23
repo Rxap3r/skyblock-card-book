@@ -9,7 +9,7 @@ public enum CardTier {
 	@SerializedName("very_rare")
 	VERY_RARE("Very Rare", 0xAA00AA),
 	@SerializedName("insane")
-	INSANE("Insane", 0xFF55FF),
+	INSANE("Insane", 0xFF5555),
 	@SerializedName("holo")
 	HOLO("Holo", 0xFFAA00);
 
