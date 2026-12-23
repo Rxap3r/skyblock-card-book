@@ -1,0 +1,18 @@
+package io.github.rxap3r.skyblockcardbook.book;
+
+import io.github.rxap3r.skyblockcardbook.cards.Card;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.world.item.ItemStack;
+
+/** How a card looks. Knows nothing about drops or saved data, so another style can be added beside it. */
+interface CardStyle {
+	int SMALL_WIDTH = 26;
+	int SMALL_HEIGHT = 34;
+	int LARGE_WIDTH = 72;
+	int LARGE_HEIGHT = 88;
+
+	void drawSmall(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned,
+			boolean hovered, boolean selected);
+
+	void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned);
+}

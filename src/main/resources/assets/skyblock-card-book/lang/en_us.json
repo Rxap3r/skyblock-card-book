@@ -1,0 +1,16 @@
+{
+  "key.category.skyblock-card-book.main": "SkyBlock Card Book",
+  "key.skyblock-card-book.open_book": "Open the card book",
+  "skyblock-card-book.book.title": "Card Book",
+  "skyblock-card-book.book.previous_page": "Previous page",
+  "skyblock-card-book.book.next_page": "Next page",
+  "skyblock-card-book.book.progress": "%s of %s cards",
+  "skyblock-card-book.book.profile": "Profile: %s",
+  "skyblock-card-book.book.no_profile": "No profile yet: join SkyBlock",
+  "skyblock-card-book.card.missing": "Not found yet",
+  "skyblock-card-book.card.first_found": "First found: %s",
+  "skyblock-card-book.card.times_dropped": "Times dropped: %s",
+  "skyblock-card-book.card.best_magic_find": "Best Magic Find: %s",
+  "skyblock-card-book.card.source": "Drops from %s %s",
+  "skyblock-card-book.card.chance": "Chance: %s"
+}

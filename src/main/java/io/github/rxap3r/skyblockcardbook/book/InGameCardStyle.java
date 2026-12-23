@@ -1,0 +1,62 @@
+package io.github.rxap3r.skyblockcardbook.book;
+
+import io.github.rxap3r.skyblockcardbook.cards.Card;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.world.item.ItemStack;
+
+/** The default look: an inventory slot in the shape of a card, with the real item and the tier's colour. */
+final class InGameCardStyle implements CardStyle {
+	private static final int SLOT = 0xFF8B8B8B;
+	private static final int SLOT_DARK = 0xFF373737;
+	private static final int SLOT_LIGHT = 0xFFFFFFFF;
+	private static final int MISSING_BAND = 0xFF6B6B6B;
+	private static final int HIGHLIGHT = 0x80FFFFFF;
+	private static final int SELECTED = 0xFF000000;
+	private static final int ITEM = 16;
+
+	@Override
+	public void drawSmall(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned,
+			boolean hovered, boolean selected) {
+		drawFrame(graphics, card, x, y, SMALL_WIDTH, SMALL_HEIGHT, 4, owned);
+		if (hovered) {
+			graphics.fill(x + 1, y + 1, x + SMALL_WIDTH - 1, y + SMALL_HEIGHT - 1, HIGHLIGHT);
+		}
+		if (selected) {
+			graphics.outline(x - 1, y - 1, SMALL_WIDTH + 2, SMALL_HEIGHT + 2, SELECTED);
+		}
+		drawItem(graphics, item, x + (SMALL_WIDTH - ITEM) / 2, y + 5, 1, owned);
+	}
+
+	@Override
+	public void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned) {
+		drawFrame(graphics, card, x, y, LARGE_WIDTH, LARGE_HEIGHT, 10, owned);
+		drawItem(graphics, item, x + (LARGE_WIDTH - ITEM * 3) / 2, y + 13, 3, owned);
+	}
+
+	private static void drawFrame(GuiGraphicsExtractor graphics, Card card, int x, int y, int width, int height,
+			int band, boolean owned) {
+		int right = x + width;
+		int bottom = y + height;
+		graphics.fill(x, y, right, bottom, SLOT_LIGHT);
+		graphics.fill(x, y, right - 1, bottom - 1, SLOT_DARK);
+		graphics.fill(x + 1, y + 1, right - 1, bottom - 1, SLOT);
+		int tier = 0xFF000000 | card.tier().rgb();
+		graphics.fill(x + 1, bottom - 1 - band, right - 1, bottom - 1, owned ? tier : MISSING_BAND);
+		if (owned) {
+			graphics.outline(x + 1, y + 1, width - 2, height - 2, tier);
+		}
+	}
+
+	private static void drawItem(GuiGraphicsExtractor graphics, ItemStack item, int x, int y, int scale,
+			boolean owned) {
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(x, y);
+		graphics.pose().scale(scale, scale);
+		if (owned) {
+			graphics.item(item, 0, 0);
+		} else {
+			Silhouette.draw(() -> graphics.item(item, 0, 0));
+		}
+		graphics.pose().popMatrix();
+	}
+}

@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "skyblock-card-book-gametest",
+  "version": "1.0.0",
+  "name": "SkyBlock Card Book test",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": ["io.github.rxap3r.skyblockcardbook.BookGameTest"]
+  }
+}

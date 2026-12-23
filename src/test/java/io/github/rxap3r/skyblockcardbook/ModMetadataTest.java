@@ -22,6 +22,13 @@ class ModMetadataTest {
 		assertEquals(SkyBlockCardBook.MOD_ID, metadata().get("id").getAsString());
 	}
 
+	/** Never change this value either: it holds the key the player chose. */
+	@Test
+	void keySettingStaysTheSame() throws IOException {
+		assertEquals("key.skyblock-card-book.open_book", SkyBlockCardBook.OPEN_BOOK_KEY);
+		assertTrue(json("/assets/skyblock-card-book/lang/en_us.json").has(SkyBlockCardBook.OPEN_BOOK_KEY));
+	}
+
 	@Test
 	void entrypointIsAClientMod() throws Exception {
 		String name = metadata().getAsJsonObject("entrypoints").getAsJsonArray("client").get(0).getAsString();
@@ -35,8 +42,12 @@ class ModMetadataTest {
 	}
 
 	private static JsonObject metadata() throws IOException {
-		try (var in = ModMetadataTest.class.getResourceAsStream("/fabric.mod.json")) {
-			assertNotNull(in, "fabric.mod.json is missing");
+		return json("/fabric.mod.json");
+	}
+
+	private static JsonObject json(String path) throws IOException {
+		try (var in = ModMetadataTest.class.getResourceAsStream(path)) {
+			assertNotNull(in, path + " is missing");
 			try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
 				return JsonParser.parseReader(reader).getAsJsonObject();
 			}

@@ -27,6 +27,7 @@ node_modules/
 # Java
 .gradle/
 run/
+logs/
 
 # Build output and logs
 build/

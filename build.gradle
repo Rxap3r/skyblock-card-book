@@ -6,6 +6,18 @@ base {
 	archivesName = "${rootProject.name}-mc${minecraft_version}"
 }
 
+// A test in the real game: opens the book in a world and takes screenshots. Needs a screen, or a
+// stand-in for one: xvfb-run ./gradlew runClientGameTest
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = 'skyblock-card-book-gametest'
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${loader_version}"
@@ -41,6 +53,13 @@ processResources {
 		expand values
 	}
 }
+
+jar {
+	from 'THIRD_PARTY.md'
+}
+
+// The test in the real game doesn't run here, but it has to keep compiling.
+check.dependsOn gametestClasses
 
 test {
 	useJUnitPlatform()

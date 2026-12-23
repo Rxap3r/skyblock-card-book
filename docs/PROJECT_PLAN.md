@@ -17,13 +17,19 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | Game assets are loaded from the player's game, never stored here | Copyright, and texture packs keep working |
 | 2026-12-23 | The mockup in `reference/early-alpha/` is an early idea, not the final look | Its layout and reveal stay. Its art style is not the default, but may return as a second card style (see Ideas) |
 | 2026-12-23 | Slayers is the first finished activity | Small, clear set of drops to prove the idea |
+| 2026-12-23 | Tiers by best drop chance without Magic Find: Rare above 0.25%, Very Rare above 0.1%, Insane above 0.05%, Holo up to 0.05% | A card's tier never changes. Holo stays special: 12 of 68 cards |
+| 2026-12-23 | Drops above 1% get no card, except for the Riftstalker (2.5%), which has few drops | Only notable drops become cards |
+| 2026-12-23 | No cards for attribute shards and the enchanted book bundle | Several drops share these names, so chat doesn't say which one it was |
+| 2026-12-23 | Card data comes from the NotEnoughUpdates item repository | MIT licence, complete, kept up to date. Heads are stored as a reference to Mojang's server, not as pictures |
+| 2026-12-23 | Collections are keyed by the profile id, not its name | Names can be reused after a profile is deleted |
+| 2026-12-23 | Every announced drop is saved, even without a card | Later card lists can fill in older drops |
 | 2026-12-23 | Detection and a simple book first, then the reveal, then effects and extras | Each stage is usable alone |
 
 ## Stages
 
 Each stage ends in a working, tested state before the next one starts.
 
-- [ ] Stage 1: detect Slayer drops from chat, save them per profile, and show them in a simple book
+- [ ] Stage 1 (built, still to be confirmed on Hypixel): detect Slayer drops from chat, save them per profile, and show them in a simple book
   that opens with a key (real items, silhouettes for missing cards, hover shows the source, clicking a card shows it large with its
   details)
 - [ ] Stage 2: drop reveal, with a queue for several drops (a "3 new cards"

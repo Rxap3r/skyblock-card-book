@@ -1,0 +1,110 @@
+{
+  "activity": "slayer",
+  "name": "Slayer",
+  "pages": [
+    {
+      "id": "revenant_horror",
+      "name": "Revenant Horror",
+      "cards": [
+        {"id": "revenant_horror/undead_catalyst", "name": "Undead Catalyst", "color": "blue", "tier": "rare", "chance": 1.0, "boss_tiers": "II-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/zombie/catalysts/undead_catalyst"},
+        {"id": "revenant_horror/revenant_catalyst", "name": "Revenant Catalyst", "color": "dark_purple", "tier": "rare", "chance": 0.5, "boss_tiers": "II-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/zombie/catalysts/revenant_catalyst"},
+        {"id": "revenant_horror/smite_6", "name": "Smite VI", "color": "blue", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:enchanted_book"},
+        {"id": "revenant_horror/zombie_slayer_rune_1", "name": "◆ Pestilence Rune I", "color": "dark_green", "tier": "very_rare", "chance": 0.25, "boss_tiers": "II-V", "item": "minecraft:player_head", "skin": "a8c4811395fbf7f620f05cc3175cef1515aaf775ba04a01045027f0693a90147"},
+        {"id": "revenant_horror/scythe_blade", "name": "Scythe Blade", "color": "gold", "tier": "very_rare", "chance": 0.2, "boss_tiers": "IV-V", "item": "minecraft:diamond"},
+        {"id": "revenant_horror/snake_rune_1", "name": "◆ Snake Rune I", "color": "green", "tier": "very_rare", "chance": 0.15, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "2c4a65c689b2d36409100a60c2ab8d3d0a67ce94eea3c1f7ac974fd893568b5d"},
+        {"id": "revenant_horror/beheaded_horror", "name": "Beheaded Horror", "color": "dark_purple", "tier": "insane", "chance": 0.1, "boss_tiers": "III-V", "item": "minecraft:player_head", "skin": "dbad99ed3c820b7978190ad08a934a68dfa90d9986825da1c97f6f21f49ad626"},
+        {"id": "revenant_horror/festering_maggot", "name": "Festering Maggot", "color": "dark_purple", "tier": "insane", "chance": 0.1, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "e828af3fa80154ccee135c64cd57412feda895cd1d21f240d876773ba9d6a56d"},
+        {"id": "revenant_horror/shard_of_the_shredded", "name": "Shredded Sinew", "color": "gold", "tier": "insane", "chance": 0.1, "boss_tiers": "V", "aliases": ["Shard of the Shredded"], "item": "minecraft:player_head", "skin": "b10857e872711e7e6925c9ef1115353b47f58ef07eb5c2d565f1f86023e7a284"},
+        {"id": "revenant_horror/severed_hand", "name": "Severed Hand", "color": "gold", "tier": "insane", "chance": 0.075, "boss_tiers": "V", "item": "minecraft:player_head", "skin": "111ee65b56d50cd1ef81a7d33ae2421927592ccd92ad7c2ec4fb1aac29ba422f"},
+        {"id": "revenant_horror/warden_heart", "name": "Warden Heart", "color": "gold", "tier": "holo", "chance": 0.02, "boss_tiers": "V", "item": "minecraft:player_head", "skin": "19a3b5fab01dfabf1f8a814440a8ce80de109b135a51aef225c9ee98fe447e0"},
+        {"id": "revenant_horror/dye_matcha", "name": "Matcha Dye", "color": "dark_green", "tier": "holo", "chance": 0.001, "boss_tiers": "I-V", "item": "minecraft:player_head", "skin": "86402b7f728ff299df1238721264131860f239cd8015e3f026005197307d53ea"}
+      ]
+    },
+    {
+      "id": "tarantula_broodfather",
+      "name": "Tarantula Broodfather",
+      "cards": [
+        {"id": "tarantula_broodfather/spider_catalyst", "name": "Spider Catalyst", "color": "blue", "tier": "rare", "chance": 1.0, "boss_tiers": "II-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/spider/spider_catalyst"},
+        {"id": "tarantula_broodfather/tarantula_catalyst", "name": "Tarantula Catalyst", "color": "dark_purple", "tier": "rare", "chance": 0.5, "boss_tiers": "III-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/combat_1/tarantula_catalyst"},
+        {"id": "tarantula_broodfather/bane_of_arthropods_6", "name": "Bane of Arthropods VI", "color": "blue", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:enchanted_book"},
+        {"id": "tarantula_broodfather/fly_swatter", "name": "Fly Swatter", "color": "dark_purple", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/spider/fly_swatter"},
+        {"id": "tarantula_broodfather/tarantula_talisman", "name": "Tarantula Talisman", "color": "dark_purple", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:player_head", "skin": "2f0f123f10c9a19665d5561792d2c9aea067418a0f92dc20490dade70ed38cb1"},
+        {"id": "tarantula_broodfather/bite_rune_1", "name": "◆ Bite Rune I", "color": "green", "tier": "very_rare", "chance": 0.25, "boss_tiers": "II-V", "item": "minecraft:player_head", "skin": "43a1ad4fcc42fb63c681328e42d63c83ca193b333af2a426728a25a8cc600692"},
+        {"id": "tarantula_broodfather/darkness_within_rune_1", "name": "◆ Darkness Within Rune I", "color": "dark_gray", "tier": "very_rare", "chance": 0.25, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "b8d05fd4fc6fd1cb32ccbabe87040a296b51427b4fa5ce57be5b411d86e234c8"},
+        {"id": "tarantula_broodfather/shriveled_wasp", "name": "Shriveled Wasp", "color": "gold", "tier": "very_rare", "chance": 0.2, "boss_tiers": "V", "item": "minecraft:player_head", "skin": "1ddc903ba80f44000fecef7cccf27fae6f0dcb2d094c567592bf2c1db4b2e970"},
+        {"id": "tarantula_broodfather/digested_mosquito", "name": "Digested Mosquito", "color": "gold", "tier": "insane", "chance": 0.1, "boss_tiers": "IV-V", "item": "minecraft:rotten_flesh"},
+        {"id": "tarantula_broodfather/vial_of_venom", "name": "Vial of Venom", "color": "dark_purple", "tier": "insane", "chance": 0.1, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "778067c034da7bfe4988e0bf515b0499f8ac2c992fd7fd0606fa02259f5a8c6f"},
+        {"id": "tarantula_broodfather/ensnared_snail", "name": "Ensnared Snail", "color": "gold", "tier": "insane", "chance": 0.075, "boss_tiers": "V", "item": "minecraft:player_head", "skin": "64532b7e0fbd976d559fbb218d9f4e53c9354f68b1f363c0482127092724274d"},
+        {"id": "tarantula_broodfather/primordial_eye", "name": "Primordial Eye", "color": "gold", "tier": "holo", "chance": 0.02, "boss_tiers": "V", "item": "minecraft:player_head", "skin": "aad44b4c4635648d5bd21210dcb6b314d489dcd75bc7932c5690e12d88982a34"},
+        {"id": "tarantula_broodfather/dye_brick_red", "name": "Brick Red Dye", "color": "red", "tier": "holo", "chance": 0.001, "boss_tiers": "I-V", "item": "minecraft:player_head", "skin": "ce113198a558946ae36e880db9c51857221b2cbec09f4ff5192e1385e8f8ec2a"}
+      ]
+    },
+    {
+      "id": "sven_packmaster",
+      "name": "Sven Packmaster",
+      "cards": [
+        {"id": "sven_packmaster/furball", "name": "Furball", "color": "blue", "tier": "rare", "chance": 1.0, "boss_tiers": "III-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/furball"},
+        {"id": "sven_packmaster/butcher_6", "name": "Butcher VI", "color": "blue", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:enchanted_book"},
+        {"id": "sven_packmaster/critical_6", "name": "Critical VI", "color": "blue", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:enchanted_book"},
+        {"id": "sven_packmaster/spirit_rune_1", "name": "◆ Spirit Rune I", "color": "aqua", "tier": "very_rare", "chance": 0.25, "boss_tiers": "II-V", "item": "minecraft:player_head", "skin": "c738b8af8d7ce1a26dc6d40180b3589403e11ef36a66d7c4590037732829542e"},
+        {"id": "sven_packmaster/red_claw_egg", "name": "Red Claw Egg", "color": "dark_purple", "tier": "very_rare", "chance": 0.2, "boss_tiers": "III-V", "item": "minecraft:mooshroom_spawn_egg"},
+        {"id": "sven_packmaster/ever_regenerating_heart", "name": "Ever Regenerating Heart", "color": "gold", "tier": "very_rare", "chance": 0.15, "boss_tiers": "V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/wolf/ever_regenerating_heart"},
+        {"id": "sven_packmaster/slayent_ring", "name": "Slayen't Ring", "color": "dark_purple", "tier": "very_rare", "chance": 0.15, "boss_tiers": "III-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/wolf/slayent_ring"},
+        {"id": "sven_packmaster/couture_rune_1", "name": "◆ Couture Rune I", "color": "gold", "tier": "very_rare", "chance": 0.15, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "734fb3203233efbae82628bd4fca7348cd071e5b7b52407f1d1d2794e31799ff"},
+        {"id": "sven_packmaster/bowl_of_fresh_air", "name": "Bowl of Fresh Air", "color": "dark_purple", "tier": "insane", "chance": 0.1, "boss_tiers": "IV-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/wolf/bowl_of_fresh_air"},
+        {"id": "sven_packmaster/grizzly_bait", "name": "Grizzly Salmon", "color": "blue", "tier": "insane", "chance": 0.1, "boss_tiers": "IV-V", "aliases": ["Grizzly Bait"], "item": "minecraft:salmon"},
+        {"id": "sven_packmaster/overflux_capacitor", "name": "Overflux Capacitor", "color": "dark_purple", "tier": "insane", "chance": 0.1, "boss_tiers": "IV-V", "item": "minecraft:quartz"},
+        {"id": "sven_packmaster/nature_spirit", "name": "Nature Spirit", "color": "gold", "tier": "insane", "chance": 0.075, "boss_tiers": "V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/wolf/nature_spirit"},
+        {"id": "sven_packmaster/pointy_eye", "name": "Pointy Eye", "color": "gold", "tier": "insane", "chance": 0.075, "boss_tiers": "V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/wolf/pointy_eye"},
+        {"id": "sven_packmaster/soul_of_the_omega", "name": "Soul of the Omega", "color": "gold", "tier": "holo", "chance": 0.03, "boss_tiers": "V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/wolf/spirit_of_the_omega"},
+        {"id": "sven_packmaster/plasma_nucleus", "name": "Plasma Nucleus", "color": "gold", "tier": "holo", "chance": 0.02, "boss_tiers": "V", "item": "minecraft:purple_dye"},
+        {"id": "sven_packmaster/dye_celeste", "name": "Celeste Dye", "color": "aqua", "tier": "holo", "chance": 0.001, "boss_tiers": "I-V", "item": "minecraft:player_head", "skin": "802891812a52ed6ed437672b3e6b214495b9651800aef87544ac5bd193758297"}
+      ]
+    },
+    {
+      "id": "voidgloom_seraph",
+      "name": "Voidgloom Seraph",
+      "cards": [
+        {"id": "voidgloom_seraph/hazmat_enderman", "name": "Hazmat Enderman", "color": "gold", "tier": "rare", "chance": 1.0, "boss_tiers": "III-IV", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/hazmat_enderman"},
+        {"id": "voidgloom_seraph/summoning_eye", "name": "Summoning Eye", "color": "dark_purple", "tier": "rare", "chance": 1.0, "boss_tiers": "II-IV", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/summoning_eye"},
+        {"id": "voidgloom_seraph/etherwarp_merger", "name": "Etherwarp Merger", "color": "dark_purple", "tier": "rare", "chance": 0.5, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "3e5314f4919691ccbf807743dae47ae45ac2e3ff08f79eecdd452fe602eff7f6"},
+        {"id": "voidgloom_seraph/pocket_espresso_machine", "name": "Pocket Espresso Machine", "color": "white", "tier": "rare", "chance": 0.5, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "666070ce03a545ee4d263bcf27f36338d249d7cb7a2376f92c1673ae134e04b6"},
+        {"id": "voidgloom_seraph/dragon_rune_1", "name": "◆ End Rune I", "color": "dark_purple", "tier": "rare", "chance": 0.5, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "3b11fb90db7f57beb435954013b1c7ef776c6bd96cbf3308aa8ebac29591ebbd"},
+        {"id": "voidgloom_seraph/big_brain_3", "name": "Big Brain III", "color": "white", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-IV", "item": "minecraft:enchanted_book"},
+        {"id": "voidgloom_seraph/handy_blood_chalice", "name": "Handy Blood Chalice", "color": "white", "tier": "very_rare", "chance": 0.25, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "431cd7ed4e4bf07c3dfd9ba498708e730e69d807335affabc12d87ff542f6a88"},
+        {"id": "voidgloom_seraph/sinful_dice", "name": "Sinful Dice", "color": "dark_purple", "tier": "very_rare", "chance": 0.25, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "5b7a884fea792b83b27b064be7e436023681cfe42510d2297d48dfdd75ffb296"},
+        {"id": "voidgloom_seraph/pet_skin_enderman_slayer", "name": "Void Conqueror Enderman Skin", "color": "dark_purple", "tier": "very_rare", "chance": 0.25, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "8fff41e1afc597b14f77b8e44e2a134dabe161a1526ade80e6290f2df331dc11"},
+        {"id": "voidgloom_seraph/endersnake_rune_1", "name": "◆ Endersnake Rune I", "color": "dark_purple", "tier": "very_rare", "chance": 0.25, "boss_tiers": "II-IV", "item": "minecraft:player_head", "skin": "c3a9acbb7d3d49b1d54d26111104d0da57d8b4ab37885b4bbd240ac71074cad2"},
+        {"id": "voidgloom_seraph/endstone_idol", "name": "End Stone Idol", "color": "gold", "tier": "insane", "chance": 0.075, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "c24d46459b70b9ad641506f97b8d93349d8705d0935ebbf16012fad3aca32cb4"},
+        {"id": "voidgloom_seraph/judgement_core", "name": "Judgement Core", "color": "gold", "tier": "insane", "chance": 0.075, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "95f3726f6bfbc81f07025f1d6cbec7f8f7fa7abdf3a0a86b8197e092214860ba"},
+        {"id": "voidgloom_seraph/enchant_rune_1", "name": "◆ Enchant Rune I", "color": "gray", "tier": "insane", "chance": 0.075, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "59ffacec6ee5a23d9cb24a2fe9dc15b24488f5f71006924560bf12148421ae6d"},
+        {"id": "voidgloom_seraph/exceedingly_rare_ender_artifact_upgrader", "name": "Exceedingly Rare Ender Artifact Upgrade", "color": "gold", "tier": "holo", "chance": 0.05, "boss_tiers": "IV", "aliases": ["Exceedingly Rare Ender Artifact Upgrader"], "item": "minecraft:player_head", "skin": "1259231a946987ea53141789a09496f098d6ecac412a01e0a24c906a99fdbd9a"},
+        {"id": "voidgloom_seraph/dye_byzantium", "name": "Byzantium Dye", "color": "dark_purple", "tier": "holo", "chance": 0.0004, "boss_tiers": "I-IV", "item": "minecraft:player_head", "skin": "9f18c05e12cfa4108ce0d9aaf9332ac3e27c883e8f4ed238349fe7fcd0ba5971"}
+      ]
+    },
+    {
+      "id": "inferno_demonlord",
+      "name": "Inferno Demonlord",
+      "cards": [
+        {"id": "inferno_demonlord/archfiend_dice", "name": "Archfiend Dice", "color": "dark_purple", "tier": "rare", "chance": 1.0, "boss_tiers": "III-IV", "item": "minecraft:player_head", "skin": "d7711bd368dfc07ffc8c681e8a3579ee44a8e7e8eda4c98853944f42f33d30e5"},
+        {"id": "inferno_demonlord/scorched_books", "name": "Scorched Books", "color": "light_purple", "tier": "rare", "chance": 1.0, "boss_tiers": "II-IV", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/scorched_books"},
+        {"id": "inferno_demonlord/high_class_archfiend_dice", "name": "High Class Archfiend Dice", "color": "gold", "tier": "very_rare", "chance": 0.25, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "165c194fac1aeefe03f73e581a6ad31f706e2a6ad25fc83d127e99e6b5eee510"},
+        {"id": "inferno_demonlord/smoldering_6", "name": "Smoldering VI", "color": "blue", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-IV", "item": "minecraft:enchanted_book"},
+        {"id": "inferno_demonlord/fiery_burst_rune_1", "name": "◆ Fiery Burst Rune I", "color": "red", "tier": "very_rare", "chance": 0.25, "boss_tiers": "IV", "item": "minecraft:player_head", "skin": "8d620e4e3d3abfed6ad81a58a56bcd085d9e9efc803cabb21fa6c9e3969e2d2e"},
+        {"id": "inferno_demonlord/subzero_inverter", "name": "Subzero Inverter", "color": "gold", "tier": "insane", "chance": 0.1, "boss_tiers": "IV", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/blaze/pets_related/subzero_inverter"},
+        {"id": "inferno_demonlord/wilson_engineering_plans", "name": "Wilson's Engineering Plans", "color": "gold", "tier": "insane", "chance": 0.1, "boss_tiers": "IV", "item": "minecraft:paper"},
+        {"id": "inferno_demonlord/sharpness_7", "name": "Sharpness VII", "color": "dark_purple", "tier": "holo", "chance": 0.05, "boss_tiers": "IV", "item": "minecraft:enchanted_book"},
+        {"id": "inferno_demonlord/dye_flame", "name": "Flame Dye", "color": "gold", "tier": "holo", "chance": 0.0004, "boss_tiers": "I-IV", "item": "minecraft:player_head", "skin": "e072250c6237fba4f7ad795c54c01c02542e2d7950d39203282e0cc51095dede"}
+      ]
+    },
+    {
+      "id": "riftstalker_bloodfiend",
+      "name": "Riftstalker Bloodfiend",
+      "cards": [
+        {"id": "riftstalker_bloodfiend/mcgrubber_burger", "name": "McGrubber's Burger", "color": "dark_purple", "tier": "rare", "chance": 2.5, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "d33ddb92cb6b3a79280b8bdced8976aeab13a4bffeaef2d46d828bd91dee0f3e"},
+        {"id": "riftstalker_bloodfiend/unfanged_vampire_part", "name": "Unfanged Vampire Part", "color": "gold", "tier": "rare", "chance": 1.0, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "e1883eb5e47ceeed02063fb8ec0f7584717ac8c79521ae32cf0606ebcf740e70"},
+        {"id": "riftstalker_bloodfiend/dye_sangria", "name": "Sangria Dye", "color": "dark_red", "tier": "holo", "chance": 0.02, "boss_tiers": "I-V", "item": "minecraft:player_head", "skin": "e2fc1b982a6206adb80760a28cbed0a8350062768a04106519093a4de0448629"}
+      ]
+    }
+  ]
+}

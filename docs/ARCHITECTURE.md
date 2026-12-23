@@ -8,7 +8,17 @@ Which file does what, for finding things quickly. Update it when files move.
 | `build.gradle` | Build steps. A compiler warning in our own code fails the build (this is the lint) |
 | `src/main/resources/fabric.mod.json` | What Fabric needs to know about the mod. Versions are filled in from `gradle.properties` |
 | `src/main/java/.../SkyBlockCardBook.java` | Starting point of the mod, and the mod id |
-| `src/test/java/.../ModMetadataTest.java` | Checks that the mod id never changes and that Fabric can start the mod |
+| `.../chat/ChatParser.java` | Reads drops and profiles from chat text |
+| `.../cards/` | The card list in memory. The data is in `src/main/resources/assets/skyblock-card-book/cards/slayer.json` |
+| `.../collection/DropTracker.java` | Decides which drop goes into which profile's collection |
+| `.../collection/CollectionStore.java`, `SaveFormat.java` | Saving, backups, restoring, and the numbered migrations |
+| `.../book/BookScreen.java` | The book window |
+| `.../book/CardStyle.java`, `InGameCardStyle.java` | How a card looks, separate from everything else |
+| `.../book/CardItems.java` | The item on a card: vanilla item, Hypixel model or player head |
+| `.../book/Silhouette.java`, `.../mixin/` | Dark shapes for missing cards, by changing the tint of menu items |
+| `src/test/` | Unit tests. `stable-card-ids.txt` lists the card ids that may never change |
+| `src/gametest/` | A test in the real game: plays made-up messages, uses the book, takes screenshots |
+| `THIRD_PARTY.md` | Source and licence of the card data |
 | `reference/early-alpha/` | First design mockup: pictures and source. Not used by the mod |
 
 ## Cloud environment
@@ -19,7 +29,28 @@ The environment is called `skyblock-card-book`. It allows package registries, `m
 Its setup script installs Java 25 and downloads the libraries once `gradlew` is on the checked-out branch. Maven Central sometimes
 answers "not found" for files that exist: run the build again, it keeps what it already has.
 
+## Testing in the real game without a screen
+
+```bash
+apt-get install -y xvfb libgl1-mesa-dri mesa-vulkan-drivers
+```
+
+```bash
+xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest
+```
+
+Screenshots land in `build/run/clientGameTest/screenshots`. Card heads show a default face in a cloud
+session, although `textures.minecraft.net` and `discovery.minecraftservices.com` are allowed: Minecraft
+only accepts a SOCKS proxy (`--args="--proxyHost 127.0.0.1 --proxyPort <port>"`), so a small bridge from
+SOCKS to the session's proxy is needed to see them.
+
 ## Undocumented parts of the host
 
 | What | Where | Fallback |
 |---|---|---|
+| Drop message: `RARE DROP!`, `VERY RARE DROP!`, `CRAZY RARE DROP!` or `INSANE DROP!`, then `(3x Item)` or `Item`, then `(+208% ✯ Magic Find)` | `ChatParser` | Not recorded |
+| Dye message: `WOW! [RANK] Player found Matcha Dye #12!`, sent to everyone. **Written from memory, not confirmed** | `ChatParser` | Not recorded |
+| Slayer books are sometimes announced only as `Enchanted Book` | `DropTracker` | In the history without a card |
+| `You are playing on profile: Apple (Co-op)`, `Your profile was changed to: Apple`, `Profile ID: <uuid>` | `ChatParser` | Drops go to `unassigned.json` |
+| Item looks from Hypixel's resource pack, such as `hypixel_skyblock:item/...` | `slayer.json`, `CardItems` | A vanilla item, mostly paper |
+| Minecraft draws menu items with the tint -1 in `GuiRenderer.submitBlitFromItemAtlas` | `mixin/` | Missing cards show the normal item |
