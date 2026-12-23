@@ -14,15 +14,19 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
   tab to see how many of its cards you have
 - More drops are recognised: pets, rare finds in your dungeon chests, Crystal Nucleus bundles, mineshaft
   corpses, tree gifts, Jerry gifts and Diana's burrows. A drop that the game announces twice counts once
-- Search through all cards by name, boss or page, and a "Missing only" button that hides what you have
-- Your profile's total progress is shown above the book
+- Search through all cards by name, boss or page, and a "Missing" button that hides what you have
+- Your profile's total progress is shown at the bottom of the right page
 - "I have this card" marks drops from before you installed the mod. Marked cards have a plain paper picture and can
   be taken back
 - Duplicates improve a card's frame: iron after 3, gold after 10 and diamond after 25 drops
 - A complete page gets a golden border
-- New cards glow until you move the mouse over them, and a yellow dot shows which tab they are in
-- A new look: the book has a leather cover, paper pages and bookmarks, and the cards are bigger. Every tier
-  has its own frame and picture, and a number shows how often a card dropped
+- New cards glow until you move the mouse over them, and a golden diamond shows which tab they are in
+- A new look: the book fills the screen, with a leather cover, golden corners and curved paper pages that you
+  turn at their corners. If it doesn't fit your window, it is drawn smaller
+- Cards look like collectibles: steel, amethyst, ruby or gold frames for the four tiers, the item with a bright
+  outline, its name on the large card, and a golden number for how often it dropped
+- Every Slayer boss has its own scene behind the items, such as a graveyard or a spider den
+- The best Magic Find you had for a drop, with its ✯, below the card and when you hover over it
 - A dropped card is now revealed on screen: it arrives face down and flips over. Holo cards use the full
   screen and fly into the book, all others slide in as a small popup at the left edge. You can keep
   playing meanwhile

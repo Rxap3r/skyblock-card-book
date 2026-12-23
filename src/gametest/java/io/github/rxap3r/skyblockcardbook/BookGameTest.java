@@ -55,8 +55,8 @@ public final class BookGameTest implements FabricClientGameTest {
 					SkyBlockCardBook.tracker().onServerMessage(message, client.getUser().getName());
 				}
 			});
-			context.getInput().resizeWindow(1280, 720);
-			context.runOnClient(client -> client.options.guiScale().set(3));
+			context.getInput().resizeWindow(960, 540);
+			context.runOnClient(client -> client.options.guiScale().set(2));
 			context.getInput().pressKey(InputConstants.KEY_K);
 			context.waitForScreen(BookScreen.class);
 			// Player heads arrive from Mojang's servers a moment later.
@@ -64,12 +64,12 @@ public final class BookGameTest implements FabricClientGameTest {
 			context.getInput().setCursorPos(5, 5);
 			context.waitTicks(2);
 			context.takeScreenshot("book-found");
-			moveTo(context, 272, 25);
+			moveTo(context, 390, 70);
 			// The tilt follows in real time, not in ticks.
 			long start = Util.getMillis();
 			context.waitFor(client -> Util.getMillis() - start > 1000, WAIT);
 			context.takeScreenshot("book-tilt");
-			moveTo(context, 30, 100);
+			moveTo(context, 50, 150);
 			context.waitTicks(2);
 			context.takeScreenshot("book-hover");
 			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
@@ -143,13 +143,13 @@ public final class BookGameTest implements FabricClientGameTest {
 	private static void testSettings(ClientGameTestContext context) {
 		context.getInput().pressKey(InputConstants.KEY_K);
 		context.waitForScreen(BookScreen.class);
-		click(context, 280, -10);
+		click(context, 420, 16);
 		context.waitForScreen(SettingsScreen.class);
-		context.getInput().setCursorPos(640, 150);
+		context.getInput().setCursorPos(480, 100);
 		context.waitTicks(20);
 		context.takeScreenshot("settings");
 		// Popup position: from "Left" to "Right".
-		context.getInput().setCursorPos(640, 220);
+		context.getInput().setCursorPos(480, 147);
 		for (int i = 0; i < 3; i++) {
 			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 			context.waitTicks(1);
@@ -168,9 +168,7 @@ public final class BookGameTest implements FabricClientGameTest {
 		AllCards cards = AllCards.load();
 		for (int tab = 0; tab < cards.activities().size(); tab++) {
 			CardLibrary activity = cards.activities().get(tab);
-			int x = context.computeOnClient(client -> (client.gui.screen().width - BookScreen.WIDTH) / 2) + tab * 30 + 21;
-			int y = context.computeOnClient(client -> ((BookScreen) client.gui.screen()).top()) - 14;
-			context.getInput().setCursorPos(x * 3, y * 3);
+			moveTo(context, tab * 33 + 39, 14);
 			context.waitTicks(2);
 			if (tab == 1) {
 				context.takeScreenshot("tab-tooltip");
@@ -200,38 +198,61 @@ public final class BookGameTest implements FabricClientGameTest {
 		drop(context, "INSANE DROP! (Warden Heart)", 24);
 		drop(context, "RARE DROP! (Scythe Blade)", 8);
 		drop(context, "RARE DROP! (Revenant Catalyst)", 2);
-		click(context, 21, -14);
+		click(context, 39, 14);
 		context.waitTicks(5);
 		context.takeScreenshot("extras-frames");
-		click(context, 50, 184);
+		click(context, 290, 16);
 		context.getInput().typeChars("kuudra");
 		context.waitTicks(5);
 		context.takeScreenshot("extras-search");
-		click(context, 21, -14);
-		click(context, 130, 184);
+		context.runOnClient(client -> {
+			Card selected = ((BookScreen) client.gui.screen()).selected();
+			if (!selected.id().startsWith("kuudra/")) {
+				throw new AssertionError("Searched for kuudra, but the book shows " + selected.name());
+			}
+		});
+		click(context, 39, 14);
+		click(context, 360, 16);
 		context.waitTicks(3);
 		context.takeScreenshot("extras-missing-only");
 		// Every card of the page: marking one takes it out of the list, and the next one moves up.
 		for (int i = 0; i < 7; i++) {
-			click(context, 20, 40);
-			click(context, 240, 184);
+			click(context, 50, 90);
+			click(context, 350, 218);
 			if (i == 0) {
-				click(context, 130, 184);
+				click(context, 360, 16);
 				context.waitTicks(3);
 				context.takeScreenshot("extras-marked");
-				click(context, 130, 184);
+				click(context, 360, 16);
 			}
 		}
 		context.waitTicks(3);
 		context.takeScreenshot("extras-nothing-missing");
-		click(context, 130, 184);
+		click(context, 360, 16);
 		context.waitTicks(3);
 		context.takeScreenshot("extras-golden-page");
+		testSmallWindow(context);
 		context.getInput().pressKey(InputConstants.KEY_K);
 		context.waitFor(client -> client.gui.screen() == null);
 		context.runOnClient(client -> SkyBlockCardBook.reveals().clear());
 		drop(context, "RARE DROP! (Scythe Blade)", 1);
 		screenshotAt(context, "Scythe Blade", 1, 1500, "extras-popup-right");
+	}
+
+	/** The menu is too small for the book here, so it is drawn smaller. Clicks still have to hit. */
+	private static void testSmallWindow(ClientGameTestContext context) {
+		context.getInput().resizeWindow(1280, 720);
+		context.runOnClient(client -> client.options.guiScale().set(3));
+		context.waitTicks(3);
+		click(context, 100, 150);
+		context.waitTicks(3);
+		context.takeScreenshot("small-window");
+		context.runOnClient(client -> {
+			String selected = ((BookScreen) client.gui.screen()).selected().name();
+			if (!selected.equals("◆ Snake Rune I")) {
+				throw new AssertionError("Clicked on Snake Rune I, but the book shows " + selected);
+			}
+		});
 	}
 
 	private static void drop(ClientGameTestContext context, String message, int times) {
@@ -242,11 +263,11 @@ public final class BookGameTest implements FabricClientGameTest {
 		});
 	}
 
-	/** @param x from the left edge of the book, y from its upper edge */
+	/** @param x and y in the area of the book, see BookLayout */
 	private static void moveTo(ClientGameTestContext context, int x, int y) {
-		int left = context.computeOnClient(client -> (client.gui.screen().width - BookScreen.WIDTH) / 2);
-		int top = context.computeOnClient(client -> ((BookScreen) client.gui.screen()).top());
-		context.getInput().setCursorPos((left + x) * 3, (top + y) * 3);
+		context.getInput().setCursorPos(
+				context.computeOnClient(client -> ((BookScreen) client.gui.screen()).windowX(x)),
+				context.computeOnClient(client -> ((BookScreen) client.gui.screen()).windowY(y)));
 	}
 
 	private static void click(ClientGameTestContext context, int x, int y) {

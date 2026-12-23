@@ -5,14 +5,14 @@ import net.minecraft.client.renderer.state.gui.GuiItemRenderState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 
-/** Remembers whether an item was drawn as a silhouette. */
+/** Remembers whether an item was drawn as a shape, and in which colour. */
 @Mixin(GuiItemRenderState.class)
 abstract class GuiItemRenderStateMixin implements Silhouette.Marked {
 	@Unique
-	private final boolean skyblockCardBook$silhouette = Silhouette.isDrawing();
+	private final int skyblockCardBook$shapeColor = Silhouette.color();
 
 	@Override
-	public boolean skyblockCardBook$isSilhouette() {
-		return skyblockCardBook$silhouette;
+	public int skyblockCardBook$shapeColor() {
+		return skyblockCardBook$shapeColor;
 	}
 }

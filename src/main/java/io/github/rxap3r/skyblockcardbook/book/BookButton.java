@@ -1,10 +1,12 @@
 package io.github.rxap3r.skyblockcardbook.book;
 
+import java.util.Optional;
 import java.util.function.BooleanSupplier;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
+import net.minecraft.client.gui.narration.NarratedElementType;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.network.chat.Component;
@@ -15,11 +17,22 @@ final class BookButton extends AbstractButton {
 
 	private final Runnable action;
 	private final BooleanSupplier isOn;
+	private Component description;
 
 	BookButton(int x, int y, int width, int height, Component label, Runnable action, BooleanSupplier isOn) {
 		super(x, y, width, height, label);
 		this.action = action;
 		this.isOn = isOn;
+	}
+
+	/** Shown as a tooltip by the book, because the game would put it in the wrong place when the book is smaller. */
+	BookButton describe(Component description) {
+		this.description = description;
+		return this;
+	}
+
+	Optional<Component> hoveredDescription() {
+		return isHovered() && visible ? Optional.ofNullable(description) : Optional.empty();
 	}
 
 	@Override
@@ -39,5 +52,8 @@ final class BookButton extends AbstractButton {
 	@Override
 	protected void updateWidgetNarration(NarrationElementOutput output) {
 		defaultButtonNarrationText(output);
+		if (description != null) {
+			output.add(NarratedElementType.HINT, description);
+		}
 	}
 }

@@ -2,6 +2,7 @@ package io.github.rxap3r.skyblockcardbook;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.rxap3r.skyblockcardbook.book.BookScreen;
+import io.github.rxap3r.skyblockcardbook.book.ItemShapes;
 import io.github.rxap3r.skyblockcardbook.cards.AllCards;
 import io.github.rxap3r.skyblockcardbook.collection.CollectionStore;
 import io.github.rxap3r.skyblockcardbook.collection.DropTracker;
@@ -45,6 +46,7 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		ItemShapes.register();
 		AllCards cards = AllCards.load();
 		Path folder = FabricLoader.getInstance().getConfigDir().resolve(MOD_ID);
 		CollectionStore store = new CollectionStore(folder.resolve("collections"), WARNINGS::add);

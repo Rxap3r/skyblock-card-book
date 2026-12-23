@@ -20,17 +20,20 @@ Which file does what, for finding things quickly. Update it when files move.
 | `.../reveal/RevealSounds.java` | Which Minecraft sound belongs to which moment and tier |
 | `.../effect/` | Rays, foil, shine and tilt. `Mesh` draws shapes that Minecraft has no function for |
 | `.../reveal/BossFight.java` | Reads the sidebar to see whether the slayer boss is alive |
-| `.../book/BookScreen.java` | The book window |
+| `.../book/BookScreen.java`, `BookLayout.java` | The book window, and where everything is in it. `BookLayout.scale` makes the book smaller if it doesn't fit |
+| `.../book/DetailsPage.java` | The right page: large card, its details and the total |
+| `.../book/BookText.java` | Text that shrinks to fit, and the Magic Find star |
 | `.../book/BookContents.java` | Which cards are shown: page, search and filter. No Minecraft code, so fully unit tested |
 | `.../book/CardDetails.java` | The texts about a card |
 | `.../book/CardLook.java` | What the collection changes about a card: missing, marked, new, frame |
 | `.../book/BookTabs.java` | The tabs above the book, one per activity |
 | `.../book/Sprites.java`, `BookButton.java` | The mod's own pictures, and buttons in the look of the book |
-| `tools/make_textures.py` | Draws all pictures in `textures/gui/sprites`. Change it there, not in the pictures |
+| `tools/make_textures.py`, `tools/textures/` | Draws all pictures in `textures/gui/sprites`: scenes, cards, book. Change it there, not in the pictures |
+| `.../book/CardScenes.java` | Which scene is behind the cards of a page. A new scene also needs a function in `tools/textures/scenes.py` |
 | `.../book/CardStyle.java`, `InGameCardStyle.java` | How a card looks, separate from everything else |
 | `.../book/CardText.java` | Card name and tier in the game's colours |
 | `.../book/CardItems.java` | The item on a card: vanilla item, Hypixel model or player head |
-| `.../book/Silhouette.java`, `.../mixin/` | Dark shapes for missing cards, by changing the tint of menu items |
+| `.../book/Silhouette.java`, `ItemShapes.java`, `.../mixin/` | Items as a shape in one colour, with a small shader of our own: silhouettes of missing cards and the outline of found ones |
 | `src/test/` | Unit tests. `stable-card-ids.txt` lists the card ids that may never change |
 | `src/gametest/` | A test in the real game: plays made-up messages, uses the book, takes screenshots |
 | `THIRD_PARTY.md` | Source and licence of the card data |
@@ -79,4 +82,6 @@ Always use the names in `InputConstants`.
 | `You are playing on profile: Apple (Co-op)`, `Your profile was changed to: Apple`, `Profile ID: <uuid>` | `ChatParser` | Drops go to `unassigned.json` |
 | Item looks from Hypixel's resource pack, such as `hypixel_skyblock:item/...` | `cards/*.json`, `CardItems` | A vanilla item, mostly paper |
 | The list of drawn things, `guiRenderState` in `GuiGraphicsExtractor` | `mixin/`, `Mesh` | No rays, foil or shine |
-| Minecraft draws menu items with the tint -1 in `GuiRenderer.submitBlitFromItemAtlas` | `mixin/` | Missing cards show the normal item |
+| Minecraft draws menu items with the tint -1 and `GUI_TEXTURED_PREMULTIPLIED_ALPHA` in `GuiRenderer.submitBlitFromItemAtlas` | `mixin/` | Missing cards show the normal item, outlines look smeared |
+| `RenderPipelines.register` and `GUI_TEXTURED_SNIPPET`, which are private | `RenderPipelinesAccessor` | None: the mod wouldn't start. It only supports the Minecraft version it was built for |
+| Items larger than their slot (`oversizedItemBounds`) are drawn without our shader | `GuiRenderStateMixin` | They get no outline |

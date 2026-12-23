@@ -2,7 +2,8 @@
   "required": false,
   "package": "io.github.rxap3r.skyblockcardbook.mixin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["GuiGraphicsExtractorAccessor", "GuiItemRenderStateMixin", "GuiRendererMixin"],
+  "client": ["GuiGraphicsExtractorAccessor", "GuiItemRenderStateMixin", "GuiRenderStateMixin", "GuiRendererMixin",
+    "RenderPipelinesAccessor"],
   "injectors": {
     "defaultRequire": 0
   }

@@ -28,10 +28,15 @@ final class CardDetails {
 		this.collection = collection;
 	}
 
-	/** A line of the table below the large card. */
-	record Line(Component label, Component value) {
-		static Line of(String key, String value) {
-			return new Line(Component.translatable(KEY + key), Component.literal(value));
+	/** The small picture in front of a line. */
+	enum Sign {
+		FOUND, DROPS, MAGIC_FIND, ODDS
+	}
+
+	/** An entry of the table below the large card. */
+	record Line(Sign sign, Component label, Component value) {
+		static Line of(Sign sign, String key, String value) {
+			return new Line(sign, Component.translatable(KEY + key), Component.literal(value));
 		}
 	}
 
@@ -39,15 +44,15 @@ final class CardDetails {
 		List<Line> lines = new ArrayList<>();
 		List<Drop> drops = collection.dropsOf(card.id());
 		if (!drops.isEmpty()) {
-			lines.add(Line.of("first_found", date(drops.getFirst().time())));
-			lines.add(Line.of("times_found", String.valueOf(collection.timesFound(card.id()))));
+			lines.add(Line.of(Sign.FOUND, "first_found", date(drops.getFirst().time())));
+			lines.add(Line.of(Sign.DROPS, "times_found", String.valueOf(collection.timesFound(card.id()))));
 		} else {
-			lines.add(collection.markOf(card.id()).map(mark -> Line.of("marked", date(mark.time())))
-					.orElseGet(() -> Line.of("missing", "")));
+			lines.add(collection.markOf(card.id()).map(mark -> Line.of(Sign.FOUND, "marked", date(mark.time())))
+					.orElseGet(() -> Line.of(Sign.FOUND, "missing", "")));
 		}
 		collection.bestMagicFind(card.id()).ifPresent(magicFind -> lines
-				.add(Line.of("best_magic_find", "+" + Math.round(magicFind) + "%")));
-		lines.add(Line.of("odds", card.oddsText()));
+				.add(Line.of(Sign.MAGIC_FIND, "best_magic_find", "+" + Math.round(magicFind))));
+		lines.add(Line.of(Sign.ODDS, "odds", card.oddsText()));
 		return lines;
 	}
 
@@ -59,11 +64,13 @@ final class CardDetails {
 		if (collection.has(card.id())) {
 			lines.add(level(CardLevel.of(collection.timesFound(card.id()))).withStyle(ChatFormatting.GRAY));
 		}
+		collection.bestMagicFind(card.id()).ifPresent(magicFind -> lines.add(Component
+				.translatable(KEY + "tooltip_magic_find", Math.round(magicFind)).withStyle(ChatFormatting.AQUA)));
 		lines.add(CardText.tier(card));
 		return lines;
 	}
 
-	private MutableComponent source(Card card) {
+	MutableComponent source(Card card) {
 		return card.source() == null
 				? Component.translatable(KEY + "source", allCards.pageOf(card).name(), card.bossTiers())
 				: Component.translatable(KEY + "other_source", card.source());

@@ -12,12 +12,13 @@ import net.minecraft.world.item.ItemStack;
 
 /** The tabs above the book, one per activity, like bookmarks of leather. */
 final class BookTabs {
-	static final int WIDTH = 28;
-	static final int HEIGHT = 32;
-	/** How far a tab reaches into the window, so that the selected one covers its edge. */
-	static final int OVERLAP = 6;
-
-	private static final int SPACING = 30;
+	private static final int WIDTH = 30;
+	private static final int SPACING = 33;
+	private static final int Y = 5;
+	private static final int HEIGHT = 21;
+	/** The selected tab is higher, and reaches down into the page. */
+	private static final int SELECTED_Y = 1;
+	private static final int SELECTED_HEIGHT = 34;
 
 	private final List<CardLibrary> activities;
 	private final List<ItemStack> icons;
@@ -27,43 +28,35 @@ final class BookTabs {
 		this.icons = activities.stream().map(activity -> CardItems.vanilla(activity.icon())).toList();
 	}
 
-	/** @param top the upper edge of the window below the tabs */
+	/** @param left the left edge of the first tab. The upper edge of the book's area is top. */
 	void drawUnselected(GuiGraphicsExtractor graphics, int left, int top, int selected, ProfileCollection collection) {
 		for (int i = 0; i < activities.size(); i++) {
 			if (i != selected) {
-				draw(graphics, left, top, i, "");
+				int x = left + i * SPACING;
+				Sprites.draw(graphics, "book/tab", x, top + Y, WIDTH, HEIGHT);
+				graphics.item(icons.get(i), x + 7, top + Y + 4);
+				// New cards are waiting in this tab.
 				if (cardIds(i).stream().anyMatch(collection::isUnseen)) {
-					drawDot(graphics, left + i * SPACING + WIDTH - 6, top - HEIGHT + OVERLAP + 1);
+					Sprites.draw(graphics, "book/new", x + WIDTH - 6, top + Y - 2, 7, 7);
 				}
 			}
 		}
 	}
 
-	/** New cards are waiting in this tab. */
-	private static void drawDot(GuiGraphicsExtractor graphics, int x, int y) {
-		graphics.fill(x, y, x + 5, y + 5, 0xFF000000);
-		graphics.fill(x + 1, y + 1, x + 4, y + 4, 0xFFFFE94A);
-	}
-
-	/** Has to be drawn after the window. Draws nothing during a search. */
+	/** Has to be drawn after the book. Draws nothing during a search. */
 	void drawSelected(GuiGraphicsExtractor graphics, int left, int top, int selected) {
 		if (selected != BookContents.NO_TAB) {
-			draw(graphics, left, top, selected, "_selected");
+			int x = left + selected * SPACING;
+			Sprites.draw(graphics, "book/tab_selected", x, top + SELECTED_Y, WIDTH, SELECTED_HEIGHT);
+			graphics.item(icons.get(selected), x + 7, top + SELECTED_Y + 6);
 		}
-	}
-
-	private void draw(GuiGraphicsExtractor graphics, int left, int top, int index, String ending) {
-		int x = left + index * SPACING;
-		int y = top - HEIGHT + OVERLAP;
-		Sprites.draw(graphics, "book/tab" + ending, x, y, WIDTH, HEIGHT);
-		graphics.item(icons.get(index), x + 6, y + 8);
 	}
 
 	OptionalInt at(double mouseX, double mouseY, int left, int top) {
 		double x = mouseX - left;
 		int index = (int) (x / SPACING);
 		boolean inside = x >= 0 && x % SPACING < WIDTH && index < activities.size()
-				&& mouseY >= top - HEIGHT + OVERLAP && mouseY < top;
+				&& mouseY >= top + SELECTED_Y && mouseY < top + Y + HEIGHT;
 		return inside ? OptionalInt.of(index) : OptionalInt.empty();
 	}
 

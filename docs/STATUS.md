@@ -18,8 +18,12 @@ git log --oneline origin/main..origin/dev
 - Stages 1 to 5 are built and work in the real game with made-up messages. They still have to be
   confirmed on Hypixel
 
+- The second design is built: book, frames and the six Slayer scenes. The pages of the other tabs share the
+  scene `hills`
+
 ## Next
 
+- Draw the scenes for the other tabs (about six: dungeons, Kuudra, water, lava, mines, garden and forest)
 - Check Stages 1 to 5 on Hypixel. That needs a test build
 - Fix what the check on Hypixel shows
 - Then prepare the first release. All planned stages are built
@@ -34,7 +38,9 @@ git log --oneline origin/main..origin/dev
 - "Off during boss fights": the sidebar text `Slay the boss!` comes from SkyHanni's source and was only
   tried with a made-up sidebar
 - The sounds: a cloud session has no sound output, so choice and volume (`RevealSounds`) were never heard
-- How smooth the animations are on a real graphics card
+- How smooth the animations are on a real graphics card, now that found items are drawn 13 times for their
+  outline
+- The outline on Hypixel's own item looks. Items larger than a slot get none
 - Whether the side popup covers something important next to other mods' displays
 - The mod together with other SkyBlock mods, such as SkyHanni or Skyblocker
 

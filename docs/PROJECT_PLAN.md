@@ -41,6 +41,9 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | Cards collected before the glow existed don't glow | They would all light up after an update |
 | 2026-12-23 | The book is a real book with cover, pages and card frames, drawn by the mod itself. Replaces Minecraft's grey menu look for the book. Real items, Minecraft's font and tooltips stay, and so does the plain look of the settings page | Asked for by the owner: the grey version worked but looked like a debug menu |
 | 2026-12-23 | Twelve cards at a time. Longer pages go on over the leaf | Cards need the size to look like cards |
+| 2026-12-23 | Second design, approved from a draft: large book of 480 x 270 menu pixels, frames like steel, amethyst, ruby and gold, and a scene for each kind of page. Insane is red-orange instead of pink | It should look like a real collection. Red-orange is easier to tell from Very Rare |
+| 2026-12-23 | One layout for all windows. If it doesn't fit, the whole book is drawn smaller, in whole screen pixels where possible | A second layout for small windows would have to be kept in step for ever |
+| 2026-12-23 | About 12 scenes for the 23 pages. Slayer has its six, all other pages share `hills` until theirs are drawn | Similar pages, such as the dungeon floors, can share one |
 
 ## Stages
 

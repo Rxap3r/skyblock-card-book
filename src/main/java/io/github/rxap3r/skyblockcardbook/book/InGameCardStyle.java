@@ -9,6 +9,7 @@ import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.ARGB;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Util;
@@ -16,41 +17,70 @@ import net.minecraft.world.item.ItemStack;
 
 /** The default look: a collectible card with a frame and a scene for each tier, and the real item on it. */
 public final class InGameCardStyle implements CardStyle {
-	private static final int HIGHLIGHT = 0x28FFFFFF;
-	private static final int SELECTED = 0xFF86352A;
-	private static final int SHADOW = 0x50301C10;
-	private static final int GLOW = 0xFFC83C;
-	private static final int COUNT = 0xFFFFFFFF;
+	private static final int HIGHLIGHT = 0x20FFFFFF;
+	private static final int SHADOW = 0x283A1E0A;
+	private static final int GLOW = 0xFFB42E;
+	private static final int GLOW_EDGE = 0xFFFFF3B0;
+	/** Brown and half transparent, so that a missing item looks printed on the paper. */
+	private static final int PRINTED = 0x8C6E4E2A;
+	private static final int BADGE = 0xFFF0B83C;
+	private static final int BADGE_LIGHT = 0xFFFFF0B0;
+	private static final int BADGE_TEXT = 0xFF3A1D06;
+	/** How far a card rises while the mouse is on it. */
+	private static final int LIFT = 2;
 	private static final int ITEM = 16;
-	/** Width of the frame around the picture, and height of the plate below it, with its line. */
+
+	/** Width of the frame around the picture, and height of the plate below it. */
 	private static final int SMALL_BORDER = 3;
-	private static final int SMALL_PLATE = 8;
-	private static final int LARGE_BORDER = 5;
-	private static final int LARGE_PLATE = 16;
+	private static final int SMALL_PLATE = 7;
+	private static final int LARGE_BORDER = 7;
+	private static final int LARGE_PLATE = 28;
+
+	/** The bright colour of each tier, for the outline of the item and the name. */
+	private static int light(CardTier tier) {
+		return switch (tier) {
+			case RARE -> 0xF0FCFF;
+			case VERY_RARE -> 0xF8E8FF;
+			case INSANE -> 0xFFE9A8;
+			case HOLO -> 0xFFFBE0;
+		};
+	}
 
 	@Override
 	public void drawSmall(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, CardLook look,
 			boolean hovered, boolean selected) {
-		if (look.unseen()) {
-			drawGlow(graphics, x, y);
-		} else if (selected) {
-			graphics.outline(x - 2, y - 2, SMALL_WIDTH + 4, SMALL_HEIGHT + 4, SELECTED);
-		}
+		int top = hovered && look.owned() ? y - LIFT : y;
 		if (look.owned()) {
-			graphics.fill(x + 1, y + SMALL_HEIGHT, x + SMALL_WIDTH - 1, y + SMALL_HEIGHT + 1, SHADOW);
+			for (int i = 0; i < 3; i++) {
+				graphics.fill(x + 1 + i, y + 3, x + SMALL_WIDTH + 1 + i, y + SMALL_HEIGHT + 2, SHADOW);
+			}
 		}
-		drawCard(graphics, "small", card, look, x, y, SMALL_WIDTH, SMALL_HEIGHT, SMALL_BORDER, SMALL_PLATE,
+		if (selected || look.unseen()) {
+			drawGlow(graphics, x, top, selected ? 1 : 0.7F + 0.3F * Mth.sin(Util.getMillis() / 1000F * Mth.PI));
+		}
+		drawCard(graphics, "small", card, look, x, top, SMALL_WIDTH, SMALL_HEIGHT, SMALL_BORDER, SMALL_PLATE,
 				Tilt.NONE);
-		drawItem(graphics, item, x + (SMALL_WIDTH - 2 * ITEM) / 2, y + 3, 2, look.owned());
+		drawItem(graphics, card, item, x + (SMALL_WIDTH - 2 * ITEM) / 2, top + 6, 2, look.owned());
 		if (look.timesFound() > 1) {
-			Font font = Minecraft.getInstance().font;
-			String count = String.valueOf(look.timesFound());
-			graphics.text(font, count, x + SMALL_WIDTH - SMALL_BORDER - font.width(count),
-					y + SMALL_HEIGHT - SMALL_BORDER - SMALL_PLATE - 9, COUNT);
+			drawCount(graphics, x + SMALL_WIDTH + 1, top - 3, look.timesFound());
+		}
+		if (look.unseen()) {
+			Sprites.draw(graphics, "book/new", x - 3, top - 3, 7, 7);
 		}
 		if (hovered) {
-			graphics.fill(x + 1, y + 1, x + SMALL_WIDTH - 1, y + SMALL_HEIGHT - 1, HIGHLIGHT);
+			graphics.fill(x + 1, top + 1, x + SMALL_WIDTH - 1, top + SMALL_HEIGHT - 1, HIGHLIGHT);
 		}
+	}
+
+	/** A small golden sign on the upper right corner, for example "x4". */
+	private static void drawCount(GuiGraphicsExtractor graphics, int right, int y, int count) {
+		Font font = Minecraft.getInstance().font;
+		String text = "x" + count;
+		int x = right - font.width(text) - 3;
+		graphics.fill(x, y, right, y + 11, BookText.INK);
+		graphics.fill(x + 1, y + 1, right - 1, y + 10, BADGE);
+		graphics.fill(x + 1, y + 1, right - 1, y + 2, BADGE_LIGHT);
+		graphics.text(font, text, x + 2, y + 2, BADGE_TEXT, false);
 	}
 
 	@Override
@@ -60,14 +90,21 @@ public final class InGameCardStyle implements CardStyle {
 		graphics.pose().translate(x + LARGE_WIDTH / 2F, y + LARGE_HEIGHT / 2F);
 		graphics.pose().mul(tilt.matrix());
 		graphics.pose().translate(-LARGE_WIDTH / 2F, -LARGE_HEIGHT / 2F);
-		graphics.fill(3, 4, LARGE_WIDTH + 2, LARGE_HEIGHT + 2, SHADOW);
-		drawCard(graphics, "large", card, look, 0, 0, LARGE_WIDTH, LARGE_HEIGHT, LARGE_BORDER, LARGE_PLATE, tilt);
-		drawItem(graphics, item, (LARGE_WIDTH - ITEM * 3) / 2, 15, 3, look.owned());
 		if (look.owned()) {
-			Font font = Minecraft.getInstance().font;
-			String tier = card.tier().label();
-			graphics.text(font, tier, (LARGE_WIDTH - font.width(tier)) / 2, LARGE_HEIGHT - LARGE_BORDER - 11,
-					0xFF000000 | ARGB.srgbLerp(0.4F, card.tier().rgb(), 0xFFFFFF));
+			for (int i = 0; i < 4; i++) {
+				graphics.fill(3 + i, 5 + i, LARGE_WIDTH + 1 + i, LARGE_HEIGHT + 1 + i, SHADOW);
+			}
+		}
+		drawCard(graphics, "large", card, look, 0, 0, LARGE_WIDTH, LARGE_HEIGHT, LARGE_BORDER, LARGE_PLATE, tilt);
+		drawItem(graphics, card, item, (LARGE_WIDTH - ITEM * 4) / 2, 18, 4, look.owned());
+		int middle = LARGE_WIDTH / 2;
+		int plate = LARGE_HEIGHT - LARGE_BORDER - LARGE_PLATE;
+		if (look.owned()) {
+			BookText.title(graphics, Component.literal(card.name()), middle, plate + 11, LARGE_WIDTH - 18,
+					ARGB.opaque(light(card.tier())));
+		} else {
+			BookText.title(graphics, Component.literal(card.name()).withoutShadow(), middle, plate + 14,
+					LARGE_WIDTH - 18, BookText.INK_LIGHT);
 		}
 		Foil.drawShine(graphics, 0, 0, LARGE_WIDTH, LARGE_HEIGHT, tilt);
 		graphics.pose().popMatrix();
@@ -76,12 +113,19 @@ public final class InGameCardStyle implements CardStyle {
 	/** Everything below the item, which keeps its own colours. */
 	private static void drawCard(GuiGraphicsExtractor graphics, String size, Card card, CardLook look, int x, int y,
 			int width, int height, int border, int plate, Tilt tilt) {
-		String face = look.owned() ? card.tier().name().toLowerCase(Locale.ROOT) + (look.byHand() ? "_marked" : "")
-				: "missing";
-		Sprites.draw(graphics, "card/" + size + "_" + face, x, y, width, height);
-		if (look.owned() && !look.byHand() && card.tier() == CardTier.HOLO) {
-			Foil.drawRainbow(graphics, x + border, y + border, width - 2 * border, height - 2 * border - plate, tilt);
+		if (!look.owned()) {
+			Sprites.draw(graphics, "card/" + size + "_missing", x, y, width, height);
+			return;
 		}
+		String tier = card.tier().name().toLowerCase(Locale.ROOT);
+		int pictureWidth = width - 2 * border;
+		int pictureHeight = height - 2 * border - plate;
+		String scene = look.byHand() ? "paper" : CardScenes.of(card) + "_" + tier;
+		Sprites.draw(graphics, "scene/" + size + "_" + scene, x + border, y + border, pictureWidth, pictureHeight);
+		if (!look.byHand() && card.tier() == CardTier.HOLO) {
+			Foil.drawRainbow(graphics, x + border, y + border, pictureWidth, pictureHeight, tilt);
+		}
+		Sprites.draw(graphics, "card/" + size + "_" + tier + (look.byHand() ? "_marked" : ""), x, y, width, height);
 		if (look.level() != CardLevel.PLAIN) {
 			Sprites.draw(graphics, "card/" + size + "_" + look.level().key(), x, y, width, height);
 		}
@@ -92,29 +136,47 @@ public final class InGameCardStyle implements CardStyle {
 		Sprites.draw(graphics, width > SMALL_WIDTH ? "card/large_back" : "card/small_back", x, y, width, height);
 	}
 
-	/** A light around the card that slowly gets brighter and darker. */
-	private static void drawGlow(GuiGraphicsExtractor graphics, int x, int y) {
-		float bright = 0.7F + 0.3F * Mth.sin(Util.getMillis() / 1000F * Mth.PI);
-		for (int ring = 1; ring <= 3; ring++) {
-			int color = ARGB.color(Math.round(255 * bright / ring), GLOW);
+	/** A golden light around the card. */
+	private static void drawGlow(GuiGraphicsExtractor graphics, int x, int y, float bright) {
+		for (int ring = 5; ring >= 1; ring--) {
+			int color = ring == 1 ? ARGB.multiplyAlpha(GLOW_EDGE, bright)
+					: ARGB.color(Math.round(160 * bright * (1 - ring / 6F)), GLOW);
 			graphics.outline(x - ring, y - ring, SMALL_WIDTH + 2 * ring, SMALL_HEIGHT + 2 * ring, color);
 		}
 	}
 
-	private static void drawItem(GuiGraphicsExtractor graphics, ItemStack item, int x, int y, int scale,
+	private static void drawItem(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, int scale,
 			boolean owned) {
+		if (!owned) {
+			Silhouette.draw(PRINTED, () -> drawItem(graphics, item, x, y, scale));
+			return;
+		}
+		int light = light(card.tier());
+		// A soft light around the item, then a sharp line.
+		for (int dx = -1; dx <= 1; dx++) {
+			for (int dy = -1; dy <= 1; dy++) {
+				if (dx != 0 || dy != 0) {
+					drawOutline(graphics, ARGB.color(40, light), item, x + dx * 2, y + dy * 2, scale);
+				}
+			}
+		}
+		for (int side = -1; side <= 1; side += 2) {
+			drawOutline(graphics, ARGB.opaque(light), item, x + side, y, scale);
+			drawOutline(graphics, ARGB.opaque(light), item, x, y + side, scale);
+		}
+		drawItem(graphics, item, x, y, scale);
+	}
+
+	private static void drawOutline(GuiGraphicsExtractor graphics, int color, ItemStack item, int x, int y,
+			int scale) {
+		Silhouette.drawOutline(color, () -> drawItem(graphics, item, x, y, scale));
+	}
+
+	private static void drawItem(GuiGraphicsExtractor graphics, ItemStack item, int x, int y, int scale) {
 		graphics.pose().pushMatrix();
 		graphics.pose().translate(x, y);
 		graphics.pose().scale(scale, scale);
-		if (owned) {
-			// Its shadow on the picture behind it.
-			graphics.pose().translate(0.5F, 1);
-			Silhouette.draw(() -> graphics.item(item, 0, 0));
-			graphics.pose().translate(-0.5F, -1);
-			graphics.item(item, 0, 0);
-		} else {
-			Silhouette.draw(() -> graphics.item(item, 0, 0));
-		}
+		graphics.item(item, 0, 0);
 		graphics.pose().popMatrix();
 	}
 }

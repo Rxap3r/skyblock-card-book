@@ -31,13 +31,13 @@ final class RevealPainter {
 	/** Space between the card and the text box, which draws its frame outside of its own size. */
 	private static final int POPUP_GAP = 8;
 	/** How far the cards of a summary lie apart in the side popup. */
-	private static final int POPUP_FAN = 13;
+	private static final int POPUP_FAN = 15;
 	private static final int POPUP_CARDS = 4;
 
 	private static final int DIMMED = 0xA0;
 	private static final int FULL_SCREEN_CARDS = 6;
 	/** From this height on there is space for a card of double size. */
-	private static final int LARGE_SCREEN = 320;
+	private static final int LARGE_SCREEN = 400;
 	private static final int BOOK = 32;
 
 	private final Reveal reveal;
