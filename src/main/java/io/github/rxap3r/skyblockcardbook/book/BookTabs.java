@@ -7,17 +7,15 @@ import java.util.List;
 import java.util.OptionalInt;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 
-/** The tabs above the book, one per activity, with the textures of the advancements window. */
+/** The tabs above the book, one per activity, like bookmarks of leather. */
 final class BookTabs {
 	static final int WIDTH = 28;
 	static final int HEIGHT = 32;
 	/** How far a tab reaches into the window, so that the selected one covers its edge. */
-	static final int OVERLAP = 4;
+	static final int OVERLAP = 6;
 
 	private static final int SPACING = 30;
 
@@ -35,7 +33,7 @@ final class BookTabs {
 			if (i != selected) {
 				draw(graphics, left, top, i, "");
 				if (cardIds(i).stream().anyMatch(collection::isUnseen)) {
-					drawDot(graphics, left + i * SPACING + WIDTH - 9, top - HEIGHT + OVERLAP + 5);
+					drawDot(graphics, left + i * SPACING + WIDTH - 6, top - HEIGHT + OVERLAP + 1);
 				}
 			}
 		}
@@ -55,12 +53,10 @@ final class BookTabs {
 	}
 
 	private void draw(GuiGraphicsExtractor graphics, int left, int top, int index, String ending) {
-		Identifier sprite = Identifier.withDefaultNamespace(
-				"advancements/tab_above_" + (index == 0 ? "left" : "middle") + ending);
 		int x = left + index * SPACING;
 		int y = top - HEIGHT + OVERLAP;
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, WIDTH, HEIGHT);
-		graphics.item(icons.get(index), x + 6, y + 9);
+		Sprites.draw(graphics, "book/tab" + ending, x, y, WIDTH, HEIGHT);
+		graphics.item(icons.get(index), x + 6, y + 8);
 	}
 
 	OptionalInt at(double mouseX, double mouseY, int left, int top) {

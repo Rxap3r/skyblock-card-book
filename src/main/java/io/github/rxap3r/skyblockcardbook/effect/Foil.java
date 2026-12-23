@@ -14,8 +14,8 @@ public final class Foil {
 	private static final float RAINBOWS = 0.9F;
 	/** How far a tilt moves the colours, so that they react to the mouse. */
 	private static final float TILT_MOVES = 0.5F;
-	private static final int WEAKEST = 0x30;
-	private static final int STRONGEST = 0x78;
+	private static final int WEAKEST = 0x18;
+	private static final int STRONGEST = 0x68;
 	private static final int SHINE = 0x60;
 
 	private Foil() {

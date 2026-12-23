@@ -10,15 +10,19 @@ import io.github.rxap3r.skyblockcardbook.collection.ProfileCollection;
  * @param byHand marked by the player, but never dropped while the mod was installed
  * @param unseen new, and the player hasn't looked at it in the book
  */
-public record CardLook(boolean owned, boolean byHand, boolean unseen, CardLevel level) {
+public record CardLook(boolean owned, boolean byHand, boolean unseen, int timesFound) {
 	static CardLook of(ProfileCollection collection, String cardId) {
 		boolean owned = collection.has(cardId);
 		return new CardLook(owned, owned && collection.dropsOf(cardId).isEmpty(), collection.isUnseen(cardId),
-				CardLevel.of(collection.timesFound(cardId)));
+				collection.timesFound(cardId));
+	}
+
+	CardLevel level() {
+		return CardLevel.of(timesFound);
 	}
 
 	/** For a card that has just dropped. */
 	public static CardLook dropped(int timesFound) {
-		return new CardLook(true, false, false, CardLevel.of(timesFound));
+		return new CardLook(true, false, false, timesFound);
 	}
 }

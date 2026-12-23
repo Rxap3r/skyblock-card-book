@@ -7,7 +7,7 @@ face-down card, flips over and flies into your collection book.
 
 ![Early mockup of the collection book](reference/early-alpha/book.png)
 
-*Early mockup with sample data. The finished mod will look closer to the game.*
+*Early mockup with sample data. The finished mod shows the real items from the game.*
 
 ## Working so far
 

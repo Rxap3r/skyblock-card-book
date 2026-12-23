@@ -28,20 +28,26 @@ final class CardDetails {
 		this.collection = collection;
 	}
 
-	List<Component> of(Card card) {
-		List<Component> lines = new ArrayList<>();
+	/** A line of the table below the large card. */
+	record Line(Component label, Component value) {
+		static Line of(String key, String value) {
+			return new Line(Component.translatable(KEY + key), Component.literal(value));
+		}
+	}
+
+	List<Line> of(Card card) {
+		List<Line> lines = new ArrayList<>();
 		List<Drop> drops = collection.dropsOf(card.id());
 		if (!drops.isEmpty()) {
-			lines.add(Component.translatable(KEY + "first_found", date(drops.getFirst().time())));
-			lines.add(Component.translatable(KEY + "times_dropped", collection.timesFound(card.id())));
+			lines.add(Line.of("first_found", date(drops.getFirst().time())));
+			lines.add(Line.of("times_found", String.valueOf(collection.timesFound(card.id()))));
 		} else {
-			lines.add(collection.markOf(card.id())
-					.map(mark -> Component.translatable(KEY + "marked", date(mark.time())))
-					.orElseGet(() -> Component.translatable(KEY + "missing")));
+			lines.add(collection.markOf(card.id()).map(mark -> Line.of("marked", date(mark.time())))
+					.orElseGet(() -> Line.of("missing", "")));
 		}
 		collection.bestMagicFind(card.id()).ifPresent(magicFind -> lines
-				.add(Component.translatable(KEY + "best_magic_find", Math.round(magicFind))));
-		lines.add(Component.translatable(KEY + "chance", card.oddsText()));
+				.add(Line.of("best_magic_find", "+" + Math.round(magicFind) + "%")));
+		lines.add(Line.of("odds", card.oddsText()));
 		return lines;
 	}
 

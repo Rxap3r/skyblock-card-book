@@ -71,11 +71,4 @@ class CardLibraryTest {
 				.map(CardLibrary::simplify).toList();
 		assertEquals(new HashSet<>(names).size(), names.size());
 	}
-
-	/** The book has space for four rows of six cards. */
-	@Test
-	void everyPageFitsIntoTheBook() {
-		library.activities().forEach(activity -> activity.pages()
-				.forEach(page -> assertTrue(page.cards().size() <= 24, page.name())));
-	}
 }

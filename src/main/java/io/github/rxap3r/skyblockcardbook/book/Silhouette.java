@@ -6,8 +6,8 @@ package io.github.rxap3r.skyblockcardbook.book;
  * missing cards show the normal item.
  */
 public final class Silhouette {
-	/** A tint of black keeps only the shape of the item. */
-	public static final int COLOR = 0xFF000000;
+	/** Black keeps only the shape of the item. It is half transparent, so it looks printed on the paper. */
+	public static final int COLOR = 0x8C000000;
 
 	private static boolean drawing;
 

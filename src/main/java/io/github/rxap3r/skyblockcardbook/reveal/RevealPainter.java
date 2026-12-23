@@ -31,7 +31,7 @@ final class RevealPainter {
 	/** Space between the card and the text box, which draws its frame outside of its own size. */
 	private static final int POPUP_GAP = 8;
 	/** How far the cards of a summary lie apart in the side popup. */
-	private static final int POPUP_FAN = 9;
+	private static final int POPUP_FAN = 13;
 	private static final int POPUP_CARDS = 4;
 
 	private static final int DIMMED = 0xA0;
@@ -138,9 +138,10 @@ final class RevealPainter {
 		int dimmed = Math.round(DIMMED * motion.arrived(time) * (1 - motion.left(time)));
 		graphics.fill(0, 0, graphics.guiWidth(), height, dimmed << 24);
 
-		int size = height >= LARGE_SCREEN ? 2 : 1;
 		boolean summary = reveal.isSummary();
 		int cards = Math.min(reveal.cards().size(), FULL_SCREEN_CARDS);
+		boolean fits = !summary || cards * (WIDTH + 6) * 2 <= graphics.guiWidth();
+		int size = height >= LARGE_SCREEN && fits ? 2 : 1;
 		int cardHeight = (summary ? HEIGHT : CardStyle.LARGE_HEIGHT) * size;
 		int spacing = (WIDTH + 6) * size;
 		float bookY = height - BOOK * 0.6F * arrived;

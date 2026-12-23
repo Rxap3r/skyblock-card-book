@@ -25,6 +25,8 @@ Which file does what, for finding things quickly. Update it when files move.
 | `.../book/CardDetails.java` | The texts about a card |
 | `.../book/CardLook.java` | What the collection changes about a card: missing, marked, new, frame |
 | `.../book/BookTabs.java` | The tabs above the book, one per activity |
+| `.../book/Sprites.java`, `BookButton.java` | The mod's own pictures, and buttons in the look of the book |
+| `tools/make_textures.py` | Draws all pictures in `textures/gui/sprites`. Change it there, not in the pictures |
 | `.../book/CardStyle.java`, `InGameCardStyle.java` | How a card looks, separate from everything else |
 | `.../book/CardText.java` | Card name and tier in the game's colours |
 | `.../book/CardItems.java` | The item on a card: vanilla item, Hypixel model or player head |

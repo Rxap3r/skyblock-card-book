@@ -1,7 +1,7 @@
 {
   "activity": "dungeons",
   "name": "Dungeons",
-  "icon": "minecraft:wither_skeleton_skull",
+  "icon": "minecraft:skeleton_skull",
   "pages": [
     {
       "id": "catacombs",

@@ -7,10 +7,10 @@ import net.minecraft.world.item.ItemStack;
 
 /** How a card looks. Knows nothing about drops or saved data, so another style can be added beside it. */
 public interface CardStyle {
-	int SMALL_WIDTH = 26;
-	int SMALL_HEIGHT = 34;
+	int SMALL_WIDTH = 38;
+	int SMALL_HEIGHT = 47;
 	int LARGE_WIDTH = 72;
-	int LARGE_HEIGHT = 88;
+	int LARGE_HEIGHT = 96;
 
 	void drawSmall(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, CardLook look,
 			boolean hovered, boolean selected);

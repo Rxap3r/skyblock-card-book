@@ -1,6 +1,7 @@
 package io.github.rxap3r.skyblockcardbook;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import io.github.rxap3r.skyblockcardbook.book.BookContents;
 import io.github.rxap3r.skyblockcardbook.book.BookScreen;
 import io.github.rxap3r.skyblockcardbook.cards.AllCards;
 import io.github.rxap3r.skyblockcardbook.cards.Card;
@@ -63,12 +64,12 @@ public final class BookGameTest implements FabricClientGameTest {
 			context.getInput().setCursorPos(5, 5);
 			context.waitTicks(2);
 			context.takeScreenshot("book-found");
-			context.getInput().setCursorPos(1005, 145);
+			moveTo(context, 272, 25);
 			// The tilt follows in real time, not in ticks.
 			long start = Util.getMillis();
 			context.waitFor(client -> Util.getMillis() - start > 1000, WAIT);
 			context.takeScreenshot("book-tilt");
-			context.getInput().setCursorPos(560, 260);
+			moveTo(context, 30, 100);
 			context.waitTicks(2);
 			context.takeScreenshot("book-hover");
 			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
@@ -142,7 +143,7 @@ public final class BookGameTest implements FabricClientGameTest {
 	private static void testSettings(ClientGameTestContext context) {
 		context.getInput().pressKey(InputConstants.KEY_K);
 		context.waitForScreen(BookScreen.class);
-		context.clickScreenButton("skyblock-card-book.book.settings");
+		click(context, 280, -10);
 		context.waitForScreen(SettingsScreen.class);
 		context.getInput().setCursorPos(640, 150);
 		context.waitTicks(20);
@@ -167,7 +168,7 @@ public final class BookGameTest implements FabricClientGameTest {
 		AllCards cards = AllCards.load();
 		for (int tab = 0; tab < cards.activities().size(); tab++) {
 			CardLibrary activity = cards.activities().get(tab);
-			int x = context.computeOnClient(client -> (client.gui.screen().width - BookScreen.WIDTH) / 2) + tab * 30 + 14;
+			int x = context.computeOnClient(client -> (client.gui.screen().width - BookScreen.WIDTH) / 2) + tab * 30 + 21;
 			int y = context.computeOnClient(client -> ((BookScreen) client.gui.screen()).top()) - 14;
 			context.getInput().setCursorPos(x * 3, y * 3);
 			context.waitTicks(2);
@@ -187,7 +188,9 @@ public final class BookGameTest implements FabricClientGameTest {
 						throw new AssertionError(page.name() + " should be open, but the book shows " + selected.id());
 					}
 				});
-				context.getInput().scroll(-1);
+				for (int sheet = 0; sheet < page.cards().size(); sheet += BookContents.CARDS_ON_A_SHEET) {
+					context.getInput().scroll(-1);
+				}
 			}
 		}
 	}
@@ -197,31 +200,31 @@ public final class BookGameTest implements FabricClientGameTest {
 		drop(context, "INSANE DROP! (Warden Heart)", 24);
 		drop(context, "RARE DROP! (Scythe Blade)", 8);
 		drop(context, "RARE DROP! (Revenant Catalyst)", 2);
-		click(context, 14, -14);
+		click(context, 21, -14);
 		context.waitTicks(5);
 		context.takeScreenshot("extras-frames");
-		click(context, 50, 187);
+		click(context, 50, 184);
 		context.getInput().typeChars("kuudra");
 		context.waitTicks(5);
 		context.takeScreenshot("extras-search");
-		click(context, 14, -14);
-		click(context, 140, 187);
+		click(context, 21, -14);
+		click(context, 130, 184);
 		context.waitTicks(3);
 		context.takeScreenshot("extras-missing-only");
 		// Every card of the page: marking one takes it out of the list, and the next one moves up.
 		for (int i = 0; i < 7; i++) {
 			click(context, 20, 40);
-			click(context, 240, 187);
+			click(context, 240, 184);
 			if (i == 0) {
-				click(context, 140, 187);
+				click(context, 130, 184);
 				context.waitTicks(3);
 				context.takeScreenshot("extras-marked");
-				click(context, 140, 187);
+				click(context, 130, 184);
 			}
 		}
 		context.waitTicks(3);
 		context.takeScreenshot("extras-nothing-missing");
-		click(context, 140, 187);
+		click(context, 130, 184);
 		context.waitTicks(3);
 		context.takeScreenshot("extras-golden-page");
 		context.getInput().pressKey(InputConstants.KEY_K);
@@ -240,10 +243,14 @@ public final class BookGameTest implements FabricClientGameTest {
 	}
 
 	/** @param x from the left edge of the book, y from its upper edge */
-	private static void click(ClientGameTestContext context, int x, int y) {
+	private static void moveTo(ClientGameTestContext context, int x, int y) {
 		int left = context.computeOnClient(client -> (client.gui.screen().width - BookScreen.WIDTH) / 2);
 		int top = context.computeOnClient(client -> ((BookScreen) client.gui.screen()).top());
 		context.getInput().setCursorPos((left + x) * 3, (top + y) * 3);
+	}
+
+	private static void click(ClientGameTestContext context, int x, int y) {
+		moveTo(context, x, y);
 		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 		context.waitTicks(1);
 	}

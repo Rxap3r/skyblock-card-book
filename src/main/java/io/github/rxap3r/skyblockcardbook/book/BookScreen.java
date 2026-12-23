@@ -15,8 +15,6 @@ import java.util.OptionalInt;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ImageButton;
 import net.minecraft.client.gui.components.Tooltip;
@@ -26,7 +24,7 @@ import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Util;
@@ -35,30 +33,37 @@ import net.minecraft.util.Util;
 public final class BookScreen extends Screen {
 	public static final int WIDTH = 304;
 	private static final int HEIGHT = 200;
-	private static final int COLUMNS = 6;
-	private static final int GAP = 3;
-	private static final int GRID_X = 9;
-	private static final int GRID_Y = 30;
-	private static final int DETAILS_X = 192;
-	private static final int DETAILS_WIDTH = 104;
-	private static final int LARGE_CARD_Y = 8;
-	private static final int LINE = 10;
+	private static final int TABS_X = 7;
+	private static final int COLUMNS = 4;
+	private static final int COLUMN_GAP = 6;
+	private static final int ROW_GAP = 3;
+	private static final int GRID_X = 11;
+	private static final int GRID_Y = 27;
+	private static final int GRID_WIDTH = COLUMNS * (CardStyle.SMALL_WIDTH + COLUMN_GAP) - COLUMN_GAP;
+	private static final int HEADING_Y = 10;
+	private static final int DETAILS_X = 193;
+	private static final int DETAILS_WIDTH = 100;
+	private static final int LARGE_CARD_Y = 11;
+	private static final int NAME_Y = 112;
+	private static final int TABLE_Y = 133;
+	private static final int LINE = 11;
 	/** The row at the bottom with the search and the buttons. */
-	private static final int TOOLS_Y = 180;
+	private static final int TOOLS_Y = 177;
 	private static final int TOOLS_HEIGHT = 14;
-	private static final int SEARCH_WIDTH = 78;
-	private static final int SETTINGS_WIDTH = 54;
-	private static final int TOTAL_X = 181;
+	private static final int ARROW_WIDTH = 14;
+	private static final int MISSING_WIDTH = 68;
+	private static final int SETTINGS_WIDTH = 52;
+	private static final int TOTAL_X = 187;
 
-	private static final int PANEL = 0xFFC6C6C6;
-	private static final int PANEL_LIGHT = 0xFFFFFFFF;
-	private static final int PANEL_DARK = 0xFF555555;
-	private static final int GOLD_LIGHT = 0xFFFFE27A;
-	private static final int GOLD_DARK = 0xFFC8860D;
-	private static final int TEXT = 0xFF404040;
+	private static final int INK = 0xFF4A3520;
+	private static final int INK_LIGHT = 0xFF8A6D42;
+	private static final int LINE_COLOR = 0x60A08050;
+	private static final int BAR_EMPTY = 0xFFC4A872;
+	private static final int BAR = 0xFF9A3A2C;
+	private static final int BAR_COMPLETE = 0xFFE0A030;
 
-	private static final WidgetSprites BACK = arrows("backward");
-	private static final WidgetSprites FORWARD = arrows("forward");
+	private static final WidgetSprites BACK = arrows("previous");
+	private static final WidgetSprites FORWARD = arrows("next");
 
 	private static final BookContents.Place LAST_PLACE = new BookContents.Place();
 
@@ -72,7 +77,7 @@ public final class BookScreen extends Screen {
 	private final CardItems items = new CardItems();
 	private final CardStyle style = new InGameCardStyle();
 	private EditBox search;
-	private Button mark;
+	private BookButton mark;
 	private Card selected;
 	private Tilt tilt = Tilt.NONE;
 	private long tiltedAt;
@@ -93,40 +98,46 @@ public final class BookScreen extends Screen {
 	}
 
 	private static WidgetSprites arrows(String direction) {
-		return new WidgetSprites(Identifier.withDefaultNamespace("recipe_book/page_" + direction),
-				Identifier.withDefaultNamespace("recipe_book/page_" + direction + "_highlighted"));
+		return new WidgetSprites(Sprites.of("book/" + direction),
+				Sprites.of("book/" + direction + "_highlighted"));
 	}
 
 	@Override
 	protected void init() {
 		left = (width - WIDTH) / 2;
 		top = (height - HEIGHT - BookTabs.HEIGHT) / 2 + BookTabs.HEIGHT - BookTabs.OVERLAP;
-		addRenderableWidget(new ImageButton(left + 9, top + 7, 12, 17, BACK, button -> turnPage(-1),
-				Component.translatable("skyblock-card-book.book.previous_page")));
-		addRenderableWidget(new ImageButton(left + DETAILS_X - 24, top + 7, 12, 17, FORWARD, button -> turnPage(1),
-				Component.translatable("skyblock-card-book.book.next_page")));
-		addRenderableWidget(Button.builder(Component.translatable("skyblock-card-book.book.settings"),
-				button -> minecraft.gui.setScreen(new SettingsScreen(this, settings)))
-				.bounds(left + WIDTH - SETTINGS_WIDTH, top - 22, SETTINGS_WIDTH, 20).build());
-		search = new EditBox(font, left + GRID_X, top + TOOLS_Y, SEARCH_WIDTH, TOOLS_HEIGHT,
+		int toolsY = top + TOOLS_Y;
+		int right = left + GRID_X + GRID_WIDTH;
+		addRenderableWidget(new ImageButton(left + GRID_X, toolsY, ARROW_WIDTH, TOOLS_HEIGHT, BACK,
+				button -> turnPage(-1), Component.translatable("skyblock-card-book.book.previous_page")));
+		addRenderableWidget(new ImageButton(right - ARROW_WIDTH, toolsY, ARROW_WIDTH, TOOLS_HEIGHT, FORWARD,
+				button -> turnPage(1), Component.translatable("skyblock-card-book.book.next_page")));
+		addRenderableWidget(new BookButton(left + WIDTH - SETTINGS_WIDTH, top - 17, SETTINGS_WIDTH, TOOLS_HEIGHT,
+				Component.translatable("skyblock-card-book.book.settings"),
+				() -> minecraft.gui.setScreen(new SettingsScreen(this, settings)), () -> false));
+		int missingX = right - ARROW_WIDTH - ROW_GAP - MISSING_WIDTH;
+		BookButton missingOnly = addRenderableWidget(new BookButton(missingX, toolsY, MISSING_WIDTH, TOOLS_HEIGHT,
+				Component.translatable("skyblock-card-book.book.missing_only"), () -> {
+					contents.setMissingOnly(!contents.isMissingOnly());
+					selectFirst();
+				}, contents::isMissingOnly));
+		missingOnly.setTooltip(Tooltip.create(
+				Component.translatable("skyblock-card-book.book.missing_only.description")));
+		int searchX = left + GRID_X + ARROW_WIDTH + ROW_GAP;
+		search = new EditBox(font, searchX + 4, toolsY + 3, missingX - ROW_GAP - searchX - 8, 8,
 				Component.translatable("skyblock-card-book.book.search"));
-		search.setHint(Component.translatable("skyblock-card-book.book.search").withStyle(ChatFormatting.DARK_GRAY));
+		// The field around it is drawn in the look of the book.
+		search.setBordered(false);
+		search.setTextShadow(false);
+		search.setTextColor(INK);
 		search.setValue(contents.search());
 		search.setResponder(text -> {
 			contents.setSearch(text);
 			selectFirst();
 		});
 		addRenderableWidget(search);
-		addRenderableWidget(CycleButton.onOffBuilder(contents.isMissingOnly())
-				.withTooltip(on -> Tooltip.create(Component.translatable("skyblock-card-book.book.missing_only.description")))
-				.create(left + GRID_X + SEARCH_WIDTH + GAP, top + TOOLS_Y,
-						DETAILS_X - GRID_X - SEARCH_WIDTH - 2 * GAP - 6, TOOLS_HEIGHT,
-						Component.translatable("skyblock-card-book.book.missing_only"), (button, on) -> {
-							contents.setMissingOnly(on);
-							selectFirst();
-						}));
-		mark = addRenderableWidget(Button.builder(Component.empty(), button -> toggleMark())
-				.bounds(left + DETAILS_X, top + TOOLS_Y, DETAILS_WIDTH, TOOLS_HEIGHT).build());
+		mark = addRenderableWidget(new BookButton(left + DETAILS_X, toolsY, DETAILS_WIDTH, TOOLS_HEIGHT,
+				Component.empty(), this::toggleMark, () -> false));
 		updateMark();
 	}
 
@@ -185,11 +196,11 @@ public final class BookScreen extends Screen {
 	}
 
 	private int cardX(int index) {
-		return left + GRID_X + index % COLUMNS * (CardStyle.SMALL_WIDTH + GAP);
+		return left + GRID_X + index % COLUMNS * (CardStyle.SMALL_WIDTH + COLUMN_GAP);
 	}
 
 	private int cardY(int index) {
-		return top + GRID_Y + index / COLUMNS * (CardStyle.SMALL_HEIGHT + GAP);
+		return top + GRID_Y + index / COLUMNS * (CardStyle.SMALL_HEIGHT + ROW_GAP);
 	}
 
 	private Optional<Card> cardAt(double mouseX, double mouseY) {
@@ -206,21 +217,16 @@ public final class BookScreen extends Screen {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
 		super.extractBackground(graphics, mouseX, mouseY, delta);
-		tabs.drawUnselected(graphics, left, top, contents.tab(), collection);
-		drawPanel(graphics);
-		tabs.drawSelected(graphics, left, top, contents.tab());
-	}
-
-	/** The same edges as Minecraft's own windows, which only come in one fixed size. Golden for a complete page. */
-	private void drawPanel(GuiGraphicsExtractor graphics) {
-		int right = left + WIDTH;
-		int bottom = top + HEIGHT;
-		graphics.fill(left + 1, top, right - 1, bottom, 0xFF000000);
-		graphics.fill(left, top + 1, right, bottom - 1, 0xFF000000);
-		boolean golden = contents.isPageComplete();
-		graphics.fill(left + 1, top + 1, right - 1, bottom - 1, golden ? GOLD_DARK : PANEL_DARK);
-		graphics.fill(left + 1, top + 1, right - 3, bottom - 3, golden ? GOLD_LIGHT : PANEL_LIGHT);
-		graphics.fill(left + 3, top + 3, right - 3, bottom - 3, PANEL);
+		tabs.drawUnselected(graphics, left + TABS_X, top, contents.tab(), collection);
+		Sprites.draw(graphics, contents.isPageComplete() ? "book/cover_complete" : "book/cover", left, top, WIDTH,
+				HEIGHT);
+		tabs.drawSelected(graphics, left + TABS_X, top, contents.tab());
+		Sprites.draw(graphics, search.isFocused() ? "book/field_focused" : "book/field", search.getX() - 4,
+				search.getY() - 3, search.getWidth() + 8, TOOLS_HEIGHT);
+		if (search.getValue().isEmpty() && !search.isFocused()) {
+			// Minecraft's own hint always has a shadow, which is hard to read on paper.
+			graphics.text(font, search.getMessage(), search.getX(), search.getY(), INK_LIGHT, false);
+		}
 	}
 
 	@Override
@@ -243,7 +249,7 @@ public final class BookScreen extends Screen {
 		if (isOnTotal(mouseX, mouseY)) {
 			graphics.setComponentTooltipForNextFrame(font, totalTooltip(), mouseX, mouseY);
 		}
-		tabs.at(mouseX, mouseY, left, top).ifPresent(tab -> graphics.setComponentTooltipForNextFrame(font,
+		tabs.at(mouseX, mouseY, left + TABS_X, top).ifPresent(tab -> graphics.setComponentTooltipForNextFrame(font,
 				tabs.tooltip(tab, collection), mouseX, mouseY));
 	}
 
@@ -260,21 +266,33 @@ public final class BookScreen extends Screen {
 	}
 
 	private void drawHeadings(GuiGraphicsExtractor graphics) {
-		int middle = left + (DETAILS_X - 3) / 2;
+		int x = left + GRID_X;
+		int right = x + GRID_WIDTH;
+		MutableComponent heading;
+		Component count;
 		if (contents.isSearching()) {
-			centered(graphics, Component.translatable("skyblock-card-book.book.search_results"), middle, top + 7);
-			centered(graphics, Component.translatable("skyblock-card-book.book.results", contents.resultCount()),
-					middle, top + 17);
+			heading = Component.translatable("skyblock-card-book.book.search_results");
+			count = Component.translatable("skyblock-card-book.book.results", contents.resultCount());
 		} else {
 			CardPage page = contents.page();
-			String star = contents.isPageComplete() ? "★" : "";
-			centered(graphics, Component.literal((star + " " + page.name() + " " + star).strip()), middle, top + 7);
-			centered(graphics, Component.translatable("skyblock-card-book.book.progress", contents.found(page),
-					page.cards().size()), middle, top + 17);
+			int found = (int) contents.found(page);
+			int all = page.cards().size();
+			heading = Component.literal((contents.isPageComplete() ? "★ " : "") + page.name());
+			count = Component.translatable("skyblock-card-book.book.total", found, all);
+			graphics.fill(x, top + HEADING_Y + 10, right, top + HEADING_Y + 12, BAR_EMPTY);
+			graphics.fill(x, top + HEADING_Y + 10, x + GRID_WIDTH * found / all, top + HEADING_Y + 12,
+					found == all ? BAR_COMPLETE : BAR);
 		}
+		graphics.text(font, heading, x, top + HEADING_Y, INK, false);
+		if (contents.sheets() > 1) {
+			graphics.text(font, "(" + (contents.sheet() + 1) + "/" + contents.sheets() + ")",
+					x + font.width(heading) + 5, top + HEADING_Y, INK_LIGHT, false);
+		}
+		graphics.text(font, count, right - font.width(count), top + HEADING_Y, INK, false);
 		if (contents.cards().isEmpty()) {
-			centered(graphics, Component.translatable("skyblock-card-book.book."
-					+ (contents.isSearching() ? "no_results" : "nothing_missing")), middle, top + 80);
+			Component text = Component.translatable("skyblock-card-book.book."
+					+ (contents.isSearching() ? "no_results" : "nothing_missing"));
+			graphics.text(font, text, x + (GRID_WIDTH - font.width(text)) / 2, top + 90, INK_LIGHT, false);
 		}
 		drawTotal(graphics);
 	}
@@ -284,9 +302,9 @@ public final class BookScreen extends Screen {
 		int space = WIDTH - SETTINGS_WIDTH - TOTAL_X - 2;
 		String profile = collection.profileName() == null
 				? Component.translatable("skyblock-card-book.book.no_profile").getString() : collection.profileName();
-		graphics.text(font, font.plainSubstrByWidth(profile, space), left + TOTAL_X, top - 21, 0xFFFFFFFF);
+		graphics.text(font, font.plainSubstrByWidth(profile, space), left + TOTAL_X, top - 20, 0xFFFFFFFF);
 		graphics.text(font, Component.translatable("skyblock-card-book.book.total", contents.foundInTotal(),
-				contents.total()), left + TOTAL_X, top - 11, 0xFFFFFFFF);
+				contents.total()), left + TOTAL_X, top - 10, 0xFFFFFFFF);
 	}
 
 	private boolean isOnTotal(int mouseX, int mouseY) {
@@ -304,33 +322,30 @@ public final class BookScreen extends Screen {
 						.withStyle(ChatFormatting.GRAY));
 	}
 
-	private void centered(GuiGraphicsExtractor graphics, Component text, int x, int y) {
-		graphics.text(font, text, x - font.width(text) / 2, y, TEXT, false);
-	}
-
 	private void drawDetails(GuiGraphicsExtractor graphics) {
 		int x = left + DETAILS_X;
 		int middle = x + DETAILS_WIDTH / 2;
 		style.drawLarge(graphics, selected, items.of(selected), middle - CardStyle.LARGE_WIDTH / 2, top + LARGE_CARD_Y,
 				CardLook.of(collection, selected.id()), tilt);
-		int y = top + LARGE_CARD_Y + CardStyle.LARGE_HEIGHT + 5;
-		for (FormattedCharSequence line : font.split(Component.literal(selected.name()), DETAILS_WIDTH)) {
-			graphics.text(font, line, middle - font.width(line) / 2, y, TEXT, false);
-			y += LINE;
+		List<FormattedCharSequence> name = font.split(Component.literal(selected.name()), DETAILS_WIDTH);
+		int y = top + NAME_Y + (name.size() == 1 ? 4 : 0);
+		for (FormattedCharSequence line : name) {
+			graphics.text(font, line, middle - font.width(line) / 2, y, INK, false);
+			y += LINE - 2;
 		}
-		y += 2;
-		for (Component detail : details.of(selected)) {
-			for (FormattedCharSequence line : font.split(detail, DETAILS_WIDTH)) {
-				graphics.text(font, line, x, y, TEXT, false);
-				y += LINE;
-			}
+		y = top + TABLE_Y;
+		for (CardDetails.Line line : details.of(selected)) {
+			graphics.text(font, line.label(), x, y, INK_LIGHT, false);
+			graphics.text(font, line.value(), x + DETAILS_WIDTH - font.width(line.value()), y, INK, false);
+			graphics.fill(x, y + LINE - 2, x + DETAILS_WIDTH, y + LINE - 1, LINE_COLOR);
+			y += LINE;
 		}
 	}
 
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		Optional<Card> clicked = cardAt(event.x(), event.y());
-		OptionalInt tab = tabs.at(event.x(), event.y(), left, top);
+		OptionalInt tab = tabs.at(event.x(), event.y(), left + TABS_X, top);
 		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && (clicked.isPresent() || tab.isPresent())) {
 			clicked.ifPresent(card -> {
 				selected = card;

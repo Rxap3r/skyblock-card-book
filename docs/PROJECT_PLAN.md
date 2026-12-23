@@ -36,9 +36,11 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | From loot lists, gifts and special catches only items with a card are saved | They also name everyday items, which would fill up the file |
 | 2026-12-23 | The same item in two different messages within 3 seconds is one drop | The game can announce a drop in two ways. The same message twice is two drops |
 | 2026-12-23 | Frames: iron after 3, gold after 10, diamond after 25 | Small upgrades, so the tier colour stays the main thing |
-| 2026-12-23 | A card marked by hand counts as found once, also for progress, frames and a complete page. It has a striped band and no foil | It is the player's own book, but a real drop should look better |
+| 2026-12-23 | A card marked by hand counts as found once, also for progress, frames and a complete page. Its picture is plain paper without foil | It is the player's own book, but a real drop should look better |
 | 2026-12-23 | Real drops can't be removed in the book, only marks can | A lost drop can't be recovered |
 | 2026-12-23 | Cards collected before the glow existed don't glow | They would all light up after an update |
+| 2026-12-23 | The book is a real book with cover, pages and card frames, drawn by the mod itself. Replaces Minecraft's grey menu look for the book. Real items, Minecraft's font and tooltips stay, and so does the plain look of the settings page | Asked for by the owner: the grey version worked but looked like a debug menu |
+| 2026-12-23 | Twelve cards at a time. Longer pages go on over the leaf | Cards need the size to look like cards |
 
 ## Stages
 
