@@ -20,7 +20,16 @@ git log --oneline origin/main..origin/dev
 
 ## Next
 
-- Fix what the check on Hypixel shows, then Stage 2 (the reveal) in `PROJECT_PLAN.md`
+- Stage 2, the reveal, as described in `PROJECT_PLAN.md`. It comes before the check of Stage 1 on Hypixel.
+  In this order: settings file and settings screen, queue, side popup, full screen
+  - Start it from `DropTracker`, only for drops with a card. Draw cards through `CardStyle`
+  - The mod has no settings yet: "Reveal size" and "Off during boss fights" are the first. Their keys
+    are stable for ever and need numbered migrations, like `SaveFormat`
+  - Still to find out: how to tell that a boss fight is on. `SLAYER QUEST COMPLETE!`, `SLAYER QUEST
+    FAILED!` and `NICE! SLAYER BOSS SLAIN!` are known messages. SkyHanni's source is a good reference
+    (LGPL: read it, don't copy code)
+  - Add the reveal to `BookGameTest` and look at screenshots
+- Fix what the check on Hypixel shows
 
 ## Not tested on a real device or service
 

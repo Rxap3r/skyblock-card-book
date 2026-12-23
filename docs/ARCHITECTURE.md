@@ -44,6 +44,9 @@ session, although `textures.minecraft.net` and `discovery.minecraftservices.com`
 only accepts a SOCKS proxy (`--args="--proxyHost 127.0.0.1 --proxyPort <port>"`), so a small bridge from
 SOCKS to the session's proxy is needed to see them.
 
+Minecraft 26.3 numbers keys and mouse buttons differently from older versions (the left button is 1, not 0).
+Always use the names in `InputConstants`.
+
 ## Undocumented parts of the host
 
 | What | Where | Fallback |
