@@ -50,7 +50,8 @@ session, although `textures.minecraft.net` and `discovery.minecraftservices.com`
 only accepts a SOCKS proxy (`--args="--proxyHost 127.0.0.1 --proxyPort <port>"`), so a small bridge from
 SOCKS to the session's proxy is needed to see them.
 
-Minecraft 26.3 numbers keys and mouse buttons differently from older versions (the left button is 1, not 0).
+From 26.3 on, Minecraft numbers keys and mouse buttons differently (the left button is 1, not 0). These numbers
+are fixed when the mod is built, so a file built for 26.2 has the wrong keys on 26.3 and the other way round.
 Always use the names in `InputConstants`.
 
 ## Undocumented parts of the host

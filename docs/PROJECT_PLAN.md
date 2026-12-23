@@ -11,7 +11,7 @@ macro, and it gives no advantage in play.
 | Date | Decision | Why |
 |---|---|---|
 | 2026-12-23 | Client-side Fabric mod in Java | Most current SkyBlock mods use Fabric |
-| 2026-12-23 | Minecraft 26.3 first, one version at a time (Java 25) | SkyBlock players are moving from 26.2 to 26.3: the newest SkyHanni and Skyblocker builds already have more downloads there |
+| 2026-12-23 | Minecraft 26.2 only, one version at a time (Java 25). Replaces "26.3 first" | Decided by the owner: the mod has to run on the version it is played and checked on. The same code also passed all tests on 26.3, so moving up later is a change of two lines in `gradle.properties` |
 | 2026-12-23 | Public repository | The mod is meant to be public anyway |
 | 2026-12-23 | The look follows the game: real item models, Minecraft menu textures, font and tooltips | The owner wants it as close to the in-game designs as possible |
 | 2026-12-23 | Game assets are loaded from the player's game, never stored here | Copyright, and texture packs keep working |

@@ -20,7 +20,6 @@ git log --oneline origin/main..origin/dev
 
 ## Next
 
-- Decide on Minecraft 26.2, see "Known bugs and open questions"
 - Check Stages 1 and 2 on Hypixel. That needs a test build
 - Fix what the check on Hypixel shows
 - Then Stage 3, the effects. Its place in the code is `RevealPainter` and `CardStyle`
@@ -36,9 +35,6 @@ git log --oneline origin/main..origin/dev
 
 ## Known bugs and open questions
 
-- Minecraft 26.2: the unchanged code builds there with `minecraft_version=26.2` and
-  `fabric_api_version=0.161.2+26.2`, and all tests pass, also in the real game. It needs a file of its
-  own, because key numbers differ from 26.3 and are fixed when building. Open: support both versions?
 - No licence chosen yet, so `fabric.mod.json` says "All-Rights-Reserved". Suggestion: MIT, before the
   first release
 - Slayer books announced only as "Enchanted Book" can't be matched to a card yet. Idea: compare with
