@@ -32,7 +32,12 @@ public final class SettingsScreen extends OptionsSubScreen {
 				.withTooltip(off -> Tooltip.create(Component.translatable(KEY + "off_during_boss_fights.description")))
 				.create(Component.translatable(KEY + "off_during_boss_fights"),
 						(button, off) -> store.set(store.get().withOffDuringBossFights(off)));
+		CycleButton<Boolean> revealSounds = CycleButton.onOffBuilder(store.get().revealSounds())
+				.withTooltip(on -> Tooltip.create(Component.translatable(KEY + "reveal_sounds.description")))
+				.create(Component.translatable(KEY + "reveal_sounds"),
+						(button, on) -> store.set(store.get().withRevealSounds(on)));
 		list.addBig(revealSize);
+		list.addBig(revealSounds);
 		list.addBig(offDuringBossFights);
 	}
 

@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.Util;
 import net.minecraft.world.scores.DisplaySlot;
 import net.minecraft.world.scores.Objective;
 import net.minecraft.world.scores.PlayerTeam;
@@ -48,6 +49,11 @@ public final class BookGameTest implements FabricClientGameTest {
 			context.getInput().setCursorPos(5, 5);
 			context.waitTicks(2);
 			context.takeScreenshot("book-found");
+			context.getInput().setCursorPos(1005, 145);
+			// The tilt follows in real time, not in ticks.
+			long start = Util.getMillis();
+			context.waitFor(client -> Util.getMillis() - start > 1000, WAIT);
+			context.takeScreenshot("book-tilt");
 			context.getInput().setCursorPos(560, 260);
 			context.waitTicks(2);
 			context.takeScreenshot("book-hover");

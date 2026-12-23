@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 
 /** Loads and saves the settings file. */
 public final class SettingsStore {
-	private static final Migrations MIGRATIONS = new Migrations(List.of());
+	private static final Migrations MIGRATIONS = new Migrations(List.of(SettingsStore::addRevealSounds));
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private final Path file;
@@ -37,6 +37,12 @@ public final class SettingsStore {
 	public void set(Settings changed) {
 		settings = changed;
 		save();
+	}
+
+	/** Version 1 to 2: reveals got sounds. */
+	private static JsonObject addRevealSounds(JsonObject json) {
+		json.addProperty("reveal_sounds", true);
+		return json;
 	}
 
 	private Settings load() {

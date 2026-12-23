@@ -6,6 +6,7 @@ import io.github.rxap3r.skyblockcardbook.cards.CardLibrary;
 import io.github.rxap3r.skyblockcardbook.cards.CardPage;
 import io.github.rxap3r.skyblockcardbook.collection.Drop;
 import io.github.rxap3r.skyblockcardbook.collection.ProfileCollection;
+import io.github.rxap3r.skyblockcardbook.effect.Tilt;
 import io.github.rxap3r.skyblockcardbook.settings.SettingsScreen;
 import io.github.rxap3r.skyblockcardbook.settings.SettingsStore;
 import java.time.Instant;
@@ -32,6 +33,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Util;
 
 /** The collection book: a tab per activity, a page per boss, the cards on the left and one large card on the right. */
 public final class BookScreen extends Screen {
@@ -45,6 +47,7 @@ public final class BookScreen extends Screen {
 	private static final int GRID_Y = 30;
 	private static final int DETAILS_X = 192;
 	private static final int DETAILS_WIDTH = 104;
+	private static final int LARGE_CARD_Y = 8;
 	private static final int LINE = 10;
 
 	private static final int PANEL = 0xFFC6C6C6;
@@ -66,6 +69,8 @@ public final class BookScreen extends Screen {
 	private final CardItems items = new CardItems();
 	private final CardStyle style = new InGameCardStyle();
 	private Card selected;
+	private Tilt tilt = Tilt.NONE;
+	private long tiltedAt;
 	private int left;
 	private int top;
 
@@ -168,8 +173,21 @@ public final class BookScreen extends Screen {
 			style.drawSmall(graphics, card, items.of(card), cardX(i), cardY(i), collection.has(card.id()),
 					hovered.filter(card::equals).isPresent(), card == selected);
 		}
+		tilt(mouseX, mouseY);
 		drawDetails(graphics);
 		hovered.ifPresent(card -> graphics.setComponentTooltipForNextFrame(font, tooltip(card), mouseX, mouseY));
+	}
+
+	/** The large card leans towards the mouse while the mouse is on it. */
+	private void tilt(int mouseX, int mouseY) {
+		int x = mouseX - (left + DETAILS_X + DETAILS_WIDTH / 2);
+		int y = mouseY - (top + LARGE_CARD_Y + CardStyle.LARGE_HEIGHT / 2);
+		boolean touched = collection.has(selected.id()) && Math.abs(x) <= CardStyle.LARGE_WIDTH / 2
+				&& Math.abs(y) <= CardStyle.LARGE_HEIGHT / 2;
+		long now = Util.getMillis();
+		tilt = tilt.follow(touched ? Tilt.towards(x, y, CardStyle.LARGE_WIDTH, CardStyle.LARGE_HEIGHT) : Tilt.NONE,
+				now - tiltedAt);
+		tiltedAt = now;
 	}
 
 	private void drawHeadings(GuiGraphicsExtractor graphics) {
@@ -193,8 +211,9 @@ public final class BookScreen extends Screen {
 		int x = left + DETAILS_X;
 		int middle = x + DETAILS_WIDTH / 2;
 		boolean owned = collection.has(selected.id());
-		style.drawLarge(graphics, selected, items.of(selected), middle - CardStyle.LARGE_WIDTH / 2, top + 8, owned);
-		int y = top + 8 + CardStyle.LARGE_HEIGHT + 5;
+		style.drawLarge(graphics, selected, items.of(selected), middle - CardStyle.LARGE_WIDTH / 2, top + LARGE_CARD_Y,
+				owned, tilt);
+		int y = top + LARGE_CARD_Y + CardStyle.LARGE_HEIGHT + 5;
 		for (FormattedCharSequence line : font.split(Component.literal(selected.name()), DETAILS_WIDTH)) {
 			graphics.text(font, line, middle - font.width(line) / 2, y, TEXT, false);
 			y += LINE;

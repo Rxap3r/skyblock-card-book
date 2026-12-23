@@ -27,6 +27,8 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | The reveal is drawn over the game and is not a menu, also in full screen | It must never take the mouse or stop the player's movement |
 | 2026-12-23 | A summary starts at three waiting cards. By tier, Holo cards are never part of it | A Holo card should keep its moment |
 | 2026-12-23 | "Off during boss fights" is on by default and means the cards wait, not that they are lost | A full screen card in a fight could cost the player the boss |
+| 2026-12-23 | All sounds are Minecraft's own, with a "Reveal sounds" switch that is on by default | No sound files to license, and resource packs can change them. Sound without a switch would annoy |
+| 2026-12-23 | Rainbow foil only on Holo cards, below the item | Keeps Holo special, and the item keeps its own colours |
 
 ## Stages
 
@@ -40,7 +42,7 @@ Each stage ends in a working, tested state before the next one starts.
   Two sizes: a side popup (a small card slides in at the screen edge, flips, slides out) and full
   screen (face down, flip, fly into the book). The popup comes first. A "Reveal size" setting offers
   "By tier" (default: full screen for Holo only), "Always side popup", "Always full screen" and "Off"
-- [ ] Stage 3: effects: rays, sound, holo foil, card tilt
+- [ ] Stage 3 (built, still to be confirmed in play): effects: rays, sound, holo foil, card tilt
 - [ ] Stage 4: reward chests and sacks, then the other tabs: Dungeons, Kuudra, Fishing, Mining, Misc
 - [ ] Stage 5: extras: search, "missing only" filter, total progress, marking old drops by hand, card
   levels from duplicates (small frame upgrades), a reward for completing a page (such as a gold page

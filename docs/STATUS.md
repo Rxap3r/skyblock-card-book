@@ -15,14 +15,14 @@ git log --oneline origin/main..origin/dev
 
 ## In progress
 
-- Stages 1 and 2 are built and work in the real game with made-up messages. They still have to be
+- Stages 1 to 3 are built and work in the real game with made-up messages. They still have to be
   confirmed on Hypixel
 
 ## Next
 
-- Check Stages 1 and 2 on Hypixel. That needs a test build
+- Check Stages 1 to 3 on Hypixel. That needs a test build
 - Fix what the check on Hypixel shows
-- Then Stage 3, the effects. Its place in the code is `RevealPainter` and `CardStyle`
+- Then Stage 4: reward chests and sacks, and the other tabs
 
 ## Not tested on a real device or service
 
@@ -30,6 +30,8 @@ git log --oneline origin/main..origin/dev
   is unconfirmed) and the item looks from Hypixel's resource pack
 - "Off during boss fights": the sidebar text `Slay the boss!` comes from SkyHanni's source and was only
   tried with a made-up sidebar
+- The sounds: a cloud session has no sound output, so choice and volume (`RevealSounds`) were never heard
+- How smooth the animations are on a real graphics card
 - Whether the side popup covers something important next to other mods' displays
 - The mod together with other SkyBlock mods, such as SkyHanni or Skyblocker
 

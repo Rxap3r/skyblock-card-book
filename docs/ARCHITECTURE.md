@@ -16,6 +16,8 @@ Which file does what, for finding things quickly. Update it when files move.
 | `.../settings/` | The settings, their file `config/skyblock-card-book/settings.json`, and the settings screen |
 | `.../reveal/RevealQueue.java`, `RevealMotion.java` | Which card is shown when, and how long each part takes. No Minecraft code, so fully unit tested |
 | `.../reveal/RevealOverlay.java`, `RevealPainter.java` | Shows the queue over the game. A picture only: it never takes the mouse or keys |
+| `.../reveal/RevealSounds.java` | Which Minecraft sound belongs to which moment and tier |
+| `.../effect/` | Rays, foil, shine and tilt. `Mesh` draws shapes that Minecraft has no function for |
 | `.../reveal/BossFight.java` | Reads the sidebar to see whether the slayer boss is alive |
 | `.../book/BookScreen.java` | The book window |
 | `.../book/CardStyle.java`, `InGameCardStyle.java` | How a card looks, separate from everything else |
@@ -64,4 +66,5 @@ Always use the names in `InputConstants`.
 | Slayer books are sometimes announced only as `Enchanted Book` | `DropTracker` | In the history without a card |
 | `You are playing on profile: Apple (Co-op)`, `Your profile was changed to: Apple`, `Profile ID: <uuid>` | `ChatParser` | Drops go to `unassigned.json` |
 | Item looks from Hypixel's resource pack, such as `hypixel_skyblock:item/...` | `slayer.json`, `CardItems` | A vanilla item, mostly paper |
+| The list of drawn things, `guiRenderState` in `GuiGraphicsExtractor` | `mixin/`, `Mesh` | No rays, foil or shine |
 | Minecraft draws menu items with the tint -1 in `GuiRenderer.submitBlitFromItemAtlas` | `mixin/` | Missing cards show the normal item |

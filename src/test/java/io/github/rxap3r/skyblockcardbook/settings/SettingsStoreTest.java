@@ -36,28 +36,28 @@ class SettingsStoreTest {
 	void namesInTheFileStayTheSame() throws IOException {
 		SettingsStore store = open();
 		for (var size : List.of("by_tier", "side_popup", "full_screen", "off")) {
-			store.set(new Settings(RevealSize.valueOf(size.toUpperCase(java.util.Locale.ROOT)), true));
-			assertEquals(JsonParser.parseString("{\"version\": 1, \"reveal_size\": \"" + size
-					+ "\", \"off_during_boss_fights\": true}"), JsonParser.parseString(Files.readString(file())));
+			store.set(new Settings(RevealSize.valueOf(size.toUpperCase(java.util.Locale.ROOT)), true, false));
+			assertEquals(JsonParser.parseString("{\"version\": 2, \"reveal_size\": \"" + size
+					+ "\", \"off_during_boss_fights\": true, \"reveal_sounds\": false}"), JsonParser.parseString(Files.readString(file())));
 		}
 	}
 
 	@Test
 	void defaultsAreWrittenOnTheFirstStart() {
-		assertEquals(new Settings(RevealSize.BY_TIER, true), open().get());
+		assertEquals(new Settings(RevealSize.BY_TIER, true, true), open().get());
 		assertTrue(Files.exists(file()));
 	}
 
 	@Test
 	void changesAreKept() {
 		SettingsStore store = open();
-		store.set(store.get().withRevealSize(RevealSize.SIDE_POPUP).withOffDuringBossFights(false));
-		assertEquals(new Settings(RevealSize.SIDE_POPUP, false), open().get());
+		store.set(store.get().withRevealSize(RevealSize.SIDE_POPUP).withOffDuringBossFights(false).withRevealSounds(false));
+		assertEquals(new Settings(RevealSize.SIDE_POPUP, false, false), open().get());
 	}
 
 	@Test
 	void missingAndUnknownValuesGetTheDefault() throws IOException {
-		assertEquals(new Settings(RevealSize.BY_TIER, false),
+		assertEquals(new Settings(RevealSize.BY_TIER, false, true),
 				openWith("{\"version\": 1, \"reveal_size\": \"huge\", \"off_during_boss_fights\": false}").get());
 		assertEquals(Settings.DEFAULTS, openWith("{\"version\": 1}").get());
 		assertEquals(List.of(), warnings);
@@ -82,5 +82,11 @@ class SettingsStoreTest {
 		store.set(store.get().withRevealSize(RevealSize.OFF));
 		assertEquals(newer, Files.readString(file()));
 		assertEquals(1, warnings.size());
+	}
+
+	@Test
+	void versionOneGetsSoundsAndKeepsTheRest() throws IOException {
+		assertEquals(new Settings(RevealSize.OFF, false, true),
+				openWith("{\"version\": 1, \"reveal_size\": \"off\", \"off_during_boss_fights\": false}").get());
 	}
 }

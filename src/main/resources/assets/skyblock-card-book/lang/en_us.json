@@ -26,5 +26,7 @@
   "skyblock-card-book.settings.reveal_size.off": "Off",
   "skyblock-card-book.settings.reveal_size.description": "How a dropped card is shown. \"By tier\" shows Holo cards on the full screen and all others in a small popup at the side. Drops are always added to the book.",
   "skyblock-card-book.settings.off_during_boss_fights": "Off during boss fights",
-  "skyblock-card-book.settings.off_during_boss_fights.description": "Cards that drop while you fight a Slayer boss are shown after the fight."
+  "skyblock-card-book.settings.off_during_boss_fights.description": "Cards that drop while you fight a Slayer boss are shown after the fight.",
+  "skyblock-card-book.settings.reveal_sounds": "Reveal sounds",
+  "skyblock-card-book.settings.reveal_sounds.description": "Plays a sound when a card is revealed. The rarer the card, the bigger the sound. The volume follows Minecraft's \"UI\" volume."
 }

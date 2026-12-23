@@ -21,6 +21,7 @@ public final class RevealOverlay implements HudElement {
 	private final BossFight bossFight = new BossFight();
 	private Reveal drawn;
 	private RevealPainter painter;
+	private long heardUntil;
 
 	public RevealOverlay(Supplier<Settings> settings) {
 		this.settings = settings;
@@ -52,7 +53,13 @@ public final class RevealOverlay implements HudElement {
 			if (reveal != drawn) {
 				drawn = reveal;
 				painter = new RevealPainter(reveal);
+				heardUntil = -1;
 			}
+			if (chosen.revealSounds()) {
+				reveal.motion().momentsBetween(heardUntil, queue.shownFor())
+						.forEach(moment -> RevealSounds.play(reveal, moment));
+			}
+			heardUntil = queue.shownFor();
 			painter.draw(graphics, queue.shownFor());
 		});
 	}

@@ -1,6 +1,9 @@
 package io.github.rxap3r.skyblockcardbook.book;
 
 import io.github.rxap3r.skyblockcardbook.cards.Card;
+import io.github.rxap3r.skyblockcardbook.cards.CardTier;
+import io.github.rxap3r.skyblockcardbook.effect.Foil;
+import io.github.rxap3r.skyblockcardbook.effect.Tilt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
@@ -21,6 +24,7 @@ public final class InGameCardStyle implements CardStyle {
 	public void drawSmall(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned,
 			boolean hovered, boolean selected) {
 		drawFrame(graphics, card, x, y, SMALL_WIDTH, SMALL_HEIGHT, 4, owned);
+		drawFoil(graphics, card, x, y, SMALL_WIDTH, SMALL_HEIGHT, owned, Tilt.NONE);
 		if (hovered) {
 			graphics.fill(x + 1, y + 1, x + SMALL_WIDTH - 1, y + SMALL_HEIGHT - 1, HIGHLIGHT);
 		}
@@ -31,9 +35,25 @@ public final class InGameCardStyle implements CardStyle {
 	}
 
 	@Override
-	public void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned) {
-		drawFrame(graphics, card, x, y, LARGE_WIDTH, LARGE_HEIGHT, 10, owned);
-		drawItem(graphics, item, x + (LARGE_WIDTH - ITEM * 3) / 2, y + 13, 3, owned);
+	public void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned,
+			Tilt tilt) {
+		graphics.pose().pushMatrix();
+		graphics.pose().translate(x + LARGE_WIDTH / 2F, y + LARGE_HEIGHT / 2F);
+		graphics.pose().mul(tilt.matrix());
+		graphics.pose().translate(-LARGE_WIDTH / 2F, -LARGE_HEIGHT / 2F);
+		drawFrame(graphics, card, 0, 0, LARGE_WIDTH, LARGE_HEIGHT, 10, owned);
+		drawFoil(graphics, card, 0, 0, LARGE_WIDTH, LARGE_HEIGHT, owned, tilt);
+		drawItem(graphics, item, (LARGE_WIDTH - ITEM * 3) / 2, 13, 3, owned);
+		Foil.drawShine(graphics, 0, 0, LARGE_WIDTH, LARGE_HEIGHT, tilt);
+		graphics.pose().popMatrix();
+	}
+
+	/** Drawn below the item, which keeps its own colours. */
+	private static void drawFoil(GuiGraphicsExtractor graphics, Card card, int x, int y, int width, int height,
+			boolean owned, Tilt tilt) {
+		if (owned && card.tier() == CardTier.HOLO) {
+			Foil.drawRainbow(graphics, x + 1, y + 1, width - 2, height - 2, tilt);
+		}
 	}
 
 	/** Like the leather cover of a book, with a golden frame and a diamond in the middle. */

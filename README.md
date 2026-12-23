@@ -15,6 +15,7 @@ face-down card, flips over and flies into your collection book.
 - A book that opens with **K** (change it under Options → Controls), with a page per Slayer boss
 - A reveal when a card drops: a small popup at the side, or the full screen for Holo cards. Several cards
   at once become a summary, and cards wait until your Slayer boss is dead
+- Effects: holo foil, rays of light, sounds, and a card that leans towards your mouse
 - Settings for the reveal, behind the **Settings** button in the book
 - Silhouettes for missing cards, and where they drop when you hover over them
 - Four card tiers based on drop chance: Rare, Very Rare, Insane and Holo
@@ -23,7 +24,6 @@ face-down card, flips over and flies into your collection book.
 
 ## Planned
 
-- Effects for the reveal: rays, sound and holo foil
 - Tabs for Dungeons, Kuudra, Fishing, Mining and more
 
 The mod only shows things. It never plays for you.

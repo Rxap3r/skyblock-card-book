@@ -1,6 +1,7 @@
 package io.github.rxap3r.skyblockcardbook.book;
 
 import io.github.rxap3r.skyblockcardbook.cards.Card;
+import io.github.rxap3r.skyblockcardbook.effect.Tilt;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.item.ItemStack;
 
@@ -14,7 +15,8 @@ public interface CardStyle {
 	void drawSmall(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned,
 			boolean hovered, boolean selected);
 
-	void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned);
+	void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned,
+			Tilt tilt);
 
 	/** The side without the item, the same for every card. Works in both card sizes. */
 	void drawBack(GuiGraphicsExtractor graphics, int x, int y, int width, int height);

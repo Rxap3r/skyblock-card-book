@@ -5,6 +5,8 @@ import io.github.rxap3r.skyblockcardbook.book.CardStyle;
 import io.github.rxap3r.skyblockcardbook.book.CardText;
 import io.github.rxap3r.skyblockcardbook.book.InGameCardStyle;
 import io.github.rxap3r.skyblockcardbook.cards.FoundCard;
+import io.github.rxap3r.skyblockcardbook.effect.Rays;
+import io.github.rxap3r.skyblockcardbook.effect.Tilt;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -86,8 +88,7 @@ final class RevealPainter {
 	private void drawSidePopup(GuiGraphicsExtractor graphics, long time) {
 		int cards = Math.min(reveal.cards().size(), POPUP_CARDS);
 		int cardsWidth = WIDTH + (cards - 1) * POPUP_FAN;
-		int textWidth = text.stream().mapToInt(font::width).max().orElse(0);
-		int textHeight = text.size() * LINE - 2;
+		int textWidth = textWidth();
 		int width = POPUP_MARGIN + cardsWidth + POPUP_GAP + textWidth + POPUP_MARGIN;
 		float visible = easeOut(motion.arrived(time)) * (1 - easeIn(motion.left(time)));
 		int middle = graphics.guiHeight() / 3;
@@ -100,13 +101,28 @@ final class RevealPainter {
 		}
 		if (motion.flipped(time) == 1) {
 			int x = POPUP_MARGIN + cardsWidth + POPUP_GAP;
-			int y = middle - textHeight / 2;
-			TooltipRenderUtil.extractTooltipBackground(graphics, x, y, textWidth, textHeight, null);
-			for (int i = 0; i < text.size(); i++) {
-				graphics.text(font, text.get(i), x, y + i * LINE, WHITE);
-			}
+			int y = middle - textHeight() / 2;
+			drawTextBox(graphics, x, y, false);
 		}
 		graphics.pose().popMatrix();
+	}
+
+	private int textWidth() {
+		return text.stream().mapToInt(font::width).max().orElse(0);
+	}
+
+	private int textHeight() {
+		return text.size() * LINE - 2;
+	}
+
+	/** The text in the look of a tooltip. */
+	private void drawTextBox(GuiGraphicsExtractor graphics, int x, int y, boolean centered) {
+		int width = textWidth();
+		TooltipRenderUtil.extractTooltipBackground(graphics, x, y, width, textHeight(), null);
+		for (int i = 0; i < text.size(); i++) {
+			int indent = centered ? (width - font.width(text.get(i))) / 2 : 0;
+			graphics.text(font, text.get(i), x + indent, y + i * LINE, WHITE);
+		}
 	}
 
 	private void drawFullScreen(GuiGraphicsExtractor graphics, long time) {
@@ -125,6 +141,8 @@ final class RevealPainter {
 		float bookY = height - BOOK * 0.6F * arrived;
 		float cardY = Mth.lerp(arrived, height + cardHeight, height * 0.4F);
 
+		float lit = motion.flipped(time) * 2 - 1;
+		Rays.draw(graphics, middle, cardY, reveal.bestTier(), Math.max(0, lit) * (1 - motion.left(time)), time);
 		drawItem(graphics, book, middle, bookY, BOOK / 16F);
 		for (int i = 0; i < cards; i++) {
 			float x = middle + (i - (cards - 1) / 2F) * spacing;
@@ -132,11 +150,7 @@ final class RevealPainter {
 					size * Mth.lerp(left, 1, 0.1F), time, !summary);
 		}
 		if (motion.flipped(time) == 1 && motion.arrived(time) == 1 && left == 0) {
-			int y = Math.round(cardY) + cardHeight / 2 + 8;
-			for (Component line : text) {
-				graphics.centeredText(font, line, middle, y, WHITE);
-				y += LINE + 1;
-			}
+			drawTextBox(graphics, middle - textWidth() / 2, Math.round(cardY) + cardHeight / 2 + 10, true);
 		}
 	}
 
@@ -154,11 +168,16 @@ final class RevealPainter {
 		if (flipped < 0.5F) {
 			style.drawBack(graphics, 0, 0, width, height);
 		} else if (large) {
-			style.drawLarge(graphics, found.card(), items.of(found.card()), 0, 0, true);
+			style.drawLarge(graphics, found.card(), items.of(found.card()), 0, 0, true, sway(time));
 		} else {
 			style.drawSmall(graphics, found.card(), items.of(found.card()), 0, 0, true, false, false);
 		}
 		graphics.pose().popMatrix();
+	}
+
+	/** Starts once the card is face up, and ends flat before it leaves. */
+	private Tilt sway(long time) {
+		return motion.left(time) > 0 ? Tilt.NONE : Tilt.swaying(Math.max(0, time - motion.revealedAt()));
 	}
 
 	private boolean summaryIsFaceUp() {
