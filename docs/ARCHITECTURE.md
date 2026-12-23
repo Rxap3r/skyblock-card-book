@@ -21,6 +21,9 @@ Which file does what, for finding things quickly. Update it when files move.
 | `.../effect/` | Rays, foil, shine and tilt. `Mesh` draws shapes that Minecraft has no function for |
 | `.../reveal/BossFight.java` | Reads the sidebar to see whether the slayer boss is alive |
 | `.../book/BookScreen.java` | The book window |
+| `.../book/BookContents.java` | Which cards are shown: page, search and filter. No Minecraft code, so fully unit tested |
+| `.../book/CardDetails.java` | The texts about a card |
+| `.../book/CardLook.java` | What the collection changes about a card: missing, marked, new, frame |
 | `.../book/BookTabs.java` | The tabs above the book, one per activity |
 | `.../book/CardStyle.java`, `InGameCardStyle.java` | How a card looks, separate from everything else |
 | `.../book/CardText.java` | Card name and tier in the game's colours |

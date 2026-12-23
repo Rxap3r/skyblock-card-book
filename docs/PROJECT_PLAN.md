@@ -35,6 +35,10 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | Kuudra and Crystal Nucleus chances come from the wiki. Kuudra keeps drops up to 1.3% | The item repository has no chances for them. The wiki calls its Kuudra numbers unconfirmed |
 | 2026-12-23 | From loot lists, gifts and special catches only items with a card are saved | They also name everyday items, which would fill up the file |
 | 2026-12-23 | The same item in two different messages within 3 seconds is one drop | The game can announce a drop in two ways. The same message twice is two drops |
+| 2026-12-23 | Frames: iron after 3, gold after 10, diamond after 25 | Small upgrades, so the tier colour stays the main thing |
+| 2026-12-23 | A card marked by hand counts as found once, also for progress, frames and a complete page. It has a striped band and no foil | It is the player's own book, but a real drop should look better |
+| 2026-12-23 | Real drops can't be removed in the book, only marks can | A lost drop can't be recovered |
+| 2026-12-23 | Cards collected before the glow existed don't glow | They would all light up after an update |
 
 ## Stages
 
@@ -50,7 +54,7 @@ Each stage ends in a working, tested state before the next one starts.
   "By tier" (default: full screen for Holo only), "Always side popup", "Always full screen" and "Off"
 - [ ] Stage 3 (built, still to be confirmed in play): effects: rays, sound, holo foil, card tilt
 - [ ] Stage 4 (built, still to be confirmed on Hypixel): reward chests and sacks, then the other tabs: Dungeons, Kuudra, Fishing, Mining, Misc
-- [ ] Stage 5: extras: search, "missing only" filter, total progress, marking old drops by hand, card
+- [ ] Stage 5 (built, still to be confirmed in play): extras: search, "missing only" filter, total progress, marking old drops by hand, card
   levels from duplicates (small frame upgrades), a reward for completing a page (such as a gold page
   border), settings for reveal position and sound
 

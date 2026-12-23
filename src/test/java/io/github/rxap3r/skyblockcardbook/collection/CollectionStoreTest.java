@@ -87,4 +87,54 @@ class CollectionStoreTest {
 		}
 		assertFalse(Files.exists(folder.resolve("backups/a_2020-01-10.json")));
 	}
+
+	/** The exact file of format 2. It must stay readable for ever. */
+	@Test
+	void readsFormatVersion2() throws IOException {
+		Files.writeString(folder.resolve("a.json"), """
+				{"version":2,"profileId":"a","profileName":"Apple","drops":[],
+				"markedCards":[{"card":"revenant_horror/warden_heart","time":"2026-01-31T18:00:00Z"}],
+				"unseenCards":["revenant_horror/beheaded_horror"]}""");
+		ProfileCollection collection = restarted().get("a");
+		assertEquals(List.of(new MarkedCard("revenant_horror/warden_heart", "2026-01-31T18:00:00Z")),
+				collection.marked());
+		assertEquals(List.of("revenant_horror/beheaded_horror"), collection.unseen());
+		assertTrue(warnings.isEmpty());
+	}
+
+	@Test
+	void cardsFromFormat1DontStartToGlow() throws IOException {
+		Files.writeString(folder.resolve("a.json"), """
+				{"version":1,"profileId":"a","profileName":"Apple","drops":[{"time":"2026-01-31T18:00:00Z",
+				"item":"Warden Heart","amount":1,"card":"revenant_horror/warden_heart","label":"INSANE DROP"}]}""");
+		CollectionStore store = restarted();
+		assertTrue(store.get("a").has(HEART.card()));
+		assertFalse(store.get("a").isUnseen(HEART.card()));
+		store.add("a", HEART);
+		assertEquals(2, restarted().get("a").timesFound(HEART.card()));
+	}
+
+	@Test
+	void newCardGlowsUntilItWasSeen() {
+		CollectionStore store = restarted();
+		store.add("a", HEART);
+		assertTrue(restarted().get("a").isUnseen(HEART.card()));
+		store.see("a", HEART.card());
+		store.add("a", HEART);
+		assertFalse(restarted().get("a").isUnseen(HEART.card()));
+	}
+
+	@Test
+	void markedCardCountsAndCanBeTakenBack() {
+		CollectionStore store = restarted();
+		store.mark("a", HEART.card());
+		store.mark("a", HEART.card());
+		assertEquals(1, restarted().get("a").timesFound(HEART.card()));
+		assertFalse(store.get("a").isUnseen(HEART.card()));
+		store.add("a", HEART);
+		assertEquals(2, store.get("a").timesFound(HEART.card()));
+		store.unmark("a", HEART.card());
+		assertEquals(List.of(HEART), restarted().get("a").dropsOf(HEART.card()));
+		assertEquals(1, restarted().get("a").timesFound(HEART.card()));
+	}
 }

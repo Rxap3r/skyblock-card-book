@@ -12,10 +12,10 @@ public interface CardStyle {
 	int LARGE_WIDTH = 72;
 	int LARGE_HEIGHT = 88;
 
-	void drawSmall(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned,
+	void drawSmall(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, CardLook look,
 			boolean hovered, boolean selected);
 
-	void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, boolean owned,
+	void drawLarge(GuiGraphicsExtractor graphics, Card card, ItemStack item, int x, int y, CardLook look,
 			Tilt tilt);
 
 	/** The side without the item, the same for every card. Works in both card sizes. */

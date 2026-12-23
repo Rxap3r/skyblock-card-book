@@ -90,6 +90,7 @@ public final class BookGameTest implements FabricClientGameTest {
 			testReveals(context);
 			testSettings(context);
 			testTabs(context);
+			testExtras(context);
 		}
 	}
 
@@ -146,6 +147,12 @@ public final class BookGameTest implements FabricClientGameTest {
 		context.getInput().setCursorPos(640, 150);
 		context.waitTicks(20);
 		context.takeScreenshot("settings");
+		// Popup position: from "Left" to "Right".
+		context.getInput().setCursorPos(640, 220);
+		for (int i = 0; i < 3; i++) {
+			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+			context.waitTicks(1);
+		}
 		context.runOnClient(client -> client.gui.screen().onClose());
 		context.waitForScreen(BookScreen.class);
 	}
@@ -169,8 +176,11 @@ public final class BookGameTest implements FabricClientGameTest {
 			}
 			context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
 			for (CardPage page : activity.pages()) {
-				context.waitTicks(6);
-				context.takeScreenshot("tab-" + activity.name() + "-" + page.id());
+				context.waitTicks(1);
+				if (page == activity.pages().getFirst()) {
+					context.waitTicks(4);
+					context.takeScreenshot("tab-" + activity.name());
+				}
 				context.runOnClient(client -> {
 					Card selected = ((BookScreen) client.gui.screen()).selected();
 					if (!page.cards().contains(selected)) {
@@ -180,5 +190,61 @@ public final class BookGameTest implements FabricClientGameTest {
 				context.getInput().scroll(-1);
 			}
 		}
+	}
+
+	/** Search, filter, marking, frames and the golden page. The book is still open. */
+	private static void testExtras(ClientGameTestContext context) {
+		drop(context, "INSANE DROP! (Warden Heart)", 24);
+		drop(context, "RARE DROP! (Scythe Blade)", 8);
+		drop(context, "RARE DROP! (Revenant Catalyst)", 2);
+		click(context, 14, -14);
+		context.waitTicks(5);
+		context.takeScreenshot("extras-frames");
+		click(context, 50, 187);
+		context.getInput().typeChars("kuudra");
+		context.waitTicks(5);
+		context.takeScreenshot("extras-search");
+		click(context, 14, -14);
+		click(context, 140, 187);
+		context.waitTicks(3);
+		context.takeScreenshot("extras-missing-only");
+		// Every card of the page: marking one takes it out of the list, and the next one moves up.
+		for (int i = 0; i < 7; i++) {
+			click(context, 20, 40);
+			click(context, 240, 187);
+			if (i == 0) {
+				click(context, 140, 187);
+				context.waitTicks(3);
+				context.takeScreenshot("extras-marked");
+				click(context, 140, 187);
+			}
+		}
+		context.waitTicks(3);
+		context.takeScreenshot("extras-nothing-missing");
+		click(context, 140, 187);
+		context.waitTicks(3);
+		context.takeScreenshot("extras-golden-page");
+		context.getInput().pressKey(InputConstants.KEY_K);
+		context.waitFor(client -> client.gui.screen() == null);
+		context.runOnClient(client -> SkyBlockCardBook.reveals().clear());
+		drop(context, "RARE DROP! (Scythe Blade)", 1);
+		screenshotAt(context, "Scythe Blade", 1, 1500, "extras-popup-right");
+	}
+
+	private static void drop(ClientGameTestContext context, String message, int times) {
+		context.runOnClient(client -> {
+			for (int i = 0; i < times; i++) {
+				SkyBlockCardBook.tracker().onServerMessage(message, client.getUser().getName());
+			}
+		});
+	}
+
+	/** @param x from the left edge of the book, y from its upper edge */
+	private static void click(ClientGameTestContext context, int x, int y) {
+		int left = context.computeOnClient(client -> (client.gui.screen().width - BookScreen.WIDTH) / 2);
+		int top = context.computeOnClient(client -> ((BookScreen) client.gui.screen()).top());
+		context.getInput().setCursorPos((left + x) * 3, (top + y) * 3);
+		context.getInput().pressMouse(InputConstants.MOUSE_BUTTON_LEFT);
+		context.waitTicks(1);
 	}
 }

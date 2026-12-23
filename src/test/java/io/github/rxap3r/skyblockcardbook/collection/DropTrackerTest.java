@@ -75,7 +75,7 @@ class DropTrackerTest {
 		now = now.plus(Duration.ofMinutes(5));
 		messages("Your profile was changed to: Pear", "RARE DROP! (Furball)");
 		assertTrue(itemsOf(APPLE).isEmpty());
-		assertEquals(List.of("Furball"), itemsOf(DropTracker.UNKNOWN_PROFILE));
+		assertEquals(List.of("Furball"), itemsOf(ProfileCollection.UNKNOWN_PROFILE));
 	}
 
 	@Test
@@ -96,7 +96,7 @@ class DropTrackerTest {
 	void onlyDropsWithACardAreRevealed() {
 		messages("Profile ID: " + APPLE, "RARE DROP! (Foul Flesh)", "RARE DROP! (Furball)", "RARE DROP! (Furball)");
 		assertEquals(List.of("Furball", "Furball"), found.stream().map(card -> card.card().name()).toList());
-		assertEquals(List.of(1, 2), found.stream().map(FoundCard::timesDropped).toList());
+		assertEquals(List.of(1, 2), found.stream().map(FoundCard::timesFound).toList());
 	}
 
 	/** The loot list names the item, and the game also sends a message for the rare find. */

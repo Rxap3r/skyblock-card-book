@@ -15,7 +15,8 @@ import java.util.function.Consumer;
 
 /** Loads and saves the settings file. */
 public final class SettingsStore {
-	private static final Migrations MIGRATIONS = new Migrations(List.of(SettingsStore::addRevealSounds));
+	private static final Migrations MIGRATIONS = new Migrations(List.of(SettingsStore::addRevealSounds,
+			SettingsStore::addPositionAndVolume));
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
 	private final Path file;
@@ -35,13 +36,25 @@ public final class SettingsStore {
 	}
 
 	public void set(Settings changed) {
-		settings = changed;
+		change(changed);
 		save();
+	}
+
+	/** Counts at once, but is only kept after {@link #save}. */
+	void change(Settings changed) {
+		settings = changed;
 	}
 
 	/** Version 1 to 2: reveals got sounds. */
 	private static JsonObject addRevealSounds(JsonObject json) {
 		json.addProperty("reveal_sounds", true);
+		return json;
+	}
+
+	/** Version 2 to 3: the place of the popup and the volume can be chosen. The values are how it was before. */
+	private static JsonObject addPositionAndVolume(JsonObject json) {
+		json.addProperty("reveal_position", "left");
+		json.addProperty("reveal_volume", 100);
 		return json;
 	}
 
@@ -82,7 +95,7 @@ public final class SettingsStore {
 		warnPlayer.accept("Your settings file was damaged, so the standard settings are used.");
 	}
 
-	private void save() {
+	void save() {
 		if (readOnly) {
 			return;
 		}

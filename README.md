@@ -20,12 +20,14 @@ face-down card, flips over and flies into your collection book.
 - Settings for the reveal, behind the **Settings** button in the book
 - Silhouettes for missing cards, and where they drop when you hover over them
 - Four card tiers based on drop chance: Rare, Very Rare, Insane and Holo
+- Search, a "Missing only" filter, total progress, and golden borders for complete pages
+- Card frames that improve with duplicates, and a button to mark drops from before the mod
 - A separate collection for each SkyBlock profile, stored only on your computer in
   `config/skyblock-card-book/collections`, with daily backups
 
 ## Planned
 
-- Search, a filter for missing cards, total progress, and marking old drops by hand
+- A first release, once everything is confirmed on Hypixel
 
 The mod only shows things. It never plays for you.
 

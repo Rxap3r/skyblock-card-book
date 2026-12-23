@@ -11,27 +11,28 @@ final class RevealSounds {
 	private RevealSounds() {
 	}
 
-	static void play(Reveal reveal, RevealMotion.Moment moment) {
+	/** @param loudness from 0 to 1 */
+	static void play(Reveal reveal, RevealMotion.Moment moment, float loudness) {
 		switch (moment) {
-			case ARRIVES -> play(SoundEvents.UI_TOAST_IN, 1, 0.6F);
-			case FLIPS -> play(SoundEvents.BOOK_PAGE_TURN, 1.2F, 0.7F);
-			case IS_REVEALED -> playFor(reveal.bestTier());
+			case ARRIVES -> play(SoundEvents.UI_TOAST_IN, 1, 0.6F * loudness);
+			case FLIPS -> play(SoundEvents.BOOK_PAGE_TURN, 1.2F, 0.7F * loudness);
+			case IS_REVEALED -> playFor(reveal.bestTier(), loudness);
 			case LEAVES -> {
 				if (reveal.fullScreen()) {
-					play(SoundEvents.BOOK_PUT, 1, 0.8F);
+					play(SoundEvents.BOOK_PUT, 1, 0.8F * loudness);
 				} else {
-					play(SoundEvents.UI_TOAST_OUT, 1, 0.6F);
+					play(SoundEvents.UI_TOAST_OUT, 1, 0.6F * loudness);
 				}
 			}
 		}
 	}
 
-	private static void playFor(CardTier tier) {
+	private static void playFor(CardTier tier, float loudness) {
 		switch (tier) {
-			case RARE -> play(SoundEvents.EXPERIENCE_ORB_PICKUP, 1, 0.3F);
-			case VERY_RARE -> play(SoundEvents.AMETHYST_BLOCK_CHIME, 1, 0.9F);
-			case INSANE -> play(SoundEvents.PLAYER_LEVELUP, 1.2F, 0.5F);
-			case HOLO -> play(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1, 0.8F);
+			case RARE -> play(SoundEvents.EXPERIENCE_ORB_PICKUP, 1, 0.3F * loudness);
+			case VERY_RARE -> play(SoundEvents.AMETHYST_BLOCK_CHIME, 1, 0.9F * loudness);
+			case INSANE -> play(SoundEvents.PLAYER_LEVELUP, 1.2F, 0.5F * loudness);
+			case HOLO -> play(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1, 0.8F * loudness);
 		}
 	}
 

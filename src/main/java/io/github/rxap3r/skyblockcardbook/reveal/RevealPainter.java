@@ -1,12 +1,14 @@
 package io.github.rxap3r.skyblockcardbook.reveal;
 
 import io.github.rxap3r.skyblockcardbook.book.CardItems;
+import io.github.rxap3r.skyblockcardbook.book.CardLook;
 import io.github.rxap3r.skyblockcardbook.book.CardStyle;
 import io.github.rxap3r.skyblockcardbook.book.CardText;
 import io.github.rxap3r.skyblockcardbook.book.InGameCardStyle;
 import io.github.rxap3r.skyblockcardbook.cards.FoundCard;
 import io.github.rxap3r.skyblockcardbook.effect.Rays;
 import io.github.rxap3r.skyblockcardbook.effect.Tilt;
+import io.github.rxap3r.skyblockcardbook.settings.RevealPosition;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -56,7 +58,7 @@ final class RevealPainter {
 	private static List<Component> cardText(FoundCard found) {
 		Component count = found.isNew()
 				? Component.translatable("skyblock-card-book.reveal.new").withStyle(ChatFormatting.GREEN)
-				: Component.translatable("skyblock-card-book.card.times_dropped", found.timesDropped())
+				: Component.translatable("skyblock-card-book.card.times_dropped", found.timesFound())
 						.withStyle(ChatFormatting.GRAY);
 		return List.of(CardText.name(found.card()), CardText.tier(found.card()), count);
 	}
@@ -75,32 +77,35 @@ final class RevealPainter {
 		return lines;
 	}
 
-	void draw(GuiGraphicsExtractor graphics, long time) {
+	void draw(GuiGraphicsExtractor graphics, long time, RevealPosition position) {
 		// Above everything the game has drawn so far.
 		graphics.nextStratum();
 		if (reveal.fullScreen()) {
 			drawFullScreen(graphics, time);
 		} else {
-			drawSidePopup(graphics, time);
+			drawSidePopup(graphics, time, position);
 		}
 	}
 
-	private void drawSidePopup(GuiGraphicsExtractor graphics, long time) {
+	private void drawSidePopup(GuiGraphicsExtractor graphics, long time, RevealPosition position) {
 		int cards = Math.min(reveal.cards().size(), POPUP_CARDS);
 		int cardsWidth = WIDTH + (cards - 1) * POPUP_FAN;
 		int textWidth = textWidth();
 		int width = POPUP_MARGIN + cardsWidth + POPUP_GAP + textWidth + POPUP_MARGIN;
 		float visible = easeOut(motion.arrived(time)) * (1 - easeIn(motion.left(time)));
-		int middle = graphics.guiHeight() / 3;
+		int middle = position.middle(graphics.guiHeight());
+		// On the right everything is mirrored: the card stays at the edge of the screen.
+		int side = position.isRight() ? -1 : 1;
+		int edge = position.isRight() ? graphics.guiWidth() : 0;
 
 		graphics.pose().pushMatrix();
-		graphics.pose().translate((visible - 1) * width, 0);
+		graphics.pose().translate(edge + side * (visible - 1) * width, 0);
 		for (int i = cards - 1; i >= 0; i--) {
-			drawCard(graphics, reveal.cards().get(i), POPUP_MARGIN + WIDTH / 2F + i * POPUP_FAN, middle, 1, time,
+			drawCard(graphics, reveal.cards().get(i), side * (POPUP_MARGIN + WIDTH / 2F + i * POPUP_FAN), middle, 1, time,
 					false);
 		}
 		if (motion.flipped(time) == 1) {
-			int x = POPUP_MARGIN + cardsWidth + POPUP_GAP;
+			int x = side * (POPUP_MARGIN + cardsWidth + POPUP_GAP) - (position.isRight() ? textWidth : 0);
 			int y = middle - textHeight() / 2;
 			drawTextBox(graphics, x, y, false);
 		}
@@ -168,9 +173,10 @@ final class RevealPainter {
 		if (flipped < 0.5F) {
 			style.drawBack(graphics, 0, 0, width, height);
 		} else if (large) {
-			style.drawLarge(graphics, found.card(), items.of(found.card()), 0, 0, true, sway(time));
+			style.drawLarge(graphics, found.card(), items.of(found.card()), 0, 0, CardLook.dropped(found.timesFound()), sway(time));
 		} else {
-			style.drawSmall(graphics, found.card(), items.of(found.card()), 0, 0, true, false, false);
+			style.drawSmall(graphics, found.card(), items.of(found.card()), 0, 0, CardLook.dropped(found.timesFound()), false,
+					false);
 		}
 		graphics.pose().popMatrix();
 	}

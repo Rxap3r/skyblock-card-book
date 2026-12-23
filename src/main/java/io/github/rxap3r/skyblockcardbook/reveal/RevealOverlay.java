@@ -57,10 +57,10 @@ public final class RevealOverlay implements HudElement {
 			}
 			if (chosen.revealSounds()) {
 				reveal.motion().momentsBetween(heardUntil, queue.shownFor())
-						.forEach(moment -> RevealSounds.play(reveal, moment));
+						.forEach(moment -> RevealSounds.play(reveal, moment, chosen.revealVolume() / 100F));
 			}
 			heardUntil = queue.shownFor();
-			painter.draw(graphics, queue.shownFor());
+			painter.draw(graphics, queue.shownFor(), chosen.revealPosition());
 		});
 	}
 

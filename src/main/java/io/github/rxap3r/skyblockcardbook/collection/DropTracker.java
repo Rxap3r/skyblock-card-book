@@ -18,8 +18,6 @@ import java.util.function.Consumer;
 
 /** Follows the game's messages: which profile is being played, and what drops on it. */
 public final class DropTracker {
-	/** Collects drops from before the game said which profile is played, so none is lost. */
-	static final String UNKNOWN_PROFILE = "unassigned";
 
 	private static final Duration SAME_JOIN = Duration.ofSeconds(3);
 	private static final Duration SAME_DROP = Duration.ofSeconds(3);
@@ -63,11 +61,11 @@ public final class DropTracker {
 		if (profileId == null) {
 			SkyBlockCardBook.LOGGER.warn("{} dropped before the profile was known", drop.item());
 		}
-		String profile = profileId == null ? UNKNOWN_PROFILE : profileId;
+		String profile = profileId == null ? ProfileCollection.UNKNOWN_PROFILE : profileId;
 		store.add(profile, new Drop(clock.instant().truncatedTo(ChronoUnit.SECONDS).toString(), drop.item(),
 				drop.amount(), card.map(Card::id).orElse(null), drop.label(), drop.magicFind()));
 		card.ifPresent(found -> onCard.accept(
-				new FoundCard(found, store.get(profile).dropsOf(found.id()).size())));
+				new FoundCard(found, store.get(profile).timesFound(found.id()))));
 	}
 
 	/**
@@ -116,6 +114,6 @@ public final class DropTracker {
 
 	/** The profile being played, or else the one played last. */
 	public ProfileCollection currentCollection() {
-		return store.get(Optional.ofNullable(profileId).or(store::latestProfile).orElse(UNKNOWN_PROFILE));
+		return store.get(Optional.ofNullable(profileId).or(store::latestProfile).orElse(ProfileCollection.UNKNOWN_PROFILE));
 	}
 }

@@ -36,9 +36,25 @@ public final class SettingsScreen extends OptionsSubScreen {
 				.withTooltip(on -> Tooltip.create(Component.translatable(KEY + "reveal_sounds.description")))
 				.create(Component.translatable(KEY + "reveal_sounds"),
 						(button, on) -> store.set(store.get().withRevealSounds(on)));
+		CycleButton<RevealPosition> revealPosition = CycleButton
+				.<RevealPosition>builder(position -> Component.translatable(KEY + "reveal_position." + position.key()),
+						store.get().revealPosition())
+				.withValues(List.of(RevealPosition.values()))
+				.withTooltip(position -> Tooltip.create(Component.translatable(KEY + "reveal_position.description")))
+				.create(Component.translatable(KEY + "reveal_position"),
+						(button, position) -> store.set(store.get().withRevealPosition(position)));
 		list.addBig(revealSize);
+		list.addBig(revealPosition);
 		list.addBig(revealSounds);
+		list.addBig(new VolumeSlider(store));
 		list.addBig(offDuringBossFights);
+	}
+
+	/** The volume is not saved while the slider moves. */
+	@Override
+	public void removed() {
+		store.save();
+		super.removed();
 	}
 
 	@Override

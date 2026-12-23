@@ -15,14 +15,14 @@ git log --oneline origin/main..origin/dev
 
 ## In progress
 
-- Stages 1 to 4 are built and work in the real game with made-up messages. They still have to be
+- Stages 1 to 5 are built and work in the real game with made-up messages. They still have to be
   confirmed on Hypixel
 
 ## Next
 
-- Check Stages 1 to 4 on Hypixel. That needs a test build
+- Check Stages 1 to 5 on Hypixel. That needs a test build
 - Fix what the check on Hypixel shows
-- Then Stage 5: search, "missing only" filter, total progress and the other extras
+- Then prepare the first release. All planned stages are built
 
 ## Not tested on a real device or service
 

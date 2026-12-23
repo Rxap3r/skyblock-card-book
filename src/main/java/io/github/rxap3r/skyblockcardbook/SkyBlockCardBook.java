@@ -66,7 +66,7 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			showWarnings(client);
 			while (openBook.consumeClick()) {
-				client.gui.setScreen(new BookScreen(cards, tracker.currentCollection(), openBook,
+				client.gui.setScreen(new BookScreen(cards, store, tracker.currentCollection(), openBook,
 						settings));
 			}
 		});

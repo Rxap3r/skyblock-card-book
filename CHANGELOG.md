@@ -14,6 +14,13 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
   tab to see how many of its cards you have
 - More drops are recognised: pets, rare finds in your dungeon chests, Crystal Nucleus bundles, mineshaft
   corpses, tree gifts, Jerry gifts and Diana's burrows. A drop that the game announces twice counts once
+- Search through all cards by name, boss or page, and a "Missing only" button that hides what you have
+- Your profile's total progress is shown above the book
+- "I have this card" marks drops from before you installed the mod. Marked cards have a striped band and can
+  be taken back
+- Duplicates improve a card's frame: iron after 3, gold after 10 and diamond after 25 drops
+- A complete page gets a golden border
+- New cards glow until you move the mouse over them, and a yellow dot shows which tab they are in
 - A dropped card is now revealed on screen: it arrives face down and flips over. Holo cards use the full
   screen and fly into the book, all others slide in as a small popup at the left edge. You can keep
   playing meanwhile
@@ -22,5 +29,5 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
   card in the book leans towards your mouse
 - Reveals have sounds, bigger for rarer cards
 - Settings, opened from the book: "Reveal size" (by tier, always side popup, always full screen, off),
-  "Reveal sounds" and "Off during boss fights", which keeps cards back until your Slayer boss is dead
+  "Popup position", "Reveal sounds", "Reveal volume" and "Off during boss fights", which keeps cards back until your Slayer boss is dead
 - Daily backups of your collection. A damaged file is restored from the last backup

@@ -7,7 +7,9 @@ import io.github.rxap3r.skyblockcardbook.storage.SafeFile;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -48,6 +50,30 @@ public final class CollectionStore {
 		save(collection);
 	}
 
+	/** Adds a card for a drop from before the mod was installed. */
+	public void mark(String profileId, String cardId) {
+		ProfileCollection collection = get(profileId);
+		if (collection.markOf(cardId).isEmpty()) {
+			collection.mark(new MarkedCard(cardId, Instant.now().truncatedTo(ChronoUnit.SECONDS).toString()));
+			save(collection);
+		}
+	}
+
+	/** Takes back a card that was marked by hand. Real drops stay. */
+	public void unmark(String profileId, String cardId) {
+		ProfileCollection collection = get(profileId);
+		collection.unmark(cardId);
+		save(collection);
+	}
+
+	/** The player has looked at a card in the book. */
+	public void see(String profileId, String cardId) {
+		ProfileCollection collection = get(profileId);
+		if (collection.see(cardId)) {
+			save(collection);
+		}
+	}
+
 	public void rename(String profileId, String profileName) {
 		ProfileCollection collection = get(profileId);
 		if (!profileName.equals(collection.profileName())) {
@@ -69,7 +95,7 @@ public final class CollectionStore {
 	private ProfileCollection load(String profileId) {
 		Path file = fileOf(profileId);
 		if (!Files.exists(file)) {
-			return new ProfileCollection(profileId, null, List.of());
+			return ProfileCollection.empty(profileId);
 		}
 		try {
 			ProfileCollection collection = SaveFormat.read(Files.readString(file));
@@ -89,7 +115,7 @@ public final class CollectionStore {
 			warnPlayer.accept("Your collection can't be opened, so new drops are not saved. Restart the game to try"
 					+ " again.");
 		}
-		return new ProfileCollection(profileId, null, List.of());
+		return ProfileCollection.empty(profileId);
 	}
 
 	/** Puts the damaged file aside and takes the newest backup that can be read. */
@@ -113,7 +139,7 @@ public final class CollectionStore {
 		}
 		warnPlayer.accept("Your collection file is damaged and there is no backup. The damaged file was kept in "
 				+ folder + ".");
-		return new ProfileCollection(profileId, null, List.of());
+		return ProfileCollection.empty(profileId);
 	}
 
 	private void save(ProfileCollection collection) {
