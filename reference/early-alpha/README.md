@@ -2,7 +2,8 @@
 
 The first design mockup, from December 2026. Use it for the **layout** (tabs, card grid on the left,
 large card and details on the right) and the **reveal** (face down, flip, rays, fly into the book).
-Don't copy the art style: the mod uses the game's own items, menu textures and font.
+The default look uses the game's own items, menu textures and font instead of this art style. The
+frames and backgrounds may become an optional second card style.
 
 - `book.png`: the collection book
 - `reveal.png`: a Holo card being revealed

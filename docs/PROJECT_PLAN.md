@@ -15,7 +15,7 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | Public repository | The mod is meant to be public anyway |
 | 2026-12-23 | The look follows the game: real item models, Minecraft menu textures, font and tooltips | The owner wants it as close to the in-game designs as possible |
 | 2026-12-23 | Game assets are loaded from the player's game, never stored here | Copyright, and texture packs keep working |
-| 2026-12-23 | The mockup in `reference/early-alpha/` is an early idea, not the final look | Its layout and reveal stay, its art style doesn't |
+| 2026-12-23 | The mockup in `reference/early-alpha/` is an early idea, not the final look | Its layout and reveal stay. Its art style is not the default, but may return as a second card style (see Ideas) |
 | 2026-12-23 | Slayers is the first finished activity | Small, clear set of drops to prove the idea |
 | 2026-12-23 | Detection and a simple book first, then the reveal, then effects and extras | Each stage is usable alone |
 
@@ -39,10 +39,14 @@ Each stage ends in a working, tested state before the next one starts.
 - Four tiers: Rare, Very Rare, Insane, Holo. Proposal: base them on the drop chance without Magic
   Find, so a card's tier never changes.
 - The card list (source, base chance, tier, page) is a data file, separate from the code.
+- Drawing a card is separate from detection and saved data, behind one card style interface, so a
+  second style can be added without touching anything else.
 - New cards glow until the player has looked at them. Hand-marked cards look slightly different.
 
 ## Ideas
 
 Unsorted wishes from the owner. Don't build these without asking.
 
+- A "Card style" setting: "In-game" (default) or "Card book", the pixel-art frames and backgrounds
+  from `reference/early-alpha/`. Both show the real item, so no art per item is needed. Fits Stage 3
 - Custom art for Holo cards only
