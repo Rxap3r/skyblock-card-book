@@ -1,0 +1,47 @@
+# Project plan
+
+## Goal
+
+Make rare SkyBlock drops feel special: each notable drop becomes a card that is revealed on screen
+and kept in a collection book. It is a collection and display mod. It is not a profit tracker, not a
+macro, and it gives no advantage in play.
+
+## Decisions (settled, don't reopen)
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-23 | Client-side Fabric mod in Java | Most current SkyBlock mods use Fabric |
+| 2026-12-23 | Public repository | The mod is meant to be public anyway |
+| 2026-12-23 | The look follows the game: real item models, Minecraft menu textures, font and tooltips | The owner wants it as close to the in-game designs as possible |
+| 2026-12-23 | Game assets are loaded from the player's game, never stored here | Copyright, and texture packs keep working |
+| 2026-12-23 | The mockup in `reference/early-alpha/` is an early idea, not the final look | Its layout and reveal stay, its art style doesn't |
+| 2026-12-23 | Slayers is the first finished activity | Small, clear set of drops to prove the idea |
+| 2026-12-23 | Detection and a simple book first, then the reveal, then effects and extras | Each stage is usable alone |
+
+## Stages
+
+Each stage ends in a working, tested state before the next one starts.
+
+- [ ] Stage 1: detect Slayer drops from chat, save them per profile, and show them in a simple book
+  that opens with a key (real items, silhouettes for missing cards, hover shows the source)
+- [ ] Stage 2: drop reveal (face down, flip, fly into the book), with a queue for several drops, a
+  small version for lower tiers and an "off during boss fights" switch
+- [ ] Stage 3: effects: rays, sound, holo foil, card tilt
+- [ ] Stage 4: reward chests, then the other tabs: Dungeons, Kuudra, Fishing, Mining, Misc
+- [ ] Stage 5: extras: search, "missing only" filter, total progress, marking old drops by hand, card
+  levels from duplicates, page rewards, settings for reveal size, position and sound
+
+## How it should work
+
+- Only notable drops become cards, not every item. Items the player bought don't count.
+- One drop can appear in chat, the inventory and a sack. It counts once.
+- Four tiers: Rare, Very Rare, Insane, Holo. Proposal: base them on the drop chance without Magic
+  Find, so a card's tier never changes.
+- The card list (source, base chance, tier, page) is a data file, separate from the code.
+- New cards glow until the player has looked at them. Hand-marked cards look slightly different.
+
+## Ideas
+
+Unsorted wishes from the owner. Don't build these without asking.
+
+- Custom art for Holo cards only
