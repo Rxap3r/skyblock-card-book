@@ -16,7 +16,7 @@ Which file does what, for finding things quickly. Update it when files move.
 The environment is called `skyblock-card-book`. It allows package registries, `meta.fabricmc.net`,
 `maven.fabricmc.net`, `piston-meta.mojang.com`, `piston-data.mojang.com`, `libraries.minecraft.net`,
 `resources.download.minecraft.net` and `api.modrinth.com` (version lookups). It has no keys.
-The build needs Java 25; `apt-get install openjdk-25-jdk-headless` works there. Maven Central sometimes
+Its setup script installs Java 25 and downloads the libraries once `gradlew` is on the checked-out branch. Maven Central sometimes
 answers "not found" for files that exist: run the build again, it keeps what it already has.
 
 ## Undocumented parts of the host
