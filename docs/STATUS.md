@@ -15,7 +15,7 @@ git log --oneline origin/main..origin/dev
 
 ## In progress
 
-- Project setup: rules and plan are in place, there is no mod code yet
+- (nothing: setup is finished, there is no mod code yet)
 
 ## Next
 
@@ -29,5 +29,8 @@ git log --oneline origin/main..origin/dev
 
 ## Known bugs and open questions
 
-- No licence chosen yet
+- No licence chosen yet. Suggestion: MIT, before the first release
+- `main` may not be protected on GitHub yet (pull request and "Tests" check required)
+- Possible source for item looks and the card list: the NotEnoughUpdates item repository on GitHub.
+  Check its licence first
 - Chat message formats and drop chances still have to be checked against a reliable source
