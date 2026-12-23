@@ -30,7 +30,9 @@ git log --oneline origin/main..origin/dev
 ## Known bugs and open questions
 
 - No licence chosen yet. Suggestion: MIT, before the first release
-- `main` may not be protected on GitHub yet (pull request and "Tests" check required)
+- `main` is not protected on GitHub until `.github/rulesets/main.json` is imported there (Settings →
+  Rules → Rulesets → Import a ruleset). Cloud sessions can't write rulesets. Check with
+  `gh api repos/OWNER/REPO/rulesets --jq '.[].name'`: it should list "Protect main"
 - Possible source for item looks and the card list: the NotEnoughUpdates item repository on GitHub.
   Check its licence first
 - Chat message formats and drop chances still have to be checked against a reliable source
