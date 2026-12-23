@@ -1,0 +1,45 @@
+package io.github.rxap3r.skyblockcardbook;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.Reader;
+import java.nio.charset.StandardCharsets;
+import net.fabricmc.api.ClientModInitializer;
+import org.junit.jupiter.api.Test;
+
+class ModMetadataTest {
+	/** Never change this value: users' settings and collections depend on it. */
+	@Test
+	void modIdStaysTheSame() throws IOException {
+		assertEquals("skyblock-card-book", SkyBlockCardBook.MOD_ID);
+		assertEquals(SkyBlockCardBook.MOD_ID, metadata().get("id").getAsString());
+	}
+
+	@Test
+	void entrypointIsAClientMod() throws Exception {
+		String name = metadata().getAsJsonObject("entrypoints").getAsJsonArray("client").get(0).getAsString();
+		assertTrue(ClientModInitializer.class.isAssignableFrom(Class.forName(name)));
+	}
+
+	@Test
+	void modIsClientOnlyAndVersionsAreFilledIn() throws IOException {
+		assertEquals("client", metadata().get("environment").getAsString());
+		assertFalse(metadata().toString().contains("${"));
+	}
+
+	private static JsonObject metadata() throws IOException {
+		try (var in = ModMetadataTest.class.getResourceAsStream("/fabric.mod.json")) {
+			assertNotNull(in, "fabric.mod.json is missing");
+			try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
+				return JsonParser.parseReader(reader).getAsJsonObject();
+			}
+		}
+	}
+}
