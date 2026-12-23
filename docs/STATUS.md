@@ -19,7 +19,8 @@ git log --oneline origin/main..origin/dev
 
 ## Next
 
-- Choose the Minecraft version, create the Gradle project, then Stage 1 in `PROJECT_PLAN.md`
+- Create the Gradle project for Minecraft 26.3 with Java 25, then Stage 1 in `PROJECT_PLAN.md`
+- Look up the current Slayer drop messages and drop data before writing the detection
 - Real tests are missing: until `gradlew` exists, the "Tests" check only looks at the documents
 
 ## Not tested on a real device or service

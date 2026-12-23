@@ -29,7 +29,7 @@ jobs:
         if: hashFiles('gradlew') != ''
         with:
           distribution: temurin
-          java-version: 21
+          java-version: 25
       - name: Test and build
         if: hashFiles('gradlew') != ''
         run: ./gradlew build --no-daemon
