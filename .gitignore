@@ -1,0 +1,41 @@
+# Secrets and local state (never commit)
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.db
+*.sqlite
+*.sqlite3
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+*.tsbuildinfo
+.next/
+.vercel/
+
+# Java
+.gradle/
+run/
+
+# Build output and logs
+build/
+dist/
+coverage/
+*.log
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

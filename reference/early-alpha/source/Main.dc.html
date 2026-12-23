@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Collection book</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap">
+<style>
+body{margin:0;font-synthesis:none;background:#0d2b33}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.slot{transition:transform .18s}.slot:hover{transform:translateY(-6px)}
+.act:hover{filter:brightness(1.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drop{from{transform:translateY(-90vh) rotate(-14deg)}}
+@keyframes toast{from{transform:translateX(120%)}}
+@keyframes glow{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 100vh; box-sizing: border-box; padding: 24px 16px 20px; overflow: hidden; color: #35260f; font-family: 'Jersey 15', monospace; font-size: 21px; display: flex; flex-direction: column; align-items: center; justify-content: center">
+<svg aria-hidden="true" viewBox="0 0 160 112" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<sc-for list="{{ scene }}" as="s" hint-placeholder-count="6"><path d="{{ s.d }}" fill="{{ s.f }}"></path></sc-for>
+</svg>
+<div style="position: relative; width: 100%; max-width: 1180px">
+<div role="group" aria-label="Activities" style="display: flex; flex-wrap: wrap; gap: 6px; padding: 0 26px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="6">
+<button onClick="{{ t.pick }}" aria-pressed="{{ t.on }}" style="min-height: 46px; padding: 6px 20px; border: 0; font-size: 24px; font-weight: 600; background: {{ t.bg }}; color: {{ t.ink }}; box-shadow: inset 0 4px 0 {{ t.edge }}, inset 3px 0 0 rgba(255,255,255,.12), inset -3px 0 0 rgba(0,0,0,.22)">{{ t.name }}</button>
+</sc-for>
+</div>
+<div style="background: #5b1a20; padding: 14px; box-shadow: inset 0 0 0 4px #2d0a10, inset 0 0 0 7px #c48f3f, 0 14px 0 #240a0e, 0 26px 0 rgba(0,0,0,.35)">
+<div style="display: flex; flex-wrap: wrap; background: #dfcda0">
+<section style="flex: 58 1 320px; min-width: 0; box-sizing: border-box; padding: 22px 26px 16px; background: linear-gradient(90deg, #e6d6ac 80%, #c3ab77)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 6px 16px">
+<h1 style="margin: 0; font-size: 42px; line-height: 1.05; font-weight: 700">{{ pageName }}</h1>
+<div style="font-size: 24px; font-weight: 600">{{ found }} of 6 found</div>
+</div>
+<div aria-hidden="true" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin: 10px 0 16px">
+<sc-for list="{{ pips }}" as="p" hint-placeholder-count="6"><div style="height: 8px; background: {{ p.bg }}"></div></sc-for>
+</div>
+<div ref="{{ gridRef }}" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 18px">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
+<button class="slot" data-slot="{{ c.id }}" onClick="{{ c.pick }}" title="{{ c.hint }}" aria-pressed="{{ c.on }}" style="position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; outline-offset: 4px; box-shadow: {{ c.ring }}">
+<sc-if value="{{ c.fresh }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: -9px; background: #fff3a8; animation: glow 1.4s infinite"></div></sc-if>
+<dc-import name="Card" card-id="{{ c.id }}" look="{{ c.look }}" count="{{ c.count }}" hint-size="100%,250px"></dc-import>
+<sc-if value="{{ c.fresh }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: -8px; top: -10px; padding: 3px 10px; background: #c22742; color: #fff; font-size: 20px; font-weight: 600">New</div></sc-if>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: center; align-items: center; gap: 14px; margin-top: 12px">
+<button class="act" onClick="{{ prev }}" style="min-height: 44px; padding: 4px 16px; border: 0; background: #6d2329; color: #fbeecb">Previous page</button>
+<span>{{ pageNo }}</span>
+<button class="act" onClick="{{ next }}" style="min-height: 44px; padding: 4px 16px; border: 0; background: #6d2329; color: #fbeecb">Next page</button>
+</div>
+</section>
+<section style="flex: 42 1 300px; min-width: 0; box-sizing: border-box; padding: 26px 30px 20px; background: linear-gradient(90deg, #b59b66, #e6d6ac 16%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+<div onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="width: 272px; max-width: 100%; perspective: 900px">
+<div ref="{{ bigRef }}" style="transition: transform .12s; filter: drop-shadow(8px 12px 0 rgba(53,38,15,.35))">
+<dc-import name="Card" card-id="{{ sel.id }}" look="{{ sel.look }}" hint-size="272px,381px"></dc-import>
+</div>
+</div>
+<div style="width: 100%; max-width: 400px">
+<sc-for list="{{ facts }}" as="f" hint-placeholder-count="6">
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 5px 0; border-bottom: 2px solid #bfa670"><span style="color: #614a22">{{ f.k }}</span><span style="font-weight: 600; text-align: right">{{ f.v }}</span></div>
+</sc-for>
+</div>
+</section>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 16px; margin-top: 42px; color: #f4ead0">
+<button class="act" onClick="{{ playHolo }}" style="min-height: 48px; padding: 6px 22px; border: 0; background: #f0c04c; color: #35200a; font-size: 24px; font-weight: 700; box-shadow: inset 0 -5px 0 #b07a1d, inset 0 3px 0 #ffe9a0">Play a Holo drop</button>
+<button class="act" onClick="{{ playSmall }}" style="min-height: 48px; padding: 6px 22px; border: 0; background: #66758a; color: #fff; font-size: 24px; font-weight: 600; background-color: #4b586b; box-shadow: inset 0 -5px 0 #2c3543, inset 0 3px 0 #8c9bb0">Play a Rare drop</button>
+<span>Drop dates, counts and values are samples</span>
+</div>
+</div>
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="position: fixed; right: 0; bottom: 28px; z-index: 4; display: flex; align-items: center; gap: 16px; padding: 12px 22px 12px 14px; background: #15131c; color: #fff; box-shadow: inset 0 0 0 3px #66758a; animation: toast .35s ease-out">
+<div style="width: 84px"><dc-import name="Card" card-id="catalyst" hint-size="84px,118px"></dc-import></div>
+<div><div style="font-size: 26px; font-weight: 600">Undead Catalyst</div><div style="color: #c3d0de">Rare, now x{{ rareCount }}</div></div>
+</div>
+</sc-if>
+<sc-if value="{{ show }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="New card" style="position: fixed; inset: 0; z-index: 5; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px">
+<div style="position: absolute; inset: 0; background: #071a22; opacity: {{ dim }}; transition: opacity .5s"></div>
+<div style="position: absolute; left: 50%; top: 50%; width: 1500px; height: 1500px; margin: -750px 0 0 -750px; opacity: {{ rays }}; transition: opacity .45s"><div style="width: 100%; height: 100%; border-radius: 50%; animation: spin 30s linear infinite; background: repeating-conic-gradient(#ff9cc0 0 6deg, transparent 6deg 15deg, #fff0a0 15deg 21deg, transparent 21deg 30deg, #8be4ff 30deg 36deg, transparent 36deg 45deg); -webkit-mask-image: radial-gradient(closest-side, #000 15%, transparent 85%); mask-image: radial-gradient(closest-side, #000 15%, transparent 85%)"></div></div>
+<div ref="{{ flyRef }}" style="position: relative; width: min(300px, 62vw, 44vh); perspective: 1100px; transform: {{ fly }}; transition: transform .65s cubic-bezier(.5,0,.8,.6)">
+<div style="animation: drop .6s cubic-bezier(.2,.9,.3,1.15)">
+<div style="position: relative; transform-style: preserve-3d; transform: {{ flip }}; transition: transform .75s cubic-bezier(.3,.1,.2,1.2)">
+<div style="backface-visibility: hidden; -webkit-backface-visibility: hidden"><dc-import name="Card" look="back" hint-size="300px,420px"></dc-import></div>
+<div style="position: absolute; inset: 0; transform: rotateY(180deg); backface-visibility: hidden; -webkit-backface-visibility: hidden"><dc-import name="Card" card-id="shard" hint-size="300px,420px"></dc-import></div>
+</div>
+</div>
+</div>
+<div style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px; color: #fff; opacity: {{ rays }}; transition: opacity .3s">
+<div style="font-size: 42px; line-height: 1.05; font-weight: 700; text-shadow: 0 4px 0 #071a22">New Holo card!</div>
+<button class="act" onClick="{{ stow }}" style="min-height: 48px; padding: 6px 24px; border: 0; background: #f0c04c; color: #35200a; font-size: 24px; font-weight: 700; box-shadow: inset 0 -5px 0 #b07a1d">Add to book</button>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
+const BOOK = {
+  Slayers: ['Revenant Horror', 'Tarantula Broodfather', 'Sven Packmaster', 'Voidgloom Seraph', 'Inferno Demonlord', 'Riftstalker Bloodfiend'],
+  Dungeons: ['The Catacombs', 'Master Mode'], Kuudra: ['Kuudra'], Fishing: ['Water creatures', 'Lava creatures'], Mining: ['Dwarven Mines', 'Crystal Hollows'], Misc: ['Other drops']
+};
+const IDS = ['catalyst', 'horror', 'scythe', 'heart', 'rune', 'shard'];
+const INFO = {
+  catalyst: ['12 Oct 2026', '+118%', '310k coins'], horror: ['3 Nov 2026', '+171%', '640k coins'], scythe: ['28 Nov 2026', '+204%', '8.2m coins'],
+  heart: ['19 Dec 2026', '+236%', '92m coins'], shard: ['Just now', '+241%', '47m coins']
+};
+function scene() {
+  const out = [], sky = ['#0d2b33', '#113840', '#17494e', '#20605f', '#30796f', '#4a9280'];
+  sky.forEach((f, i) => { let d = 'M0 ' + i * 14 + 'h160v' + (i === 5 ? 60 : 14) + 'h-160z'; if (i) for (let x = i % 2; x < 160; x += 2) d += 'M' + x + ' ' + (i * 14 - 1) + 'h1v1h-1z'; out.push({ f, d }); });
+  let moon = ''; for (let y = -9; y <= 9; y++) { const w = Math.round(Math.sqrt(90 - y * y)); moon += 'M' + (146 - w) + ' ' + (15 + y) + 'h' + 2 * w + 'v1h-' + 2 * w + 'z'; } out.push({ f: '#e9f2c9', d: moon });
+  let st = ''; for (let i = 0; i < 46; i++) st += 'M' + (i * 47) % 160 + ' ' + (i * 23) % 61 + 'h1v1h-1z'; out.push({ f: '#a9d8c4', d: st });
+  [['#2a6b63', 74, 7, 17], ['#184a4a', 86, 6, 11], ['#0b272d', 99, 4, 8]].forEach(([f, b, a, k], n) => {
+    let d = ''; for (let x = 0; x < 160; x++) { const y = b + Math.round(a * Math.sin(x / k + n * 2)); d += 'M' + x + ' ' + y + 'h1V112h-1z'; if (n && (x * 7) % (n === 1 ? 9 : 13) === 0) for (let j = 0; j < 12; j++) { const w = Math.floor(j / 2.4); d += 'M' + (x - w) + ' ' + (y - 13 + j) + 'h' + (2 * w + 1) + 'v1h-' + (2 * w + 1) + 'z'; } }
+    out.push({ f, d });
+  });
+  return out;
+}
+const SCENE = scene();
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'Slayers', page: 0, sel: 'heart', shard: false, fresh: false, rare: 4, phase: '', fly: 'none', toast: false };
+    this.timers = [];
+    this.gridRef = (el) => { this.grid = el; }; this.bigRef = (el) => { this.big = el; }; this.flyRef = (el) => { this.flyer = el; };
+  }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); }
+  later(ms, fn) { this.timers.push(setTimeout(fn, ms)); }
+  calm() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  play() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.setState({ tab: 'Slayers', page: 0, sel: this.state.sel === 'shard' ? 'heart' : this.state.sel, shard: false, fresh: false, toast: false, fly: 'none', phase: this.calm() ? 'up' : 'down' });
+    if (!this.calm()) { this.later(1200, () => this.setState({ phase: 'up' })); this.later(5200, () => this.stow()); }
+  }
+  stow() {
+    if (this.state.phase !== 'up') return;
+    this.timers.forEach(clearTimeout); this.timers = [];
+    const done = () => this.setState({ phase: '', shard: true, fresh: true });
+    const to = this.grid && this.grid.querySelector('[data-slot="shard"]');
+    if (this.calm() || !to || !this.flyer) return done();
+    const a = this.flyer.getBoundingClientRect(), b = to.getBoundingClientRect();
+    this.setState({ phase: 'fly', fly: 'translate(' + (b.left + b.width / 2 - a.left - a.width / 2) + 'px,' + (b.top + b.height / 2 - a.top - a.height / 2) + 'px) scale(' + b.width / a.width + ')' });
+    this.later(680, done);
+  }
+  small() {
+    this.timers.forEach(clearTimeout); this.timers = [];
+    this.setState({ toast: true, rare: this.state.rare + 1 }); this.later(3200, () => this.setState({ toast: false }));
+  }
+  tilt(e) {
+    const r = e.currentTarget.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, b = this.big;
+    if (!b) return;
+    b.style.setProperty('--mx', x * 100 + '%'); b.style.setProperty('--my', y * 100 + '%');
+    if (!this.calm()) b.style.transform = 'rotateY(' + (x - .5) * 30 + 'deg) rotateX(' + (.5 - y) * 24 + 'deg)';
+  }
+  untilt() { if (this.big) { this.big.style.transform = 'none'; this.big.style.removeProperty('--mx'); this.big.style.removeProperty('--my'); } }
+  renderVals() {
+    const s = this.state, pages = BOOK[s.tab], home = s.tab === 'Slayers' && s.page === 0, name = pages[s.page];
+    const counts = { catalyst: s.rare, horror: 2, scythe: 1, heart: 1, rune: 0, shard: s.shard ? 1 : 0 };
+    const cards = IDS.map((id) => ({
+      id, count: counts[id], look: !home ? 'back' : counts[id] ? 'found' : 'missing', fresh: home && id === 'shard' && s.fresh, on: home && s.sel === id,
+      hint: !home ? 'No cards designed for this page yet' : counts[id] ? 'Show card' : 'Drops from ' + name,
+      ring: home && s.sel === id ? '0 0 0 4px #e6d6ac, 0 0 0 8px #a3262f' : 'none',
+      pick: () => { if (home) this.setState({ sel: id, fresh: id === 'shard' ? false : s.fresh }); }
+    }));
+    const found = home ? IDS.filter((i) => counts[i]).length : 0, i = INFO[s.sel];
+    const facts = !home ? [['This page', 'Not designed yet'], ['Drops from', name]] : !counts[s.sel] ? [['Status', 'Not found yet'], ['Drops from', name]]
+      : [['First found', i[0]], ['Times dropped', String(counts[s.sel])], ['Best Magic Find', i[1]], ['Drops from', name], ['Value when it dropped', i[2]]];
+    const go = (n) => () => this.setState({ page: (s.page + n + pages.length) % pages.length });
+    return {
+      scene: SCENE, pageName: name, found, pips: IDS.map((_, k) => ({ bg: k < found ? '#a3262f' : '#c6af7c' })), cards,
+      facts: facts.map(([k, v]) => ({ k, v })), sel: { id: s.sel, look: !home ? 'back' : counts[s.sel] ? 'found' : 'missing' },
+      pageNo: (s.page + 1) + ' of ' + pages.length, prev: go(-1), next: go(1),
+      tabs: Object.keys(BOOK).map((n) => { const on = n === s.tab; return { name: n, on, bg: on ? '#e6d6ac' : '#7a2a2f', ink: on ? '#35260f' : '#fbeecb', edge: on ? '#c48f3f' : '#a34a47', pick: () => this.setState({ tab: n, page: 0 }) }; }),
+      gridRef: this.gridRef, bigRef: this.bigRef, flyRef: this.flyRef, tilt: (e) => this.tilt(e), untilt: () => this.untilt(),
+      playHolo: () => this.play(), playSmall: () => this.small(), stow: () => this.stow(), toast: s.toast, rareCount: s.rare,
+      show: !!s.phase, dim: s.phase === 'fly' ? 0 : .9, rays: s.phase === 'up' ? 1 : 0, fly: s.fly, flip: s.phase === 'down' ? 'rotateY(0deg)' : 'rotateY(180deg)'
+    };
+  }
+}
+</script>
+</body>
+</html>

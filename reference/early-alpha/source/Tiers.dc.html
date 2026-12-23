@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Card tiers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap">
+<style>body{margin:0;font-synthesis:none}</style>
+</helmet>
+<div style="width: 1280px; height: 560px; box-sizing: border-box; padding: 44px 56px; background: #123c40; color: #f4ead0; font-family: 'Jersey 15', monospace; display: flex; flex-direction: column; gap: 32px">
+<h1 style="margin: 0; font-size: 50px; line-height: 1.05; font-weight: 600">Four tiers, a card back and a missing card</h1>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 14px"><dc-import name="Card" card-id="catalyst" hint-size="100%,248px"></dc-import><div style="font-size: 22px; line-height: 1.35">Rare: plain steel, one gem</div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><dc-import name="Card" card-id="horror" hint-size="100%,248px"></dc-import><div style="font-size: 22px; line-height: 1.35">Very Rare: violet, studded corners</div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><dc-import name="Card" card-id="scythe" hint-size="100%,248px"></dc-import><div style="font-size: 22px; line-height: 1.35">Insane: gold trim, crest, light rays</div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><dc-import name="Card" card-id="shard" hint-size="100%,248px"></dc-import><div style="font-size: 22px; line-height: 1.35">Holo: rainbow frame, moving foil</div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><dc-import name="Card" look="back" hint-size="100%,248px"></dc-import><div style="font-size: 22px; line-height: 1.35">Back: shown before the flip</div></div>
+<div style="display: flex; flex-direction: column; gap: 14px"><dc-import name="Card" card-id="rune" look="missing" hint-size="100%,248px"></dc-import><div style="font-size: 22px; line-height: 1.35">Missing: silhouette on paper</div></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":560}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>
