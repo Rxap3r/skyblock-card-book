@@ -22,8 +22,8 @@ git log --oneline origin/main..origin/dev
 
 ## Next
 
-- Check Stages 1 to 5 on Hypixel with the first test build, made from `86947ca` in a cloud session and handed
-  over directly, not through GitHub. Results are still open
+- Check Stages 1 to 5 on Hypixel with the first test build (mod code of `86947ca`). Results are still open
+- Test builds come from GitHub: start "Build and test" by hand on `dev`, the file is kept for 3 days
 - If a cloud build can't download libraries ("Could not find ..."), Maven Central is refusing at random. Build with
   a temporary Gradle init script that points it to `https://maven-central.storage-download.googleapis.com/maven2/`
 - Fix what the check on Hypixel shows

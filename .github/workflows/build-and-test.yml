@@ -2,6 +2,8 @@ name: Build and test
 
 # Every push to dev runs the tests. Pull requests into main always run them too, so the check
 # can be made required on GitHub. Pushes that only touch documentation start no run.
+# Started by hand (Actions -> Build and test -> Run workflow, branch: dev) it also keeps the mod file
+# as a test build for 3 days.
 on:
   push:
     branches: [dev, main]
@@ -33,6 +35,17 @@ jobs:
       - name: Test and build
         if: hashFiles('gradlew') != ''
         run: ./gradlew build --no-daemon
+      - name: Keep the mod file as a test build
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: skyblock-card-book-test-${{ github.run_number }}
+          path: |
+            build/libs/*.jar
+            !build/libs/*-sources.jar
+            !build/libs/*-dev.jar
+          if-no-files-found: error
+          retention-days: 3
       # Only until the Gradle project exists: there is no code to test yet.
       - name: Check documents
         if: hashFiles('gradlew') == ''
