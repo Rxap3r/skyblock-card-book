@@ -22,7 +22,10 @@ git log --oneline origin/main..origin/dev
 
 ## Next
 
-- Check Stages 1 to 5 on Hypixel. That needs a test build, which was put off: make it when the owner asks
+- Check Stages 1 to 5 on Hypixel with the first test build, made from `86947ca` in a cloud session and handed
+  over directly, not through GitHub. Results are still open
+- If a cloud build can't download libraries ("Could not find ..."), Maven Central is refusing at random. Build with
+  a temporary Gradle init script that points it to `https://maven-central.storage-download.googleapis.com/maven2/`
 - Fix what the check on Hypixel shows
 - Then prepare the first release. All planned stages are built
 
