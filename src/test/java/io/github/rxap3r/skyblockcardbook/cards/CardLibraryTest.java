@@ -35,7 +35,7 @@ class CardLibraryTest {
 			assertNotNull(card.color(), card.id());
 			assertTrue(card.bossTiers() != null ^ card.source() != null, card.id());
 			assertTrue(card.item().startsWith("minecraft:"), card.id());
-			assertTrue(card.chance() > 0 && card.chance() < 5, card.id());
+			assertTrue(card.chance() > 0 && card.chance() < 10, card.id());
 			assertEquals(card.item().equals("minecraft:player_head"), card.skin() != null, card.id());
 		}
 	}
@@ -46,6 +46,39 @@ class CardLibraryTest {
 		for (int i = 1; i < byChance.size(); i++) {
 			assertTrue(byChance.get(i).tier().compareTo(byChance.get(i - 1).tier()) >= 0, byChance.get(i).id());
 		}
+	}
+
+	/** The rule for tiers, see the project plan. */
+	@Test
+	void tiersFollowTheDropChance() {
+		for (Card card : cards) {
+			CardTier expected = card.chance() > 1 ? CardTier.UNCOMMON : card.chance() > 0.25 ? CardTier.RARE
+					: card.chance() > 0.1 ? CardTier.VERY_RARE : card.chance() > 0.05 ? CardTier.INSANE : CardTier.HOLO;
+			assertEquals(expected, card.tier(), card.id());
+		}
+	}
+
+	@Test
+	void masterModeDropsHaveTheirOwnPage() {
+		CardPage master = page("master_mode");
+		assertTrue(master.cards().stream().allMatch(card -> card.source().contains("Master Mode")));
+		for (String floor : List.of("bonzo", "scarf", "professor", "thorn", "livid", "sadan", "necron")) {
+			assertTrue(page(floor).cards().stream().noneMatch(card -> card.source().contains("Master")), floor);
+		}
+	}
+
+	@Test
+	void armorSetsAreComplete() {
+		for (String set : List.of("Shadow Assassin", "Necromancer Lord", "Wither", "Adaptive", "Crimson", "Skeleton Master")) {
+			for (String piece : List.of("Helmet", "Chestplate", "Leggings", "Boots")) {
+				assertTrue(library.findByItemName(set + " " + piece).isPresent(), set + " " + piece);
+			}
+		}
+	}
+
+	private CardPage page(String id) {
+		return library.activities().stream().flatMap(activity -> activity.pages().stream())
+				.filter(page -> page.id().equals(id)).findFirst().orElseThrow();
 	}
 
 	@Test

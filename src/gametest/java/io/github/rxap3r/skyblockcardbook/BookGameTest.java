@@ -1,5 +1,7 @@
 package io.github.rxap3r.skyblockcardbook;
 
+import java.util.Set;
+
 import com.mojang.blaze3d.platform.InputConstants;
 import io.github.rxap3r.skyblockcardbook.book.BookContents;
 import io.github.rxap3r.skyblockcardbook.book.BookScreen;
@@ -11,6 +13,7 @@ import io.github.rxap3r.skyblockcardbook.settings.SettingsScreen;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.minecraft.client.gui.screens.ChatScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
 import net.minecraft.world.scores.DisplaySlot;
@@ -36,7 +39,13 @@ public final class BookGameTest implements FabricClientGameTest {
 			"§5§lVERY RARE DROP!  §r§7(§r§f§r§6Hazmat Enderman§r§7) §r§b(+190% ✯ Magic Find)"
 	};
 
+	private static final Set<String> PAGES_TO_SEE = Set.of("livid", "master_mode", "dungeon_armor", "kuudra_armor");
+
 	private static final String[] OTHER_MESSAGES = {
+			"RARE REWARD! %s found a Shadow Assassin Helmet in their Bedrock Chest!",
+			"RARE REWARD! %s found a Shadow Assassin Chestplate in their Bedrock Chest!",
+			"RARE REWARD! %s found a Shadow Assassin Boots in their Bedrock Chest!",
+			"RARE DROP! Skeleton Master Chestplate (+190%% ✯ Magic Find)",
 			"RARE REWARD! %s found a Necron's Handle in their Bedrock Chest!",
 			"RARE REWARD! %s found a Hellstorm Wand in their Paid Chest!",
 			"§6§lPET DROP! §r§5Squid §r§b(+§r§b168%% §r§b✯ Magic Find§r§b)",
@@ -89,6 +98,7 @@ public final class BookGameTest implements FabricClientGameTest {
 			context.getInput().pressKey(InputConstants.KEY_K);
 			context.waitFor(client -> client.gui.screen() == null);
 			testReveals(context);
+			testCommand(context);
 			testSettings(context);
 			testTabs(context);
 			testExtras(context);
@@ -129,6 +139,23 @@ public final class BookGameTest implements FabricClientGameTest {
 		screenshotAt(context, "Scythe Blade", 1, 450, "reveal-popup-face-down");
 		screenshotAt(context, "Scythe Blade", 1, 1500, "reveal-popup");
 		context.waitFor(client -> SkyBlockCardBook.reveals().current().isEmpty(), WAIT);
+	}
+
+	/** Typed like a player would. The chat closes itself afterwards, and the book has to stay open. */
+	private static void testCommand(ClientGameTestContext context) {
+		context.getInput().pressKey(InputConstants.KEY_T);
+		context.waitForScreen(ChatScreen.class);
+		context.getInput().typeChars("/" + SkyBlockCardBook.OPEN_BOOK_COMMAND);
+		context.getInput().pressKey(InputConstants.KEY_RETURN);
+		context.waitForScreen(BookScreen.class);
+		context.waitTicks(5);
+		context.runOnClient(client -> {
+			if (!(client.gui.screen() instanceof BookScreen)) {
+				throw new AssertionError("The book closed again after the command");
+			}
+		});
+		context.getInput().pressKey(InputConstants.KEY_K);
+		context.waitFor(client -> client.gui.screen() == null);
 	}
 
 	/** Waits until a reveal has run for this many milliseconds. */
@@ -179,6 +206,9 @@ public final class BookGameTest implements FabricClientGameTest {
 				if (page == activity.pages().getFirst()) {
 					context.waitTicks(4);
 					context.takeScreenshot("tab-" + activity.name());
+				} else if (PAGES_TO_SEE.contains(page.id())) {
+					context.waitTicks(20);
+					context.takeScreenshot("page-" + page.id());
 				}
 				context.runOnClient(client -> {
 					Card selected = ((BookScreen) client.gui.screen()).selected();

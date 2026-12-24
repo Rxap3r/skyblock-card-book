@@ -1,6 +1,7 @@
 # Third-party data
 
-The drop chances of the Kuudra chest and the Crystal Nucleus are facts taken from the Hypixel SkyBlock Wiki:
+The drop chances of the dungeon chests, the Kuudra chest and the Crystal Nucleus are facts taken from the Hypixel SkyBlock Wiki:
+[Dungeon Reward Chest](https://hypixelskyblock.minecraft.wiki/w/Dungeon_Reward_Chest),
 [Kuudra/Loot](https://hypixelskyblock.minecraft.wiki/w/Kuudra/Loot) and
 [Crystal Nucleus](https://hypixelskyblock.minecraft.wiki/w/Crystal_Nucleus). No text or pictures were copied.
 

@@ -8,9 +8,9 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
 
 - Rare Slayer drops are recognised from chat and saved on your computer, separately for each SkyBlock
   profile. Hidden drop messages count too
-- A card book that opens with K (changeable in Controls): one page per Slayer boss with 68 cards in four
-  tiers. Missing cards are silhouettes, hovering shows where a card drops, and clicking shows it large
-- Five more tabs in the book: Dungeons, Kuudra, Fishing, Mining and Misc, with 214 new cards. Hover over a
+- A card book that opens with K (changeable in Controls): one page per Slayer boss, with cards in
+  tiers by drop chance. Missing cards are silhouettes, hovering shows where a card drops, and clicking shows it large
+- Five more tabs in the book: Dungeons, Kuudra, Fishing, Mining and Misc. Hover over a
   tab to see how many of its cards you have
 - More drops are recognised: pets, rare finds in your dungeon chests, Crystal Nucleus bundles, mineshaft
   corpses, tree gifts, Jerry gifts and Diana's burrows. A drop that the game announces twice counts once
@@ -23,7 +23,7 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
 - New cards glow until you move the mouse over them, and a golden diamond shows which tab they are in
 - A new look: the book fills the screen, with a leather cover, golden corners and curved paper pages that you
   turn at their corners. If it doesn't fit your window, it is drawn smaller
-- Cards look like collectibles: steel, amethyst, ruby or gold frames for the four tiers, the item with a bright
+- Cards look like collectibles: green, steel, amethyst, ruby or gold frames for the tiers, the item with a bright
   outline, its name on the large card, and a golden number for how often it dropped
 - 20 scenes behind the items that fit where they drop, such as a graveyard, a dungeon hall, a crystal cave or a
   snowy village
@@ -37,4 +37,10 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
 - Reveals have sounds, bigger for rarer cards
 - Settings, opened from the book: "Reveal size" (by tier, always side popup, always full screen, off),
   "Popup position", "Reveal sounds", "Reveal volume" and "Off during boss fights", which keeps cards back until your Slayer boss is dead
+- `/cardbook` opens the book too, next to the K key
+- 285 more cards, 567 in total: complete armor sets, Kuudra armor, dungeon mob gear, pest vinyls, Diana relics and much more
+- Dungeons have a page for each floor, and Master Mode has its own
+- A fifth tier, Uncommon, for drops above 1%. These cards are revealed only the first time you get them, and
+  always counted
+- Leather armor on cards has its real color
 - Daily backups of your collection. A damaged file is restored from the last backup

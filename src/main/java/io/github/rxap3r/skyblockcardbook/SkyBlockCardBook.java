@@ -14,6 +14,8 @@ import java.util.ArrayDeque;
 import java.util.Locale;
 import java.util.Queue;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
@@ -36,6 +38,9 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 	/** Stable for ever: the player's own key setting depends on it. */
 	public static final String OPEN_BOOK_KEY = "key.skyblock-card-book.open_book";
 
+	/** Stable for ever, like the key. Typed as /cardbook, and never sent to the server. */
+	public static final String OPEN_BOOK_COMMAND = "cardbook";
+
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
 	/** A warning can come up before there is a chat to show it in. */
@@ -43,6 +48,7 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 
 	private static DropTracker tracker;
 	private static RevealOverlay reveals;
+	private static boolean openRequested;
 
 	@Override
 	public void onInitializeClient() {
@@ -65,9 +71,20 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 
 		KeyMapping openBook = KeyMappingHelper.registerKeyMapping(new KeyMapping(OPEN_BOOK_KEY, InputConstants.KEY_K,
 				KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"))));
+		// The chat closes after the command has run, which would close the book too. So it opens a moment later.
+		ClientCommandRegistrationCallback.EVENT.register((dispatcher, context) -> dispatcher
+				.register(ClientCommands.literal(OPEN_BOOK_COMMAND).executes(command -> {
+					openRequested = true;
+					return 1;
+				})));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			showWarnings(client);
+			boolean open = openRequested;
+			openRequested = false;
 			while (openBook.consumeClick()) {
+				open = true;
+			}
+			if (open) {
 				client.gui.setScreen(new BookScreen(cards, store, tracker.currentCollection(), openBook,
 						settings));
 			}

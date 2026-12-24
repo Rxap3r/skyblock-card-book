@@ -16,6 +16,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.item.component.ResolvableProfile;
 
 /** Makes the item shown on a card. All pictures come from the game, its resource packs or Mojang's servers. */
@@ -34,6 +35,9 @@ public final class CardItems {
 		ItemStack stack = vanilla(card.item());
 		if (card.skin() != null) {
 			stack.set(DataComponents.PROFILE, headWith(card.skin()));
+		}
+		if (card.dye() != null) {
+			stack.set(DataComponents.DYED_COLOR, new DyedItemColor(Integer.parseInt(card.dye(), 16)));
 		}
 		if (card.model() != null) {
 			Identifier model = Identifier.parse(card.model());

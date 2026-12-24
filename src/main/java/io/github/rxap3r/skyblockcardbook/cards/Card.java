@@ -17,10 +17,12 @@ import java.util.Locale;
  * @param item      vanilla item that is shown when nothing better is available
  * @param model     item model from Hypixel's own resource pack, or null
  * @param skin      id of the player head texture on Mojang's servers, or null
+ * @param dye       colour of leather armour as RRGGBB, or null
  * @param aliases   other names the game has used for the item, or null
  */
 public record Card(String id, String name, String color, CardTier tier, double chance,
-		@SerializedName("boss_tiers") String bossTiers, String source, String item, String model, String skin, List<String> aliases) {
+		@SerializedName("boss_tiers") String bossTiers, String source, String item, String model, String skin, String dye,
+		List<String> aliases) {
 	public Card {
 		aliases = aliases == null ? List.of() : List.copyOf(aliases);
 	}

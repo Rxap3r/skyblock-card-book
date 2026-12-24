@@ -6,6 +6,8 @@ import numpy as np
 from .canvas import Canvas, dither, mix, ramp
 
 SKY = {
+    "uncommon": dict(sky=["08201a", "0f3a2c", "1f6243", "569a5c", "c2dc96"], moon=["d6e8b8", "f8ffe4"],
+                     far="1c4e38", mid="11382a", near="081e18", mist="a4d69a"),
     "rare": dict(sky=["0a1226", "12244a", "234a7e", "4b86b5", "a8d3dc"], moon=["c4d8e8", "f2fbff"],
                  far="1c3a62", mid="11264a", near="081430", mist="8fc4dd"),
     "very_rare": dict(sky=["12082a", "2a1252", "572388", "9a48bd", "e9a0dc"], moon=["e0bdf2", "fff0ff"],

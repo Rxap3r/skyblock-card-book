@@ -49,6 +49,18 @@ class RevealQueueTest {
 	}
 
 	@Test
+	void uncommonCardsAreShownOnlyTheFirstTime() {
+		play(FRAME);
+		var boots = cards.findByItemName("Shadow Assassin Boots").orElseThrow();
+		queue.add(new FoundCard(boots, 2), now);
+		play(RevealQueue.GATHERING);
+		assertEquals(List.of(), shown());
+		queue.add(new FoundCard(boots, 1), now);
+		play(RevealQueue.GATHERING);
+		assertEquals(List.of("Shadow Assassin Boots"), shown());
+	}
+
+	@Test
 	void manyCardsBecomeASummary() {
 		play(FRAME);
 		drop("Scythe Blade");

@@ -29,6 +29,7 @@ final class RevealSounds {
 
 	private static void playFor(CardTier tier, float loudness) {
 		switch (tier) {
+			case UNCOMMON -> play(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F, 0.2F * loudness);
 			case RARE -> play(SoundEvents.EXPERIENCE_ORB_PICKUP, 1, 0.3F * loudness);
 			case VERY_RARE -> play(SoundEvents.AMETHYST_BLOCK_CHIME, 1, 0.9F * loudness);
 			case INSANE -> play(SoundEvents.PLAYER_LEVELUP, 1.2F, 0.5F * loudness);

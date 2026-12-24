@@ -39,6 +39,7 @@ public final class InGameCardStyle implements CardStyle {
 	/** The bright colour of each tier, for the outline of the item and the name. */
 	private static int light(CardTier tier) {
 		return switch (tier) {
+			case UNCOMMON -> 0xEFFFE4;
 			case RARE -> 0xF0FCFF;
 			case VERY_RARE -> 0xF8E8FF;
 			case INSANE -> 0xFFE9A8;

@@ -29,6 +29,12 @@ class ModMetadataTest {
 		assertTrue(json("/assets/skyblock-card-book/lang/en_us.json").has(SkyBlockCardBook.OPEN_BOOK_KEY));
 	}
 
+	/** Never change this value: players know the command and may have put it on a key. */
+	@Test
+	void commandStaysTheSame() {
+		assertEquals("cardbook", SkyBlockCardBook.OPEN_BOOK_COMMAND);
+	}
+
 	@Test
 	void entrypointIsAClientMod() throws Exception {
 		String name = metadata().getAsJsonObject("entrypoints").getAsJsonArray("client").get(0).getAsString();

@@ -25,7 +25,8 @@ def polished(colors, x, y, width, depth, border):
 
 
 def frame(size, tier, marked=False):
-    c, n, m, level = Canvas(size.w, size.h), size.border, METAL[tier], TIERS.index(tier)
+    """The number of lit gems is the level. An uncommon card has none, its level is -1."""
+    c, n, m, level = Canvas(size.w, size.h), size.border, METAL[tier], TIERS.index(tier) - 1
     for y in range(size.h):
         for x in range(size.w):
             depth = min(x, y, size.w - 1 - x, size.h - 1 - y)
@@ -72,7 +73,7 @@ def ornaments(c, size, tier, level):
                     c.dot(c.w - 1 - i if right else i, c.h - 1 - j if bottom else j, color)
             if size.big:
                 c.gem(c.w - 6 if right else 5, c.h - 6 if bottom else 5, 3, m[0], m[2], m[4], "ffffff")
-    if level:
+    if level > 0:
         r = 4 + level if size.big else 2
         dark, middle, light = GEMS[level]
         for shift in (-1, 0):

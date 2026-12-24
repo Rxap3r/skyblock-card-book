@@ -11,6 +11,7 @@ Which file does what, for finding things quickly. Update it when files move.
 | `.../chat/ChatParser.java` | Reads drops and profiles from single chat messages |
 | `.../chat/LootList.java` | Reads loot that comes as a list of several messages |
 | `.../cards/` | The card list in memory: `CardLibrary` is one activity, `AllCards` all of them. The data is in `src/main/resources/assets/skyblock-card-book/cards/`, one file per activity |
+| `src/test/resources/stable-card-ids.txt` | All card ids. An id starts with the page the card was first on, so a card can move to another page and keep its id |
 | `.../collection/DropTracker.java` | Decides which drop goes into which profile's collection |
 | `.../collection/CollectionStore.java`, `SaveFormat.java` | Saving, backups and restoring collections |
 | `.../storage/` | Shared by all saved files: safe writing (`SafeFile`) and the numbered migrations (`Migrations`) |

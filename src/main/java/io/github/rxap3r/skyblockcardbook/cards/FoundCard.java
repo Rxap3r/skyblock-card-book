@@ -5,4 +5,9 @@ public record FoundCard(Card card, int timesFound) {
 	public boolean isNew() {
 		return timesFound == 1;
 	}
+
+	/** Uncommon cards drop often, so only the first one gets a reveal. */
+	public boolean isWorthShowing() {
+		return isNew() || card.tier() != CardTier.UNCOMMON;
+	}
 }

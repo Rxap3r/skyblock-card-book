@@ -23,8 +23,10 @@ public final class RevealQueue {
 	private long shownFor;
 
 	public void add(FoundCard card, long now) {
-		waiting.add(card);
-		lastFound = now;
+		if (card.isWorthShowing()) {
+			waiting.add(card);
+			lastFound = now;
+		}
 	}
 
 	public void clear() {

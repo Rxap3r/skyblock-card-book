@@ -10,6 +10,7 @@ import io.github.rxap3r.skyblockcardbook.collection.MarkedCard;
 import io.github.rxap3r.skyblockcardbook.collection.ProfileCollection;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.Test;
 
@@ -38,13 +39,21 @@ class BookContentsTest {
 		assertEquals(List.of(), book.cards());
 	}
 
+	private static List<String> namesOnAllSheets(BookContents book) {
+		return IntStream.range(0, book.sheets()).boxed().flatMap(sheet -> {
+			List<String> names = names(book);
+			book.turnPage(1);
+			return names.stream();
+		}).toList();
+	}
+
 	@Test
 	void searchFindsWhatABossDrops() {
 		BookContents book = bookWith(Stream.empty());
 		book.setSearch("voidgloom");
-		assertTrue(names(book).contains("Judgement Core"));
+		assertTrue(namesOnAllSheets(book).contains("Judgement Core"));
 		book.setSearch("sadan");
-		assertTrue(names(book).contains("Giant's Sword"));
+		assertTrue(namesOnAllSheets(book).contains("Giant's Sword"));
 	}
 
 	@Test
@@ -84,7 +93,7 @@ class BookContentsTest {
 	void countsTheWholeBook() {
 		BookContents book = bookWith(Stream.of("revenant_horror/warden_heart", "a_card/that_is_gone"));
 		assertEquals(1, book.foundInTotal());
-		assertEquals(282, book.total());
+		assertEquals(567, book.total());
 	}
 
 	@Test
