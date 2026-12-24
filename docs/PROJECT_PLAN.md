@@ -44,6 +44,7 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | One layout for all windows. If it doesn't fit, the whole book is drawn smaller, in whole screen pixels where possible | A second layout for small windows would have to be kept in step for ever |
 | 2026-12-23 | 20 scenes for the 25 pages, `hills` only for new pages | Similar pages, such as the dungeon floors, can share one. A new page is never without a picture |
 | 2026-12-24 | The book works like the Museum: every tool, weapon, armor piece and special item that drops gets a card, whatever its chance. Replaces the limit of 1% | Decided by the owner. The point is where an item comes from, not only how rare it is |
+| 2026-12-24 | What fits no other page goes on "Odds and Ends" in the Misc tab, starting with the Cake Soul. It is one card, whatever its colour | Decided by the owner. The colour isn't part of the item name |
 | 2026-12-24 | Common and Uncommon cards are revealed on screen only the first time. Every one is counted | "Rare" keeps its meaning, and a popup for every dragon helmet would annoy |
 | 2026-12-24 | No cards for what players collect in stacks (potatoes, Corleonite, dragon fragments, shards), and none for items that can only be crafted or bought | Decided by the owner |
 | 2026-12-24 | New items in the inventory count as drops while no menu is open, or when they come out of a reward chest. Not after buying, trading, crafting or taking something out of storage | Common drops such as dragon armor are never announced in chat |

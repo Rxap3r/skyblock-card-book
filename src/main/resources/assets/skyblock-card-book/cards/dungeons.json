@@ -116,6 +116,7 @@
         {"id": "master_mode/master_skull_tier_4", "name": "Master Skull - Tier 4", "color": "green", "tier": "uncommon", "chance": 2.9721, "source": "Livid (Master Mode V)", "item": "minecraft:player_head", "skin": "ba153afeda1f80cb382b5cc317175102a1d9fbd1d6c26c925433979a63565014"},
         {"id": "master_mode/second_master_star", "name": "Second Master Star", "color": "dark_purple", "tier": "uncommon", "chance": 2.7682, "source": "Thorn (Master Mode IV)", "item": "minecraft:player_head", "skin": "ad9913a661c38f5f700b80798a8c485d332d78345b7671d0a248a84b2099bf4e"},
         {"id": "master_mode/first_master_star", "name": "First Master Star", "color": "dark_purple", "tier": "uncommon", "chance": 2.5641, "source": "The Professor (Master Mode III)", "item": "minecraft:player_head", "skin": "6136724745c8c9abc75cdf2205f2cd1d33e6bfefa415f995be76922912169ec9"},
+        {"id": "master_mode/dungeon_disc_4", "name": "Old Disc", "color": "gold", "tier": "uncommon", "chance": 2, "source": "Obsidian and Bedrock Master Mode chests", "item": "minecraft:music_disc_11"},
         {"id": "catacombs/third_master_star", "name": "Third Master Star", "color": "dark_purple", "tier": "rare", "chance": 0.8828, "source": "Livid (Master Mode V)", "item": "minecraft:player_head", "skin": "d71b954e89aed156f90fafce6dc7788ac76b6466cecca3a4f4ec1e463eb914a1"},
         {"id": "sadan/fourth_master_star", "name": "Fourth Master Star", "color": "dark_purple", "tier": "rare", "chance": 0.6579, "source": "Sadan (Master Mode VI)", "item": "minecraft:player_head", "skin": "d37a159687be36877d4e3b05f61bb598d8331c79108acc3c1af80f2253892bb2"},
         {"id": "master_mode/giant_killer_7", "name": "Giant Killer VII", "color": "blue", "tier": "rare", "chance": 0.6036, "source": "Sadan (Master Mode VI)", "item": "minecraft:enchanted_book"},
@@ -135,7 +136,11 @@
         {"id": "every_floor/necromancer_brooch", "name": "Necromancer's Brooch", "color": "blue", "tier": "common", "chance": 30.9372, "source": "dungeon chests on several floors", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/necromancer_brooch"},
         {"id": "every_floor/recombobulator_3000", "name": "Recombobulator 3000", "color": "gold", "tier": "uncommon", "chance": 6.8198, "source": "dungeon chests on several floors", "item": "minecraft:player_head", "skin": "57ccd36dc8f72adcb1f8c8e61ee82cd96ead140cf2a16a1366be9b5a8e3cc3fc"},
         {"id": "every_floor/ultimate_jerry_2", "name": "Ultimate Jerry II", "color": "light_purple", "tier": "uncommon", "chance": 4.0277, "source": "dungeon chests on several floors", "item": "minecraft:enchanted_book"},
-        {"id": "every_floor/ultimate_jerry_1", "name": "Ultimate Jerry I", "color": "light_purple", "tier": "uncommon", "chance": 3.9143, "source": "dungeon chests on several floors", "item": "minecraft:enchanted_book"}
+        {"id": "every_floor/ultimate_jerry_1", "name": "Ultimate Jerry I", "color": "light_purple", "tier": "uncommon", "chance": 3.9143, "source": "dungeon chests on several floors", "item": "minecraft:enchanted_book"},
+        {"id": "every_floor/dungeon_disc_2", "name": "Clown Disc", "color": "dark_purple", "tier": "uncommon", "chance": 2, "source": "Obsidian and Bedrock dungeon chests", "item": "minecraft:music_disc_mellohi"},
+        {"id": "every_floor/dungeon_disc_1", "name": "Dungeon Disc", "color": "dark_purple", "tier": "uncommon", "chance": 2, "source": "Obsidian and Bedrock dungeon chests", "item": "minecraft:music_disc_stal"},
+        {"id": "every_floor/dungeon_disc_5", "name": "Necron Disc", "color": "dark_purple", "tier": "uncommon", "chance": 2, "source": "Obsidian and Bedrock dungeon chests", "item": "minecraft:music_disc_13"},
+        {"id": "every_floor/dungeon_disc_3", "name": "Watcher Disc", "color": "dark_purple", "tier": "uncommon", "chance": 2, "source": "Obsidian and Bedrock dungeon chests", "item": "minecraft:music_disc_strad"}
       ]
     },
     {

@@ -26,6 +26,8 @@
       "id": "the_end",
       "name": "The End",
       "cards": [
+        {"id": "the_end/dragon_shortbow", "name": "Dragon Shortbow", "color": "dark_purple", "tier": "uncommon", "chance": 10, "source": "a Seer, after the Lone Adventurer lost it", "item": "minecraft:bow", "model": "hypixel_skyblock:item/island_relevant/combat_3/dragon_shortbow"},
+        {"id": "the_end/ender_gauntlet", "name": "Ender Gauntlet", "color": "dark_purple", "tier": "uncommon", "chance": 3.32, "source": "Ender Nodes", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_gauntlet"},
         {"id": "the_end/ender_belt", "name": "Ender Belt", "color": "dark_purple", "tier": "uncommon", "chance": 2.5, "source": "Obsidian Defender", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/combat_3/equipment/ender_belt"},
         {"id": "the_end/end_boots", "name": "Ender Boots", "color": "dark_purple", "tier": "uncommon", "chance": 2.5, "source": "Enderman", "item": "minecraft:chainmail_boots"},
         {"id": "the_end/end_chestplate", "name": "Ender Chestplate", "color": "dark_purple", "tier": "uncommon", "chance": 2.5, "source": "Enderman", "item": "minecraft:chainmail_chestplate"},
@@ -262,6 +264,39 @@
         {"id": "dyes/dye_mango", "name": "Mango Dye", "color": "gold", "tier": "holo", "chance": 0.001, "source": "Helix Tree Gift", "item": "minecraft:player_head", "skin": "857ae6f197aa2007f2d68142d5678ca9abeee252f48343d1502bf89a189e93a5"},
         {"id": "dyes/dye_cyclamen", "name": "Cyclamen Dye", "color": "red", "tier": "holo", "chance": 0.0008, "source": "Vanquisher", "item": "minecraft:player_head", "skin": "e679f93531ffb3d6023207763f2d7389d10de3d1c21dd76b0c12b4fec656e255"},
         {"id": "dyes/dye_bone", "name": "Bone Dye", "color": "white", "tier": "holo", "chance": 3.3e-05, "source": "Withermancer", "item": "minecraft:player_head", "skin": "c71e9683e80383541ef9feff39c8f814a42684149502424c0a9341d726f40d8a"}
+      ]
+    },
+    {
+      "id": "fish_family",
+      "name": "Fish Family",
+      "cards": [
+        {"id": "fish_family/experiment_the_fish", "name": "Experiment the Fish", "color": "red", "tier": "uncommon", "chance": 5.28, "source": "Superpairs at the Experimentation Table", "item": "minecraft:pufferfish"},
+        {"id": "fish_family/snowflake_the_fish", "name": "Flake the Fish", "color": "red", "tier": "uncommon", "chance": 1.3, "source": "fishing at Jerry's Workshop", "item": "minecraft:cooked_salmon"},
+        {"id": "fish_family/rock_the_fish", "name": "Rock the Fish", "color": "red", "tier": "uncommon", "chance": 1.14, "source": "Dark Monoliths in the Dwarven Mines", "item": "minecraft:cod"},
+        {"id": "fish_family/worm_the_fish", "name": "Worm the Fish", "color": "red", "tier": "rare", "chance": 0.5, "source": "fishing in dirt with a Dirt Rod", "item": "minecraft:player_head", "skin": "19af95be3dda9f6a0e651558cfe32320b0564639d7cee22a9fe331a24ba5b2b4"},
+        {"id": "fish_family/stew_the_fish", "name": "Stew the Fish", "color": "red", "tier": "rare", "chance": 0.4264, "source": "Suspicious Stew", "item": "minecraft:cod"},
+        {"id": "fish_family/cluck_the_fish", "name": "Cluck the Fish", "color": "red", "tier": "rare", "chance": 0.3, "source": "Gulliver's chicken", "item": "minecraft:cod"},
+        {"id": "fish_family/fossil_the_fish", "name": "Fossil the Fish", "color": "red", "tier": "very_rare", "chance": 0.219, "source": "the Fossil Excavator", "item": "minecraft:cooked_salmon"},
+        {"id": "fish_family/candy_the_fish", "name": "Candy the Fish", "color": "red", "tier": "very_rare", "chance": 0.21, "source": "Trick or Treat Chests", "item": "minecraft:player_head", "skin": "75ba393b926ee69a14d4d853b25d285a868b16c56c919d2b824413e6566d4e55"},
+        {"id": "fish_family/gorf_the_fish", "name": "hsiF ehT gorF", "color": "red", "tier": "very_rare", "chance": 0.2, "source": "Exploding Lily Pads", "item": "minecraft:player_head", "skin": "85b28f8320795995261a6b384b8b4b46f1a99c8be065449217ba128e38644632"},
+        {"id": "fish_family/shrimp_the_fish", "name": "Shrimp the Fish", "color": "red", "tier": "very_rare", "chance": 0.175, "source": "Ender Nodes in The End", "item": "minecraft:cod"},
+        {"id": "fish_family/berry_the_fish", "name": "Berry the Fish", "color": "red", "tier": "insane", "chance": 0.1, "source": "Lushlilacs in Moonglade Marsh", "item": "minecraft:player_head", "skin": "d9a52673c77ac079ed3472b69fe4e91bd28019f28f3e9d85bf94dfad6e398c4f"},
+        {"id": "fish_family/fish_the_fish", "name": "Fish the Fish", "color": "red", "tier": "holo", "chance": 0.05, "source": "fishing in Torrhus Canyon", "item": "minecraft:player_head", "skin": "b8c574ef682e6c9c4f568ed1b708d0fe280a38990542991c5d3eb7aba3128b7d"},
+        {"id": "fish_family/mob_the_fish", "name": "Mob the Fish", "color": "red", "tier": "holo", "chance": 0.05, "source": "mobs in Moonglade Marsh or Torrhus Canyon", "item": "minecraft:player_head", "skin": "bed036eb296f30696d311556b73526046dddea4d8a69977cb2834ced46d6be9d"},
+        {"id": "fish_family/swamp_the_fish", "name": "Swamp the Fish", "color": "red", "tier": "holo", "chance": 0.05, "source": "fishing in Moonglade Marsh", "item": "minecraft:cooked_salmon"},
+        {"id": "fish_family/myth_the_fish", "name": "Myth the Fish", "color": "red", "tier": "holo", "chance": 0.01, "source": "Griffin Burrows", "item": "minecraft:player_head", "skin": "2d31ecb695d882453aa206bb8e6870aa95c2545bccf347e1ba5c7f2e5af012b0"},
+        {"id": "fish_family/rabbit_the_fish", "name": "Rabbit the Fish", "color": "red", "tier": "rare", "source": "Chocolate Eggs", "item": "minecraft:player_head", "skin": "50b53ec7d03c25a1d6d0133935755700966fa1f055dd941e82280aa346cb71b1"}
+      ]
+    },
+    {
+      "id": "odds_and_ends",
+      "name": "Odds and Ends",
+      "cards": [
+        {"id": "odds_and_ends/jerry_staff", "name": "Jerry-chine Gun", "color": "dark_purple", "tier": "uncommon", "chance": 1.32, "source": "Jerry Boxes", "item": "minecraft:golden_horse_armor", "model": "hypixel_skyblock:item/community_center/mayor/jerry/jerrychine_gun"},
+        {"id": "odds_and_ends/party_belt", "name": "Party Belt", "color": "green", "tier": "uncommon", "chance": 1.035, "source": "Party Chests", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/party_belt"},
+        {"id": "odds_and_ends/party_necklace", "name": "Party Necklace", "color": "green", "tier": "uncommon", "chance": 1.035, "source": "Party Chests", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/party_necklace"},
+        {"id": "odds_and_ends/vampire_mask", "name": "Vampire Mask", "color": "blue", "tier": "uncommon", "chance": 1.035, "source": "Party Chests while Foxy is mayor", "item": "minecraft:player_head", "skin": "8d44756e0b4ece8d746296a3d5e297e1415f4ba17647ffe228385383d161a9"},
+        {"id": "odds_and_ends/cake_soul", "name": "Cake Soul", "color": "light_purple", "tier": "insane", "chance": 0.1, "source": "eating a Century Cake", "item": "minecraft:orange_dye"}
       ]
     }
   ]

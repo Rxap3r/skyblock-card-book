@@ -52,15 +52,19 @@ final class CardDetails {
 		}
 		collection.bestMagicFind(card.id()).ifPresent(magicFind -> lines
 				.add(Line.of(Sign.MAGIC_FIND, "best_magic_find", "+" + Math.round(magicFind))));
-		lines.add(Line.of(Sign.ODDS, "odds", card.oddsText()));
+		if (card.chance() != null) {
+			lines.add(Line.of(Sign.ODDS, "odds", card.oddsText()));
+		}
 		return lines;
 	}
 
 	List<Component> tooltip(Card card) {
 		List<Component> lines = new ArrayList<>(List.of(
 				CardText.name(card),
-				source(card).withStyle(ChatFormatting.GRAY),
-				Component.translatable(KEY + "chance", card.chanceText()).withStyle(ChatFormatting.GRAY)));
+				source(card).withStyle(ChatFormatting.GRAY)));
+		if (card.chance() != null) {
+			lines.add(Component.translatable(KEY + "chance", card.chanceText()).withStyle(ChatFormatting.GRAY));
+		}
 		if (collection.has(card.id())) {
 			lines.add(level(CardLevel.of(collection.timesFound(card.id()))).withStyle(ChatFormatting.GRAY));
 		}

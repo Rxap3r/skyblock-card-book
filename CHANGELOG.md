@@ -38,8 +38,8 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
 - Settings, opened from the book: "Reveal size" (by tier, always side popup, always full screen, off),
   "Popup position", "Reveal sounds", "Reveal volume" and "Off during boss fights", which keeps cards back until your Slayer boss is dead
 - `/cardbook` opens the book too, next to the K key
-- 323 more cards, 605 in total. Every tool, weapon, armor piece and special item that drops has a card now, however common:
-  dragon armor, complete dungeon sets, Kuudra armor, dungeon books and much more. Plain materials have none
+- 353 more cards, 635 in total. Every tool, weapon, armor piece and special item that drops has a card now, however common:
+  dragon armor, complete dungeon sets, Kuudra armor, dungeon books, music discs, the Fish Family, Cake Souls and much more. Plain materials have none
 - Items you pick up or buy from a dungeon or Kuudra reward chest count too, even if the game doesn't announce them in chat
 - Dungeons have a page for each floor, and Master Mode has its own
 - Two more tiers, Common for drops above 10% and Uncommon above 1%. These cards are revealed only the first time you get them, and

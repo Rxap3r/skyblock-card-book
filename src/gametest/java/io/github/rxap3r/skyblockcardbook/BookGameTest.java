@@ -39,7 +39,7 @@ public final class BookGameTest implements FabricClientGameTest {
 			"§5§lVERY RARE DROP!  §r§7(§r§f§r§6Hazmat Enderman§r§7) §r§b(+190% ✯ Magic Find)"
 	};
 
-	private static final Set<String> PAGES_TO_SEE = Set.of("livid", "master_mode", "dungeon_armor", "dragons", "dungeon_books");
+	private static final Set<String> PAGES_TO_SEE = Set.of("livid", "master_mode", "dungeon_armor", "dragons", "dungeon_books", "fish_family", "odds_and_ends");
 
 	private static final String[] OTHER_MESSAGES = {
 			"RARE REWARD! %s found a Shadow Assassin Helmet in their Bedrock Chest!",

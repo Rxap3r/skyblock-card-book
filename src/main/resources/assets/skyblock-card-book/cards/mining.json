@@ -7,6 +7,7 @@
       "id": "crystal_nucleus",
       "name": "Crystal Nucleus",
       "cards": [
+        {"id": "crystal_nucleus/helix", "name": "Helix Fossil", "color": "gold", "tier": "common", "chance": 22.134552, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/glacite/fossils/helix_fossil"},
         {"id": "crystal_nucleus/claw_fossil", "name": "Claw Fossil", "color": "gold", "tier": "uncommon", "chance": 2.766819, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/glacite/fossils/claw_fossil"},
         {"id": "crystal_nucleus/precious_pearl", "name": "Precious Pearl", "color": "dark_purple", "tier": "uncommon", "chance": 2.766819, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/precious_pearl"},
         {"id": "crystal_nucleus/wishing_compass", "name": "Wishing Compass", "color": "green", "tier": "uncommon", "chance": 2.766819, "source": "the Crystal Nucleus", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/wishing_compass"},
@@ -45,6 +46,7 @@
         {"id": "mines/salmon_opal", "name": "Kaleidoscopic Mineral", "color": "green", "tier": "rare", "chance": 0.5, "source": "Treasure Hoarder", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/salmon_opal"},
         {"id": "mines/plasma", "name": "Plasma", "color": "blue", "tier": "rare", "chance": 0.4, "source": "Ghost", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/plasma"},
         {"id": "mines/sorrow", "name": "Sorrow", "color": "blue", "tier": "rare", "chance": 0.4, "source": "Ghost", "item": "minecraft:ghast_tear", "model": "hypixel_skyblock:item/uncategorized/sorrow"},
+        {"id": "mines/jungle_heart", "name": "Jungle Heart", "color": "gold", "tier": "very_rare", "chance": 0.2099, "source": "chests in the Jungle of the Crystal Hollows", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/jungle_heart"},
         {"id": "mines/lapis_legacy_disc", "name": "Gunpowder Mines Legacy Disc", "color": "blue", "tier": "insane", "chance": 0.1, "source": "Sneaky Creeper", "item": "minecraft:music_disc_wait"},
         {"id": "mines/pet_item_exp_share_drop", "name": "Exp Share Core", "color": "dark_purple", "tier": "holo", "chance": 0.02, "source": "Sneaky Creeper", "item": "minecraft:yellow_dye"},
         {"id": "mines/ghost_boots", "name": "Ghostly Boots", "color": "dark_purple", "tier": "holo", "chance": 0.02, "source": "Ghost", "item": "minecraft:leather_boots", "dye": "808080"},

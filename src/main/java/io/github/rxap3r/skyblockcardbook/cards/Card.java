@@ -11,7 +11,7 @@ import java.util.Locale;
  * @param id        stable for ever: saved collections refer to it
  * @param name      item name as the game writes it in chat
  * @param color     Minecraft colour name of the item's rarity
- * @param chance    drop chance in percent at the best boss tier, without Magic Find
+ * @param chance    drop chance in percent at the best boss tier, without Magic Find, or null if nobody knows it
  * @param bossTiers boss tiers that drop it, such as "IV-V", or null if the source says it all
  * @param source    what drops it, such as "Sadan (Floor VI)", or null if it is the boss of the page
  * @param item      vanilla item that is shown when nothing better is available
@@ -20,7 +20,7 @@ import java.util.Locale;
  * @param dye       colour of leather armour as RRGGBB, or null
  * @param aliases   other names the game has used for the item, or null
  */
-public record Card(String id, String name, String color, CardTier tier, double chance,
+public record Card(String id, String name, String color, CardTier tier, Double chance,
 		@SerializedName("boss_tiers") String bossTiers, String source, String item, String model, String skin, String dye,
 		List<String> aliases) {
 	public Card {

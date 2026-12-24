@@ -44,7 +44,9 @@ final class CardScenes {
 			Map.entry("galatea", "forest"),
 			Map.entry("garden", "garden"),
 			Map.entry("gifts", "winter_village"),
-			Map.entry("dyes", "rainbow"));
+			Map.entry("dyes", "rainbow"),
+			Map.entry("fish_family", "ocean"),
+			Map.entry("odds_and_ends", "hills"));
 
 	private CardScenes() {
 	}

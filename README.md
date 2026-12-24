@@ -12,7 +12,7 @@ face-down card, flips over and flies into your collection book.
 ## Working so far
 
 - Like a museum for drops: tools, weapons, armor and special items become cards when the game announces them in
-  chat or you pick them up: 605 cards from Slayers, Dungeons,
+  chat or you pick them up: 635 cards from Slayers, Dungeons,
   Kuudra, Fishing, Mining and more
 - A book that opens with **K** (change it under Options → Controls) or the command `/cardbook`, with a tab per activity and a page per boss or area
 - A reveal when a card drops: a small popup at the side, or the full screen for Holo cards. Several cards

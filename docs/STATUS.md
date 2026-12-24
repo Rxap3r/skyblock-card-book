@@ -22,7 +22,7 @@ git log --oneline origin/main..origin/dev
 
 ## Next
 
-- First feedback from the test build is built in: `/cardbook`, 605 instead of 282 cards, a page per dungeon floor, one for
+- First feedback from the test build is built in: `/cardbook`, 635 instead of 282 cards, a page per dungeon floor, one for
   Master Mode and one for dragons, and items that are picked up count too. Next is a new test build, when the owner asks, and the check on Hypixel
 - Test builds come from GitHub: start "Build and test" by hand on `dev`, the file is kept for 3 days
 - If a cloud build can't download libraries ("Could not find ..."), Maven Central is refusing at random. Build with
@@ -54,6 +54,10 @@ git log --oneline origin/main..origin/dev
   first release
 - A picked up item counts as a drop even if another player threw it, or if the player takes their own item off an armor
   stand. Such a card can't be removed in the book. Items that arrive in the first 5 seconds on an island are missed
+- Museum items without a known source were compared with the wiki on 2026-12-24, except about 120 skins and Century Cakes
+- Items that arrive while a menu is open are missed unless chat names them. This can affect Experiment, Fossil and
+  Rabbit the Fish. "I have this card" works for them
+- The chance of Rabbit the Fish is unknown, so its tier (Rare) is a guess
 - The Kuudra chances come from a wiki page marked as unconfirmed, so a tier there may be wrong. Changing a
   chance or tier is safe, changing a card id is not
 - Slayer books announced only as "Enchanted Book" can't be matched to a card yet. Idea: compare with

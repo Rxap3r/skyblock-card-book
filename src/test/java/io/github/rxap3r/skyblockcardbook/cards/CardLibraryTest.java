@@ -35,23 +35,34 @@ class CardLibraryTest {
 			assertNotNull(card.color(), card.id());
 			assertTrue(card.bossTiers() != null ^ card.source() != null, card.id());
 			assertTrue(card.item().startsWith("minecraft:"), card.id());
-			assertTrue(card.chance() > 0 && card.chance() <= 100, card.id());
+			assertTrue(card.chance() == null || card.chance() > 0 && card.chance() <= 100, card.id());
 			assertEquals(card.item().equals("minecraft:player_head"), card.skin() != null, card.id());
 		}
 	}
 
 	@Test
 	void rarerCardsNeverHaveALowerTier() {
-		List<Card> byChance = cards.stream().sorted((a, b) -> Double.compare(b.chance(), a.chance())).toList();
+		List<Card> byChance = withKnownChance().stream().sorted((a, b) -> Double.compare(b.chance(), a.chance())).toList();
 		for (int i = 1; i < byChance.size(); i++) {
 			assertTrue(byChance.get(i).tier().compareTo(byChance.get(i - 1).tier()) >= 0, byChance.get(i).id());
 		}
 	}
 
+	/** The only card without a chance. A new one has to be left out on purpose. */
+	@Test
+	void unknownChancesAreAnException() {
+		assertEquals(List.of("fish_family/rabbit_the_fish"),
+				cards.stream().filter(card -> card.chance() == null).map(Card::id).toList());
+	}
+
+	private List<Card> withKnownChance() {
+		return cards.stream().filter(card -> card.chance() != null).toList();
+	}
+
 	/** The rule for tiers, see the project plan. */
 	@Test
 	void tiersFollowTheDropChance() {
-		for (Card card : cards) {
+		for (Card card : withKnownChance()) {
 			CardTier expected = card.chance() > 10 ? CardTier.COMMON : card.chance() > 1 ? CardTier.UNCOMMON : card.chance() > 0.25 ? CardTier.RARE
 					: card.chance() > 0.1 ? CardTier.VERY_RARE : card.chance() > 0.05 ? CardTier.INSANE : CardTier.HOLO;
 			assertEquals(expected, card.tier(), card.id());
@@ -73,6 +84,14 @@ class CardLibraryTest {
 			for (String piece : List.of("Helmet", "Chestplate", "Leggings", "Boots")) {
 				assertTrue(library.findByItemName(set + " " + piece).isPresent(), set + " " + piece);
 			}
+		}
+	}
+
+	/** Drops that aren't in the usual lists of drops, because they come from chests, fishing or events. */
+	@Test
+	void museumItemsThatDropHaveCards() {
+		for (String item : List.of("Cake Soul", "Vampire Mask", "Clown Disc", "Ender Gauntlet", "Helix Fossil", "Myth the Fish")) {
+			assertTrue(library.findByItemName(item).isPresent(), item);
 		}
 	}
 
