@@ -39,7 +39,7 @@ public final class BookGameTest implements FabricClientGameTest {
 			"§5§lVERY RARE DROP!  §r§7(§r§f§r§6Hazmat Enderman§r§7) §r§b(+190% ✯ Magic Find)"
 	};
 
-	private static final Set<String> PAGES_TO_SEE = Set.of("livid", "master_mode", "dungeon_armor", "kuudra_armor");
+	private static final Set<String> PAGES_TO_SEE = Set.of("livid", "master_mode", "dungeon_armor", "dragons", "dungeon_books");
 
 	private static final String[] OTHER_MESSAGES = {
 			"RARE REWARD! %s found a Shadow Assassin Helmet in their Bedrock Chest!",
@@ -99,6 +99,7 @@ public final class BookGameTest implements FabricClientGameTest {
 			context.waitFor(client -> client.gui.screen() == null);
 			testReveals(context);
 			testCommand(context);
+			testPickup(context, world);
 			testSettings(context);
 			testTabs(context);
 			testExtras(context);
@@ -156,6 +157,21 @@ public final class BookGameTest implements FabricClientGameTest {
 		});
 		context.getInput().pressKey(InputConstants.KEY_K);
 		context.waitFor(client -> client.gui.screen() == null);
+	}
+
+	/** The item comes from the server, like on Hypixel. The mod only sees that it is new in the inventory. */
+	private static void testPickup(ClientGameTestContext context, TestSingleplayerContext world) {
+		for (int i = 0; i < 120; i++) {
+			context.runOnClient(client -> SkyBlockCardBook.inventory().tick(client));
+		}
+		world.getServer().runCommand("give @a minecraft:leather_helmet[custom_name=\"Superior Dragon Helmet\","
+				+ "custom_data={id:\"SUPERIOR_DRAGON_HELMET\",uuid:\"00000000-0000-4000-8000-0000000000aa\"}]");
+		context.waitTicks(20);
+		for (int i = 0; i < 8; i++) {
+			context.runOnClient(client -> SkyBlockCardBook.inventory().tick(client));
+		}
+		screenshotAt(context, "Superior Dragon Helmet", 1, 1500, "reveal-picked-up");
+		context.waitFor(client -> SkyBlockCardBook.reveals().current().isEmpty(), WAIT);
 	}
 
 	/** Waits until a reveal has run for this many milliseconds. */

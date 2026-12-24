@@ -17,6 +17,7 @@
       "id": "scarf",
       "name": "Floor II: Scarf",
       "cards": [
+        {"id": "scarf/scarf_studies", "name": "Scarf's Studies", "color": "blue", "tier": "common", "chance": 12.619, "source": "Scarf (Floor II)", "item": "minecraft:player_head", "skin": "33453d6a5aaca67affa01f432afd9c4cfeff4582d7251cca33c534e782c03ab1"},
         {"id": "scarf/starred_adaptive_belt", "name": "Adaptive Belt", "color": "dark_purple", "tier": "uncommon", "chance": 6.4621, "source": "Scarf (Floor II)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/dungeons/adaptive_belt_fragged"},
         {"id": "scarf/starred_stone_blade", "name": "Adaptive Blade", "color": "dark_purple", "tier": "uncommon", "chance": 3.2258, "source": "Scarf (Floor II)", "item": "minecraft:stone_sword", "model": "hypixel_skyblock:item/uncategorized/adaptive_blade_fragged"},
         {"id": "scarf/red_scarf", "name": "Red Scarf", "color": "blue", "tier": "uncommon", "chance": 2.7624, "source": "Scarf (Floor II)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/red_scarf"}
@@ -26,6 +27,7 @@
       "id": "professor",
       "name": "Floor III: Professor",
       "cards": [
+        {"id": "professor/suspicious_vial", "name": "Suspicious Vial", "color": "blue", "tier": "common", "chance": 14.3169, "source": "The Professor (Floor III)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/suspicious_vial"},
         {"id": "professor/starred_adaptive_boots", "name": "Adaptive Boots", "color": "dark_purple", "tier": "uncommon", "chance": 4.6912, "source": "The Professor (Floor III)", "item": "minecraft:leather_boots", "dye": "bfbcb2"},
         {"id": "professor/starred_adaptive_helmet", "name": "Adaptive Helmet", "color": "dark_purple", "tier": "uncommon", "chance": 4.5252, "source": "The Professor (Floor III)", "item": "minecraft:player_head", "skin": "16f0d34aaa714377983701c1bbe9b3f6e7b30cb38571bc0a2fd7541d7edb1637"},
         {"id": "professor/adaptive_leggings", "name": "Adaptive Leggings", "color": "dark_purple", "tier": "uncommon", "chance": 2.1798, "source": "The Professor (Floor III)", "item": "minecraft:leather_leggings", "dye": "bfbcb2"},
@@ -51,6 +53,7 @@
       "id": "livid",
       "name": "Floor V: Livid",
       "cards": [
+        {"id": "livid/dark_orb", "name": "Dark Orb", "color": "blue", "tier": "common", "chance": 21.9667, "source": "Livid (Floor V)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/dark_orb"},
         {"id": "livid/shadow_assassin_boots", "name": "Shadow Assassin Boots", "color": "dark_purple", "tier": "uncommon", "chance": 7.873, "source": "Livid (Floor V)", "item": "minecraft:leather_boots", "dye": "000000"},
         {"id": "livid/shadow_assassin_helmet", "name": "Shadow Assassin Helmet", "color": "dark_purple", "tier": "uncommon", "chance": 4.3502, "source": "Livid (Floor V)", "item": "minecraft:player_head", "skin": "a1aa14de9c158d3513949c85cabb9e37848b984ec3fb5b44a3219f4fb58a00da"},
         {"id": "livid/shadow_assassin_cloak", "name": "Shadow Assassin Cloak", "color": "dark_purple", "tier": "uncommon", "chance": 2.0203, "source": "Livid (Floor V)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/island_relevant/dungeons/shadow_assassin_cloak"},
@@ -84,6 +87,7 @@
       "id": "necron",
       "name": "Floor VII: Necron",
       "cards": [
+        {"id": "necron/precursor_gear", "name": "Precursor Gear", "color": "dark_purple", "tier": "common", "chance": 23.9939, "source": "Necron (Floor VII)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/precursor_gear"},
         {"id": "necron/wither_catalyst", "name": "Wither Catalyst", "color": "blue", "tier": "uncommon", "chance": 8.7008, "source": "Necron (Floor VII)", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/wither_catalyst"},
         {"id": "necron/wither_boots", "name": "Wither Boots", "color": "gold", "tier": "uncommon", "chance": 8.6993, "source": "Necron (Floor VII)", "item": "minecraft:leather_boots", "dye": "000000"},
         {"id": "necron/goldor_the_fish", "name": "Goldor the Fish", "color": "red", "tier": "uncommon", "chance": 6.4313, "source": "Necron (Floor VII)", "item": "minecraft:player_head", "skin": "30a5bc72f376faf865f3e017d93303384ebfbded4cdf2a6491a2617fbe31f625"},
@@ -128,16 +132,37 @@
       "id": "every_floor",
       "name": "Several Floors",
       "cards": [
+        {"id": "every_floor/necromancer_brooch", "name": "Necromancer's Brooch", "color": "blue", "tier": "common", "chance": 30.9372, "source": "dungeon chests on several floors", "item": "minecraft:paper", "model": "hypixel_skyblock:item/reforge_stones/necromancer_brooch"},
         {"id": "every_floor/recombobulator_3000", "name": "Recombobulator 3000", "color": "gold", "tier": "uncommon", "chance": 6.8198, "source": "dungeon chests on several floors", "item": "minecraft:player_head", "skin": "57ccd36dc8f72adcb1f8c8e61ee82cd96ead140cf2a16a1366be9b5a8e3cc3fc"},
         {"id": "every_floor/ultimate_jerry_2", "name": "Ultimate Jerry II", "color": "light_purple", "tier": "uncommon", "chance": 4.0277, "source": "dungeon chests on several floors", "item": "minecraft:enchanted_book"},
         {"id": "every_floor/ultimate_jerry_1", "name": "Ultimate Jerry I", "color": "light_purple", "tier": "uncommon", "chance": 3.9143, "source": "dungeon chests on several floors", "item": "minecraft:enchanted_book"}
       ]
     },
     {
+      "id": "dungeon_books",
+      "name": "Dungeon Books",
+      "cards": [
+        {"id": "dungeon_books/ultimate_last_stand_2", "name": "Last Stand II", "color": "light_purple", "tier": "common", "chance": 44.2331, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/rejuvenate_3", "name": "Rejuvenate III", "color": "blue", "tier": "common", "chance": 44.2331, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_wise_2", "name": "Ultimate Wise II", "color": "light_purple", "tier": "common", "chance": 40.0997, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/infinite_quiver_7", "name": "Infinite Quiver VII", "color": "blue", "tier": "common", "chance": 33.0658, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_wisdom_2", "name": "Wisdom II", "color": "light_purple", "tier": "common", "chance": 29.9014, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_combo_2", "name": "Combo II", "color": "light_purple", "tier": "common", "chance": 24.9614, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_bank_3", "name": "Bank III", "color": "light_purple", "tier": "common", "chance": 24.2195, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_no_pain_no_gain_2", "name": "No Pain No Gain II", "color": "light_purple", "tier": "common", "chance": 22.0692, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/lethality_6", "name": "Lethality VI", "color": "blue", "tier": "common", "chance": 15.3199, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_swarm_1", "name": "Swarm I", "color": "light_purple", "tier": "common", "chance": 15.3031, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_jerry_3", "name": "Ultimate Jerry III", "color": "light_purple", "tier": "common", "chance": 15.161, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/feather_falling_7", "name": "Feather Falling VII", "color": "blue", "tier": "common", "chance": 14.4779, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_legion_1", "name": "Legion I", "color": "light_purple", "tier": "common", "chance": 14.2007, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/overload_1", "name": "Overload I", "color": "blue", "tier": "common", "chance": 14.2007, "source": "dungeon chests", "item": "minecraft:enchanted_book"},
+        {"id": "dungeon_books/ultimate_soul_eater_1", "name": "Soul Eater I", "color": "light_purple", "tier": "common", "chance": 13.9383, "source": "dungeon chests", "item": "minecraft:enchanted_book"}
+      ]
+    },
+    {
       "id": "dungeon_mobs",
       "name": "Dungeon Mobs",
       "cards": [
-        {"id": "dungeon_mobs/golem_poppy", "name": "Ancient Rose", "color": "blue", "tier": "uncommon", "chance": 5.0, "source": "Golem", "item": "minecraft:paper", "model": "hypixel_skyblock:item/uncategorized/ancient_rose"},
         {"id": "dungeon_mobs/conjuring_sword", "name": "Conjuring", "color": "blue", "tier": "uncommon", "chance": 2.5, "source": "Withermancer", "item": "minecraft:stone_sword", "model": "hypixel_skyblock:item/uncategorized/conjuring"},
         {"id": "dungeon_mobs/crypt_dreadlord_sword", "name": "Dreadlord Sword", "color": "blue", "tier": "uncommon", "chance": 2.5, "source": "Crypt Dreadlord", "item": "minecraft:iron_sword", "model": "hypixel_skyblock:item/uncategorized/dreadlord_sword"},
         {"id": "dungeon_mobs/earth_shard", "name": "Earthen Blade", "color": "blue", "tier": "uncommon", "chance": 2.5, "source": "Super Tank Zombie", "item": "minecraft:stone_sword", "model": "hypixel_skyblock:item/uncategorized/earth_shard"},

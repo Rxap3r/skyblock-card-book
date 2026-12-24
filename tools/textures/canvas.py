@@ -14,9 +14,10 @@ GOLD = ["3a1d06", "8a5618", "cf9430", "f2c659", "fff0b0"]
 PAPER = ["5c4024", "8f6c3e", "bd9860", "d9ba82", "e9d29f", "f3e3b9", "fbf0d0"]
 INK = "4a2c16"
 
-TIERS = ["uncommon", "rare", "very_rare", "insane", "holo"]
-# The frame of each tier, from its dark outline to its brightest light: mossy bronze, steel, amethyst, ruby, gold.
+TIERS = ["common", "uncommon", "rare", "very_rare", "insane", "holo"]
+# The frame of each tier, from its dark outline to its brightest light: worn iron, mossy bronze, steel, amethyst, ruby, gold.
 METAL = {
+    "common": ["17120e", "3a3029", "62564a", "8d8071", "c0b4a2", "fff3e0"],
     "uncommon": ["0c1a10", "284a2a", "4c7a42", "7fae62", "c2e09a", "efffe4"],
     "rare": ["0b1626", "23405f", "3f6b94", "6fa3c9", "b4dcf0", "f0fcff"],
     "very_rare": ["170826", "3f1a70", "6a2fae", "9c5be0", "cf9cff", "f8e8ff"],

@@ -49,7 +49,7 @@ class RevealQueueTest {
 	}
 
 	@Test
-	void uncommonCardsAreShownOnlyTheFirstTime() {
+	void commonAndUncommonCardsAreShownOnlyTheFirstTime() {
 		play(FRAME);
 		var boots = cards.findByItemName("Shadow Assassin Boots").orElseThrow();
 		queue.add(new FoundCard(boots, 2), now);

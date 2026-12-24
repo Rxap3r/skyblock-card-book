@@ -50,7 +50,7 @@
   "skyblock-card-book.settings.reveal_size.side_popup": "Always side popup",
   "skyblock-card-book.settings.reveal_size.full_screen": "Always full screen",
   "skyblock-card-book.settings.reveal_size.off": "Off",
-  "skyblock-card-book.settings.reveal_size.description": "How a dropped card is shown. \"By tier\" shows Holo cards on the full screen and all others in a small popup at the side. Uncommon cards are only shown the first time. Drops are always added to the book.",
+  "skyblock-card-book.settings.reveal_size.description": "How a dropped card is shown. \"By tier\" shows Holo cards on the full screen and all others in a small popup at the side. Common and Uncommon cards are only shown the first time. Drops are always added to the book.",
   "skyblock-card-book.settings.reveal_position": "Popup position",
   "skyblock-card-book.settings.reveal_position.top_left": "Top left",
   "skyblock-card-book.settings.reveal_position.left": "Left",

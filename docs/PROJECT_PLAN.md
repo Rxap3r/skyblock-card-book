@@ -17,7 +17,7 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | Game assets are loaded from the player's game, never stored here | Copyright, and texture packs keep working |
 | 2026-12-23 | The mockup in `reference/early-alpha/` is an early idea, not the final look | Its layout and reveal stay. Its art style is not the default, but may return as a second card style (see Ideas) |
 | 2026-12-23 | Slayers is the first finished activity | Small, clear set of drops to prove the idea |
-| 2026-12-23 | Tiers by drop chance without Magic Find: Uncommon above 1% (added 2026-12-24), Rare above 0.25%, Very Rare above 0.1%, Insane above 0.05%, Holo up to 0.05% | A card's tier never changes. Holo stays special: 12 of 68 cards |
+| 2026-12-23 | Tiers by drop chance without Magic Find: Common above 10% and Uncommon above 1% (both added 2026-12-24), Rare above 0.25%, Very Rare above 0.1%, Insane above 0.05%, Holo up to 0.05% | A card's tier never changes. Holo stays special: 12 of 68 cards |
 | 2026-12-23 | No cards for attribute shards and the enchanted book bundle | Several drops share these names, so chat doesn't say which one it was |
 | 2026-12-23 | Card data comes from the NotEnoughUpdates item repository | MIT licence, complete, kept up to date. Heads are stored as a reference to Mojang's server, not as pictures |
 | 2026-12-23 | Collections are keyed by the profile id, not its name | Names can be reused after a profile is deleted |
@@ -43,9 +43,11 @@ macro, and it gives no advantage in play.
 | 2026-12-23 | Second design, approved from a draft: large book of 480 x 270 menu pixels, frames like steel, amethyst, ruby and gold, and a scene for each kind of page. Insane is red-orange instead of pink, and its name is written in red | It should look like a real collection. Red-orange is easier to tell from Very Rare |
 | 2026-12-23 | One layout for all windows. If it doesn't fit, the whole book is drawn smaller, in whole screen pixels where possible | A second layout for small windows would have to be kept in step for ever |
 | 2026-12-23 | 20 scenes for the 25 pages, `hills` only for new pages | Similar pages, such as the dungeon floors, can share one. A new page is never without a picture |
-| 2026-12-24 | Drops up to 5% get a card, and up to 10% from boss and reward chests. Replaces the limit of 1% | Asked for after the first test build: sets were torn apart (only the chestplate of the Shadow Assassin) and too much was missing |
-| 2026-12-24 | Drops above 1% are a fifth tier, Uncommon, and are revealed on screen only the first time. Every one is counted | "Rare" keeps its meaning, and a popup for every 2.5% drop would annoy |
-| 2026-12-24 | No cards for materials: enchanted blocks, fine and flawed gemstones, potions, arrows, essence, keys to Kuudra and similar | They aren't collectibles, even where they are rare |
+| 2026-12-24 | The book works like the Museum: every tool, weapon, armor piece and special item that drops gets a card, whatever its chance. Replaces the limit of 1% | Decided by the owner. The point is where an item comes from, not only how rare it is |
+| 2026-12-24 | Common and Uncommon cards are revealed on screen only the first time. Every one is counted | "Rare" keeps its meaning, and a popup for every dragon helmet would annoy |
+| 2026-12-24 | No cards for what players collect in stacks (potatoes, Corleonite, dragon fragments, shards), and none for items that can only be crafted or bought | Decided by the owner |
+| 2026-12-24 | New items in the inventory count as drops while no menu is open, or when they come out of a reward chest. Not after buying, trading, crafting or taking something out of storage | Common drops such as dragon armor are never announced in chat |
+| 2026-12-24 | Picked up gear counts every time, by the game's own id of the item. Items without one only count for a missing card | A stack can't be told apart from one the player had before |
 | 2026-12-24 | One page per dungeon floor, and a Master Mode page with everything that only drops there. An item that drops in both is on its normal floor, with that floor's chance | Chat doesn't say in which mode an item dropped, so two cards for one item couldn't be told apart |
 | 2026-12-24 | Dungeon chest chances come from the wiki's table for each floor: the chest with the best chance, without bonuses | More exact and more recent than the item repository |
 | 2026-12-24 | `/cardbook` opens the book, next to the K key. The game never sends it to the server | The key alone was not found in the first test |
@@ -72,7 +74,7 @@ Each stage ends in a working, tested state before the next one starts.
 
 - Only notable drops become cards, not every item. Items the player bought don't count.
 - One drop can appear in chat, the inventory and a sack. It counts once.
-- Five tiers: Uncommon, Rare, Very Rare, Insane, Holo. Proposal: base them on the drop chance without Magic
+- Six tiers: Common, Uncommon, Rare, Very Rare, Insane, Holo. Proposal: base them on the drop chance without Magic
   Find, so a card's tier never changes.
 - The card list (source, base chance, tier, page) is a data file, separate from the code.
 - Drawing a card is separate from detection and saved data, behind one card style interface, so a

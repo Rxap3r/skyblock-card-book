@@ -11,7 +11,8 @@ face-down card, flips over and flies into your collection book.
 
 ## Working so far
 
-- Rare drops become cards as soon as the game announces them in chat: 567 cards from Slayers, Dungeons,
+- Like a museum for drops: tools, weapons, armor and special items become cards when the game announces them in
+  chat or you pick them up: 605 cards from Slayers, Dungeons,
   Kuudra, Fishing, Mining and more
 - A book that opens with **K** (change it under Options → Controls) or the command `/cardbook`, with a tab per activity and a page per boss or area
 - A reveal when a card drops: a small popup at the side, or the full screen for Holo cards. Several cards
@@ -19,7 +20,7 @@ face-down card, flips over and flies into your collection book.
 - Effects: holo foil, rays of light, sounds, and a card that leans towards your mouse
 - Settings for the reveal, behind the **Settings** button in the book
 - Silhouettes for missing cards, and where they drop when you hover over them
-- Five card tiers based on drop chance: Uncommon, Rare, Very Rare, Insane and Holo
+- Six card tiers based on drop chance: Common, Uncommon, Rare, Very Rare, Insane and Holo
 - Search, a "Missing" filter, total progress, and golden borders for complete pages
 - Card frames that improve with duplicates, and a button to mark drops from before the mod
 - A separate collection for each SkyBlock profile, stored only on your computer in

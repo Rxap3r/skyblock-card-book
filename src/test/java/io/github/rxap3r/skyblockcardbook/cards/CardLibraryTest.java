@@ -35,7 +35,7 @@ class CardLibraryTest {
 			assertNotNull(card.color(), card.id());
 			assertTrue(card.bossTiers() != null ^ card.source() != null, card.id());
 			assertTrue(card.item().startsWith("minecraft:"), card.id());
-			assertTrue(card.chance() > 0 && card.chance() < 10, card.id());
+			assertTrue(card.chance() > 0 && card.chance() <= 100, card.id());
 			assertEquals(card.item().equals("minecraft:player_head"), card.skin() != null, card.id());
 		}
 	}
@@ -52,7 +52,7 @@ class CardLibraryTest {
 	@Test
 	void tiersFollowTheDropChance() {
 		for (Card card : cards) {
-			CardTier expected = card.chance() > 1 ? CardTier.UNCOMMON : card.chance() > 0.25 ? CardTier.RARE
+			CardTier expected = card.chance() > 10 ? CardTier.COMMON : card.chance() > 1 ? CardTier.UNCOMMON : card.chance() > 0.25 ? CardTier.RARE
 					: card.chance() > 0.1 ? CardTier.VERY_RARE : card.chance() > 0.05 ? CardTier.INSANE : CardTier.HOLO;
 			assertEquals(expected, card.tier(), card.id());
 		}
@@ -69,10 +69,18 @@ class CardLibraryTest {
 
 	@Test
 	void armorSetsAreComplete() {
-		for (String set : List.of("Shadow Assassin", "Necromancer Lord", "Wither", "Adaptive", "Crimson", "Skeleton Master")) {
+		for (String set : List.of("Shadow Assassin", "Necromancer Lord", "Wither", "Adaptive", "Crimson", "Skeleton Master", "Superior Dragon", "Arachne's")) {
 			for (String piece : List.of("Helmet", "Chestplate", "Leggings", "Boots")) {
 				assertTrue(library.findByItemName(set + " " + piece).isPresent(), set + " " + piece);
 			}
+		}
+	}
+
+	/** What players collect in stacks is no card, see the project plan. */
+	@Test
+	void materialsAreNoCards() {
+		for (String material : List.of("Potato", "Corleonite", "Superior Dragon Fragment", "Enchanted Diamond")) {
+			assertTrue(library.findByItemName(material).isEmpty(), material);
 		}
 	}
 

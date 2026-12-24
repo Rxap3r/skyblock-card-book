@@ -25,8 +25,8 @@ def polished(colors, x, y, width, depth, border):
 
 
 def frame(size, tier, marked=False):
-    """The number of lit gems is the level. An uncommon card has none, its level is -1."""
-    c, n, m, level = Canvas(size.w, size.h), size.border, METAL[tier], TIERS.index(tier) - 1
+    """The number of lit gems is the level. Common and uncommon cards have none, their level is -1."""
+    c, n, m, level = Canvas(size.w, size.h), size.border, METAL[tier], max(-1, TIERS.index(tier) - 2)
     for y in range(size.h):
         for x in range(size.w):
             depth = min(x, y, size.w - 1 - x, size.h - 1 - y)

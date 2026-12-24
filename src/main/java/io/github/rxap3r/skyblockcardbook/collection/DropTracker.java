@@ -7,6 +7,7 @@ import io.github.rxap3r.skyblockcardbook.cards.FoundCard;
 import io.github.rxap3r.skyblockcardbook.chat.ChatParser;
 import io.github.rxap3r.skyblockcardbook.chat.DropMessage;
 import io.github.rxap3r.skyblockcardbook.chat.LootList;
+import io.github.rxap3r.skyblockcardbook.pickup.Pickup;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
@@ -21,6 +22,10 @@ public final class DropTracker {
 
 	private static final Duration SAME_JOIN = Duration.ofSeconds(3);
 	private static final Duration SAME_DROP = Duration.ofSeconds(3);
+	/** An announced drop can lie on the ground for a while before the player picks it up. */
+	private static final Duration PICKED_UP_LATER = Duration.ofMinutes(5);
+	/** Stable for ever: written into the saved history, like the words from chat. */
+	private static final String PICKED_UP = "PICKED UP";
 
 	private record SeenDrop(DropMessage drop, Instant time) {
 	}
@@ -34,6 +39,7 @@ public final class DropTracker {
 	private Instant idSeen = Instant.MIN;
 	private final LootList loot = new LootList();
 	private final List<SeenDrop> recent = new ArrayList<>();
+	private final List<SeenDrop> notPickedUp = new ArrayList<>();
 
 	/** @param onCard told about every drop that has a card, once it is saved */
 	public DropTracker(AllCards cards, CollectionStore store, Clock clock, Consumer<FoundCard> onCard) {
@@ -52,11 +58,34 @@ public final class DropTracker {
 				.ifPresent(this::onDrop);
 	}
 
+	/** An item is new in the inventory. Only items with a card count, and nothing before the profile is known. */
+	public void onPickup(Pickup pickup) {
+		Optional<Card> card = cards.findByItemName(pickup.item());
+		if (card.isEmpty() || profileId == null || wasAnnounced(pickup.item())) {
+			return;
+		}
+		// A stack could also be one the player has had for long, so it only counts for a missing card.
+		if (pickup.isSure() || store.get(profileId).dropsOf(card.get().id()).isEmpty()) {
+			onDrop(new DropMessage(PICKED_UP, pickup.item(), 1, null, true));
+		}
+	}
+
+	private boolean wasAnnounced(String item) {
+		notPickedUp.removeIf(seen -> seen.time().isBefore(clock.instant().minus(PICKED_UP_LATER)));
+		Optional<SeenDrop> announced = notPickedUp.stream()
+				.filter(seen -> AllCards.isSameItem(seen.drop().item(), item)).findFirst();
+		announced.ifPresent(notPickedUp::remove);
+		return announced.isPresent();
+	}
+
 	private void onDrop(DropMessage drop) {
 		Optional<Card> card = cards.findByItemName(drop.item());
 		// Loot lists are full of everyday items, which would only fill up the file.
 		if (drop.isLoot() && card.isEmpty() || isRepeated(drop)) {
 			return;
+		}
+		if (!drop.label().equals(PICKED_UP)) {
+			notPickedUp.add(new SeenDrop(drop, clock.instant()));
 		}
 		if (profileId == null) {
 			SkyBlockCardBook.LOGGER.warn("{} dropped before the profile was known", drop.item());
@@ -108,6 +137,7 @@ public final class DropTracker {
 
 	public void onDisconnect() {
 		loot.stop();
+		notPickedUp.clear();
 		profileId = null;
 		profileName = null;
 	}

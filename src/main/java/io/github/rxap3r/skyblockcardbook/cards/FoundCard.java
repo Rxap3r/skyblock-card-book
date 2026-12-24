@@ -6,8 +6,8 @@ public record FoundCard(Card card, int timesFound) {
 		return timesFound == 1;
 	}
 
-	/** Uncommon cards drop often, so only the first one gets a reveal. */
+	/** Common and uncommon cards drop often, so only the first one gets a reveal. */
 	public boolean isWorthShowing() {
-		return isNew() || card.tier() != CardTier.UNCOMMON;
+		return isNew() || card.tier().compareTo(CardTier.UNCOMMON) > 0;
 	}
 }

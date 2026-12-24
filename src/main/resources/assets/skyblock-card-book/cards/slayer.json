@@ -25,7 +25,6 @@
       "id": "tarantula_broodfather",
       "name": "Tarantula Broodfather",
       "cards": [
-        {"id": "tarantula_broodfather/tarantula_silk", "name": "Tarantula Silk", "color": "blue", "tier": "uncommon", "chance": 5.0, "boss_tiers": "V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/spider/tarantula_silk"},
         {"id": "tarantula_broodfather/spider_catalyst", "name": "Spider Catalyst", "color": "blue", "tier": "rare", "chance": 1.0, "boss_tiers": "II-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/slayer/spider/spider_catalyst"},
         {"id": "tarantula_broodfather/tarantula_catalyst", "name": "Tarantula Catalyst", "color": "dark_purple", "tier": "rare", "chance": 0.5, "boss_tiers": "III-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/combat_1/tarantula_catalyst"},
         {"id": "tarantula_broodfather/bane_of_arthropods_6", "name": "Bane of Arthropods VI", "color": "blue", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:enchanted_book"},
@@ -45,7 +44,6 @@
       "id": "sven_packmaster",
       "name": "Sven Packmaster",
       "cards": [
-        {"id": "sven_packmaster/hamster_wheel", "name": "Hamster Wheel", "color": "blue", "tier": "uncommon", "chance": 5.0, "boss_tiers": "II-V", "item": "minecraft:oak_trapdoor"},
         {"id": "sven_packmaster/furball", "name": "Furball", "color": "blue", "tier": "rare", "chance": 1.0, "boss_tiers": "III-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/furball"},
         {"id": "sven_packmaster/butcher_6", "name": "Butcher VI", "color": "blue", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:enchanted_book"},
         {"id": "sven_packmaster/critical_6", "name": "Critical VI", "color": "blue", "tier": "very_rare", "chance": 0.25, "boss_tiers": "III-V", "item": "minecraft:enchanted_book"},
@@ -113,6 +111,9 @@
       "id": "riftstalker_bloodfiend",
       "name": "Riftstalker Bloodfiend",
       "cards": [
+        {"id": "riftstalker_bloodfiend/soultwist_rune_1", "name": "◆ Soultwist Rune I", "color": "dark_purple", "tier": "uncommon", "chance": 10.0, "boss_tiers": "II-V", "item": "minecraft:player_head", "skin": "f5ffdfbd490fc7310d61a1c4c35a4e0cd2f9fccc1239c6a4bcd7dec05e25ea67"},
+        {"id": "riftstalker_bloodfiend/bubba_blister", "name": "Bubba Blister", "color": "gold", "tier": "uncommon", "chance": 7.5, "boss_tiers": "II-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/bubba_blister"},
+        {"id": "riftstalker_bloodfiend/chocolate_chip", "name": "Fang-tastic Chocolate Chip", "color": "gold", "tier": "uncommon", "chance": 7.5, "boss_tiers": "II-V", "item": "minecraft:paper", "model": "hypixel_skyblock:item/power_stones/chocolate_chip"},
         {"id": "riftstalker_bloodfiend/guardian_lucky_block", "name": "Guardian Lucky Block", "color": "light_purple", "tier": "uncommon", "chance": 5.0, "boss_tiers": "III-V", "item": "minecraft:player_head", "skin": "46ef21c8575a306999142b0814f163cb403ec0fa51beca81dd074b02dfe266af"},
         {"id": "riftstalker_bloodfiend/mcgrubber_burger", "name": "McGrubber's Burger", "color": "dark_purple", "tier": "uncommon", "chance": 2.5, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "d33ddb92cb6b3a79280b8bdced8976aeab13a4bffeaef2d46d828bd91dee0f3e"},
         {"id": "riftstalker_bloodfiend/unfanged_vampire_part", "name": "Unfanged Vampire Part", "color": "gold", "tier": "rare", "chance": 1.0, "boss_tiers": "IV-V", "item": "minecraft:player_head", "skin": "e1883eb5e47ceeed02063fb8ec0f7584717ac8c79521ae32cf0606ebcf740e70"},

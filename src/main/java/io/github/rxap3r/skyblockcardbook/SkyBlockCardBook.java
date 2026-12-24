@@ -6,6 +6,7 @@ import io.github.rxap3r.skyblockcardbook.book.ItemShapes;
 import io.github.rxap3r.skyblockcardbook.cards.AllCards;
 import io.github.rxap3r.skyblockcardbook.collection.CollectionStore;
 import io.github.rxap3r.skyblockcardbook.collection.DropTracker;
+import io.github.rxap3r.skyblockcardbook.pickup.InventoryWatcher;
 import io.github.rxap3r.skyblockcardbook.reveal.RevealOverlay;
 import io.github.rxap3r.skyblockcardbook.settings.SettingsStore;
 import java.nio.file.Path;
@@ -48,6 +49,7 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 
 	private static DropTracker tracker;
 	private static RevealOverlay reveals;
+	private static InventoryWatcher inventory;
 	private static boolean openRequested;
 
 	@Override
@@ -59,6 +61,7 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 		SettingsStore settings = new SettingsStore(folder.resolve("settings.json"), WARNINGS::add);
 		reveals = new RevealOverlay(settings::get);
 		tracker = new DropTracker(cards, store, Clock.systemUTC(), reveals::add);
+		inventory = new InventoryWatcher(tracker::onPickup);
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "reveal"), reveals);
 
 		// Another mod may hide a drop message, but the drop still counts.
@@ -79,6 +82,9 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 				})));
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			showWarnings(client);
+			if (isHypixel(client.getCurrentServer())) {
+				inventory.tick(client);
+			}
 			boolean open = openRequested;
 			openRequested = false;
 			while (openBook.consumeClick()) {
@@ -95,6 +101,11 @@ public final class SkyBlockCardBook implements ClientModInitializer {
 	/** For the test in the real game, which can't join Hypixel. */
 	static DropTracker tracker() {
 		return tracker;
+	}
+
+	/** For the test in the real game. */
+	static InventoryWatcher inventory() {
+		return inventory;
 	}
 
 	/** For the test in the real game. */

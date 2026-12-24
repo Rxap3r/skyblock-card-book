@@ -93,7 +93,7 @@ class BookContentsTest {
 	void countsTheWholeBook() {
 		BookContents book = bookWith(Stream.of("revenant_horror/warden_heart", "a_card/that_is_gone"));
 		assertEquals(1, book.foundInTotal());
-		assertEquals(567, book.total());
+		assertEquals(605, book.total());
 	}
 
 	@Test

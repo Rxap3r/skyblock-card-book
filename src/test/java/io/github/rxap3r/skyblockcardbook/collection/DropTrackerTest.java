@@ -12,6 +12,7 @@ import java.time.InstantSource;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
+import io.github.rxap3r.skyblockcardbook.pickup.Pickup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -128,5 +129,50 @@ class DropTrackerTest {
 		tracker.onDisconnect();
 		messages("Profile ID: " + APPLE, "    Skeleton Key");
 		assertTrue(itemsOf(APPLE).isEmpty());
+	}
+
+	private void pickUp(String item, boolean isSure) {
+		tracker.onPickup(new Pickup(item, isSure));
+	}
+
+	@Test
+	void pickedUpGearCountsEveryTime() {
+		messages("Profile ID: " + APPLE);
+		pickUp("Superior Dragon Helmet", true);
+		pickUp("Superior Dragon Helmet", true);
+		pickUp("Potato", true);
+		assertEquals(List.of("Superior Dragon Helmet", "Superior Dragon Helmet"), itemsOf(APPLE));
+	}
+
+	@Test
+	void stacksCountOnlyForAMissingCard() {
+		messages("Profile ID: " + APPLE);
+		pickUp("Dragon Claw", false);
+		pickUp("Dragon Claw", false);
+		assertEquals(List.of("Dragon Claw"), itemsOf(APPLE));
+	}
+
+	@Test
+	void announcedDropIsNotCountedAgainWhenPickedUp() {
+		messages("Profile ID: " + APPLE, "RARE DROP! Ender Helmet");
+		now = now.plus(Duration.ofMinutes(1));
+		pickUp("Ender Helmet", true);
+		assertEquals(1, itemsOf(APPLE).size());
+		pickUp("Ender Helmet", true);
+		assertEquals(2, itemsOf(APPLE).size());
+	}
+
+	@Test
+	void chatMayComeAfterThePickup() {
+		messages("Profile ID: " + APPLE);
+		pickUp("Shadow Fury", true);
+		messages("RARE REWARD! Steve found a Shadow Fury in their Bedrock Chest!");
+		assertEquals(1, itemsOf(APPLE).size());
+	}
+
+	@Test
+	void nothingIsPickedUpWithoutAProfile() {
+		pickUp("Superior Dragon Helmet", true);
+		assertTrue(itemsOf(ProfileCollection.UNKNOWN_PROFILE).isEmpty());
 	}
 }

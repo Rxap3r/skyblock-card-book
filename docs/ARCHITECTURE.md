@@ -10,6 +10,7 @@ Which file does what, for finding things quickly. Update it when files move.
 | `src/main/java/.../SkyBlockCardBook.java` | Starting point of the mod, and the mod id |
 | `.../chat/ChatParser.java` | Reads drops and profiles from single chat messages |
 | `.../chat/LootList.java` | Reads loot that comes as a list of several messages |
+| `.../pickup/` | Notices new items in the inventory: `InventoryWatcher` reads it, `PickupDetector` decides what is new. Only reads, never moves anything |
 | `.../cards/` | The card list in memory: `CardLibrary` is one activity, `AllCards` all of them. The data is in `src/main/resources/assets/skyblock-card-book/cards/`, one file per activity |
 | `src/test/resources/stable-card-ids.txt` | All card ids. An id starts with the page the card was first on, so a card can move to another page and keep its id |
 | `.../collection/DropTracker.java` | Decides which drop goes into which profile's collection |
@@ -86,6 +87,8 @@ Always use the names in `InputConstants`.
 | Pets: `PET DROP! Slug (+168% ✯ Magic Find)`, also `(+1300☘)` or nothing behind the name; `Player has obtained [Lvl 1] Bal!`, sent to others too; `GREAT CATCH! You caught a [Lvl 1] Squid!` | `ChatParser` | Not recorded |
 | Chests: `RARE REWARD! Player found a Item in their Obsidian Chest!`, sent to the whole party. **Not confirmed which items are announced, and whether Kuudra chests are** | `ChatParser` | Not recorded |
 | Loot lists: a heading (`CRYSTAL NUCLEUS LOOT BUNDLE`, `LAPIS CORPSE LOOT!`, `TREE GIFT`, `BONUS GIFT`), items indented by 4 or more spaces, then a line of `▬`. `CHEST REWARDS` as a heading is **a guess** | `LootList` | Not recorded |
+| SkyBlock items have `id` and, if they don't stack, `uuid` in their custom data | `InventoryWatcher` | Picked up items don't count |
+| Reward chest menus are called `Wood Chest` to `Bedrock Chest`, `Free Chest` and `Paid Chest` | `InventoryWatcher` | Only what chat announces |
 | Gifts: `SWEET! Item gift with Player!`. Diana: `RARE DROP! You dug out a Item!` | `ChatParser` | Not recorded |
 | Sidebar line `Slay the boss!` while the slayer boss is alive, `Boss slain!` afterwards. SkyHanni relies on the same text | `BossFight` | Cards are shown during the fight |
 | Slayer books are sometimes announced only as `Enchanted Book` | `DropTracker` | In the history without a card |

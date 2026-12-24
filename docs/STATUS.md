@@ -22,8 +22,8 @@ git log --oneline origin/main..origin/dev
 
 ## Next
 
-- First feedback from the test build is built in: `/cardbook`, 567 instead of 282 cards, a page per dungeon floor and one for
-  Master Mode. Next is a new test build, when the owner asks, and the check on Hypixel
+- First feedback from the test build is built in: `/cardbook`, 605 instead of 282 cards, a page per dungeon floor, one for
+  Master Mode and one for dragons, and items that are picked up count too. Next is a new test build, when the owner asks, and the check on Hypixel
 - Test builds come from GitHub: start "Build and test" by hand on `dev`, the file is kept for 3 days
 - If a cloud build can't download libraries ("Could not find ..."), Maven Central is refusing at random. Build with
   a temporary Gradle init script that points it to `https://maven-central.storage-download.googleapis.com/maven2/`
@@ -34,9 +34,8 @@ git log --oneline origin/main..origin/dev
 
 - Everything that comes from Hypixel: the drop messages, profile detection, dye messages (their format
   is unconfirmed) and the item looks from Hypixel's resource pack
-- Which items from dungeon and Kuudra chests are announced in chat at all. This matters more now, because the
-  Uncommon chest items (such as Shadow Assassin Boots) may not be. If too few are, read the opened
-  chest instead (see the decision in the plan)
+- Pickup detection (`pickup/`): whether items on Hypixel carry `id` and `uuid` as expected, and whether the titles of the
+  reward chests are right. Chests no longer depend on chat
 - The formats of the loot lists, gifts and pet messages, which come from SkyHanni's test texts
 - "Off during boss fights": the sidebar text `Slay the boss!` comes from SkyHanni's source and was only
   tried with a made-up sidebar
@@ -53,7 +52,8 @@ git log --oneline origin/main..origin/dev
   answer yet. The length of the Holo reveal (4.4 s) and its rays can be tuned too, in `RevealMotion` and `Rays`
 - No licence chosen yet, so `fabric.mod.json` says "All-Rights-Reserved". Suggestion: MIT, before the
   first release
-- Dragon armor has no cards: a piece drops about 30% of the time. Offered as a set of its own, no answer yet
+- A picked up item counts as a drop even if another player threw it, or if the player takes their own item off an armor
+  stand. Such a card can't be removed in the book. Items that arrive in the first 5 seconds on an island are missed
 - The Kuudra chances come from a wiki page marked as unconfirmed, so a tier there may be wrong. Changing a
   chance or tier is safe, changing a card id is not
 - Slayer books announced only as "Enchanted Book" can't be matched to a card yet. Idea: compare with

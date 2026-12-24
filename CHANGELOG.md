@@ -23,7 +23,7 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
 - New cards glow until you move the mouse over them, and a golden diamond shows which tab they are in
 - A new look: the book fills the screen, with a leather cover, golden corners and curved paper pages that you
   turn at their corners. If it doesn't fit your window, it is drawn smaller
-- Cards look like collectibles: green, steel, amethyst, ruby or gold frames for the tiers, the item with a bright
+- Cards look like collectibles: bronze, green, steel, amethyst, ruby or gold frames for the tiers, the item with a bright
   outline, its name on the large card, and a golden number for how often it dropped
 - 20 scenes behind the items that fit where they drop, such as a graveyard, a dungeon hall, a crystal cave or a
   snowy village
@@ -38,9 +38,11 @@ the heading format `## [1.2.3] - YYYY-MM-DD`.
 - Settings, opened from the book: "Reveal size" (by tier, always side popup, always full screen, off),
   "Popup position", "Reveal sounds", "Reveal volume" and "Off during boss fights", which keeps cards back until your Slayer boss is dead
 - `/cardbook` opens the book too, next to the K key
-- 285 more cards, 567 in total: complete armor sets, Kuudra armor, dungeon mob gear, pest vinyls, Diana relics and much more
+- 323 more cards, 605 in total. Every tool, weapon, armor piece and special item that drops has a card now, however common:
+  dragon armor, complete dungeon sets, Kuudra armor, dungeon books and much more. Plain materials have none
+- Items you pick up or buy from a dungeon or Kuudra reward chest count too, even if the game doesn't announce them in chat
 - Dungeons have a page for each floor, and Master Mode has its own
-- A fifth tier, Uncommon, for drops above 1%. These cards are revealed only the first time you get them, and
+- Two more tiers, Common for drops above 10% and Uncommon above 1%. These cards are revealed only the first time you get them, and
   always counted
 - Leather armor on cards has its real color
 - Daily backups of your collection. A damaged file is restored from the last backup
